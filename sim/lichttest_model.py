@@ -154,9 +154,12 @@ class TestSequence:
         elif self.stepNo in (40, 50) and not io.DI_PinsDown:
             self.fault = 4
             self.stepNo = 900
-        elif (self.stepNo in (40, 50)
-              and (io.AI_Current < self.RAW_MIN or io.AI_Current > self.RAW_MAX
-                   or io.AI_Light < self.RAW_MIN or io.AI_Light > self.RAW_MAX)):
+        elif (20 <= self.stepNo <= 50
+              and (io.AI_Current < self.RAW_MIN or io.AI_Light < self.RAW_MIN
+                   or io.AI_Light > self.RAW_MAX)):
+            self.fault = 7
+            self.stepNo = 900
+        elif io.AI_Current > self.RAW_MAX and self.stepNo in (20, 30, 70, 80):
             self.fault = 7
             self.stepNo = 900
         elif self.stepNo in (40, 50) and iShort > self.SHORT_LIMIT:
@@ -297,7 +300,7 @@ class TestSequence:
                 self.afterHome = 10
                 self.stepNo = 10
         elif s == 110:
-            if self.rSlot.Q:
+            if self.rSlot.Q and not io.DI_PartPresent:
                 self.rejectSeen = True
             if self.rejectSeen and not io.DI_PartPresent:
                 Hmi.serial = ''
@@ -363,6 +366,7 @@ class PlantSim:
     T_CLAMP = 400
     T_PINS = 300
     I_SHORT = r32(1.8)
+    I_HARD_SHORT = r32(3.0)
 
     def __init__(self, st):
         self.st = st
@@ -411,6 +415,8 @@ class PlantSim:
             lux = r32(rcp.luxMin * r32(1.25))
             if Sim.fLedOpen:
                 i, lux = 0.0, 0.0
+            elif Sim.fLedHardShort:
+                i, lux = self.I_HARD_SHORT, 0.0
             elif Sim.fLedShort:
                 i, lux = self.I_SHORT, 0.0
             elif Sim.fCurrentHigh:
@@ -420,7 +426,8 @@ class PlantSim:
         else:
             u = i = lux = 0.0
         io.AI_Voltage = REAL_TO_INT(r32(r32(u / 30.0) * 27648.0))
-        io.AI_Current = REAL_TO_INT(r32(r32(i / 2.0) * 27648.0))
+        rawI = r32(r32(i / 2.0) * 27648.0)
+        io.AI_Current = 32767 if rawI > 32511.0 else REAL_TO_INT(rawI)
         io.AI_Light = REAL_TO_INT(r32(r32(lux / 2000.0) * 27648.0))
         if Sim.fCurrentWire:
             io.AI_Current = 32767
@@ -453,7 +460,7 @@ class Station:
             total=0, okCount=0, nokCount=0, firstTested=0, firstOk=0, fpy=0.0)
         self.SimCtrl = SimpleNamespace(
             enabled=True, estop=False, guardOpen=False, start=False, stop=False, reset=False,
-            manual=False, partIn=False, putInReject=False, fLedOpen=False, fLedShort=False,
+            manual=False, partIn=False, putInReject=False, fLedOpen=False, fLedShort=False, fLedHardShort=False,
             fLedDim=False, fCurrentHigh=False, fVoltLow=False, fVoltHigh=False,
             fCurrentWire=False, fLightWire=False, fClampStuck=False, fPinsStuck=False,
             fSupplyOff=False, fRejectMissed=False)

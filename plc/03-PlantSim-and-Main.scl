@@ -19,12 +19,14 @@ VERSION : 0.1
       u : Real;
       i : Real;
       lux : Real;
+      rawI : Real;
    END_VAR
 
    VAR CONSTANT
       T_CLAMP : Time := T#400MS;
       T_PINS : Time := T#300MS;
       I_SHORT : Real := 1.8;
+      I_HARD_SHORT : Real := 3.0;
    END_VAR
 
 
@@ -81,6 +83,9 @@ BEGIN
 	        IF "SimCtrl".fLedOpen THEN
 	            #i := 0.0;
 	            #lux := 0.0;
+	        ELSIF "SimCtrl".fLedHardShort THEN
+	            #i := #I_HARD_SHORT;
+	            #lux := 0.0;
 	        ELSIF "SimCtrl".fLedShort THEN
 	            #i := #I_SHORT;
 	            #lux := 0.0;
@@ -98,7 +103,13 @@ BEGIN
 
 	    // Back to raw values: 0..27648 is 0 V..30 V, 4..20 mA is 0..2 A and 0..2000 lx.
 	    "AI_Voltage" := REAL_TO_INT(#u / 30.0 * 27648.0);
-	    "AI_Current" := REAL_TO_INT(#i / 2.0 * 27648.0);
+	    // Above 32511 (about 23.5 mA) the module reports overflow, 32767.
+	    #rawI := #i / 2.0 * 27648.0;
+	    IF #rawI > 32511.0 THEN
+	        "AI_Current" := 32767;
+	    ELSE
+	        "AI_Current" := REAL_TO_INT(#rawI);
+	    END_IF;
 	    "AI_Light" := REAL_TO_INT(#lux / 2000.0 * 27648.0);
 	    // A broken 4-20 mA wire makes the module report 32767 (overflow).
 	    IF "SimCtrl".fCurrentWire THEN

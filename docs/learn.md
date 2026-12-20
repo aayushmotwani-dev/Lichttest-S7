@@ -89,7 +89,11 @@ The analog module gives a number from 0 to 27648. `Scale` turns it into volts,
 amps or lux, with the calibration gain and offset from the HMI. A 4-20 mA
 signal has a built-in wire check: 4 mA means "zero", so 0 mA can only mean a
 broken wire. The module then reports 32767, and the program raises F07
-instead of failing a good part.
+instead of failing a good part. One case is different: on the current channel,
+32767 while the power is on can also be a hard short, and the two cannot be
+told apart. The program then plays safe: it switches the power off and marks
+the part NOK SHORT. If the signal stays at 32767 with the power off, the wire
+is broken and F07 follows, but the NOK record is kept.
 
 ## 7. Why the simulation block exists
 

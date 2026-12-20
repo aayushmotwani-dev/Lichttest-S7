@@ -46,6 +46,8 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | B7 | `fVoltLow` + `fLedDim` | 2 U_LOW | first failing check wins | |
 | B8 | any NOK | - | Red lamp, flap unlocked, yellow flashing. Step 110 until the part is in the box, then step 10 | |
 | B9 | any NOK, `fRejectMissed` | - | `putInReject`: part leaves the fixture but the slot does not see it. After 30 s warning F09 and horn. Reset: horn off, 30 s again. Clear `fRejectMissed`, `partIn` 1 then `putInReject` again → step 10 | |
+| B10 | `fLedHardShort` (3 A, module reads 32767) | 1 SHORT | Power off at once in step 40, warning F06, no F07 | |
+| B11 | any NOK | - | Light barrier interrupted while the part is still in the fixture, then the part taken out: stays in step 110 | |
 
 ## C. Faults
 
@@ -57,8 +59,8 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | C4 | During test | `guardOpen` = 1 | F02, power off, step 900 | |
 | C5 | `fClampStuck` | Normal start | F03 after 2 s in step 20 | |
 | C6 | `fPinsStuck` | Normal start | F04 after 2 s in step 30 | |
-| C7 | `fCurrentWire` | Normal start | F07 in step 40, no verdict, no record | |
-| C8 | `fLightWire` | Normal start | F07 | |
+| C7 | `fCurrentWire` | Normal start | F07 in step 20, power never on, no verdict, no record | |
+| C8 | `fLightWire` | Normal start | F07 in step 20 | |
 | C9 | During steps 20-80 | `partIn` = 0 | F10, step 900 | |
 | C10 | After any fault | Reset, normal start | Same serial tested again, record written once | |
 | C11 | NOK part in step 110 | `estop` = 1, then 0, Reset | Back to step 110, part must still go into the reject box | |
@@ -66,6 +68,8 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | C13 | F09 horn on in step 110 | `estop` = 1 | Horn off in step 900 | |
 | C14 | `fVoltLow`, step 70 (after the verdict) | `estop` = 1, then 0, Reset | Steps 0, 90, 110: record U_LOW written once, part must go into the reject box | |
 | C15 | Normal start, in step 40 | `fClampStuck` = 1 | F03 at once, power off, step 900 | |
+| C16 | Normal start, in step 50 | `fCurrentWire` = 1 | Power off at once, NOK SHORT. F07 in step 70. Reset: steps 0, 90, 110, one record SHORT, part into the reject box | |
+| C17 | Normal start, in step 30 | `fCurrentWire` = 1 | F07 at once, power never on, no record. Clear the bit, Reset: tested again, OK | |
 
 ## D. Stop and modes
 

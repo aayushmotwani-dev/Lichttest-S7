@@ -27,7 +27,8 @@ Shared limits for both variants:
 - Supply voltage at the module must be within ±5 % of nominal.
 - Short circuit: current above 1.5 A at any time during the test → stop the
   test at once and switch the power off. This check uses the current without
-  calibration, so a wrong gain or offset cannot hide a short.
+  calibration, so a wrong gain or offset cannot hide a short. A current
+  signal above the sensor range (21 mA) while powered counts as a short too.
 - Settle time after power on: 500 ms before measuring.
 - Each value is the mean of 10 samples, one every 50 ms.
 
@@ -66,8 +67,8 @@ does not depend on the PLC program.
 9. Verdict:
    - OK: green lamp. Operator removes the part.
    - NOK: red lamp, reject flap unlocks. The operator must drop the part
-     into the reject box. The light barrier confirms it. Only then can the
-     next cycle start.
+     into the reject box. The light barrier confirms it, and it only counts
+     once the part has left the fixture. Only then can the next cycle start.
 10. The result record is stored and the counters update.
 
 Target cycle time: 12 s or less from Start to verdict.
@@ -89,8 +90,8 @@ Target cycle time: 12 s or less from Start to verdict.
 | F03 | Clamp did not close / open in 2 s, or lost "closed" while the pins are on the part | Cycle aborted |
 | F04 | Contact pins did not reach position in 2 s, or lost "down" while powered | Cycle aborted |
 | F05 | Test supply not ready | Cycle does not start |
-| F06 | Short circuit (current > 1.5 A) | Power off at once, part is NOK |
-| F07 | Current or light sensor signal broken (below 3.6 mA or above 21 mA) | Cycle aborted, no verdict |
+| F06 | Short circuit (current > 1.5 A, or current signal above 21 mA while powered) | Power off at once, part is NOK |
+| F07 | Sensor signal broken: light below 3.6 mA or above 21 mA, or current below 3.6 mA, from clamping to the end of measuring; current above 21 mA while the power is off | Cycle aborted. Before power on: no verdict, no record. After a short: the NOK SHORT record is kept |
 | F08 | No serial number | Cycle does not start |
 | F09 | NOK part not put in reject box within 30 s | Horn, waits for reset |
 | F10 | Part removed during cycle | Cycle aborted |
@@ -104,6 +105,16 @@ After F01-F04, F07 and F10 the station needs Reset, and the part is tested again
 If the fault comes after the verdict (end of step 60), the station homes,
 stores the record if it is not stored yet, and goes back to the verdict step
 instead, so a NOK part still has to pass the reject box.
+
+A hard short and a broken current wire read the same while powered: the
+signal is above 21 mA. The station treats both as a short, so the part is NOK
+SHORT and the power goes off at once. After the power is off (steps 70 and 80)
+it checks the current again. If the signal is still above 21 mA there was no
+real current, so the wire is broken: F07. The NOK record is still stored after
+Reset and the part still goes into the reject box. So a wire that breaks
+during the measurement gives a NOK SHORT record plus F07. This is on purpose:
+a part is never passed, and never tested again and again, on a reading the
+station cannot trust.
 
 ## 7. Traceability and counters
 
@@ -124,7 +135,8 @@ stored after a fault has cycle time 0, because the cycle was interrupted.
 
 The simulation block can be told to misbehave, from a separate HMI page:
 
-- LED open (no current), LED short, dim LED (low brightness)
+- LED open (no current), LED short (1.8 A), hard LED short (3 A, above the
+  sensor range), dim LED (low brightness)
 - LED current too high (but below the short-circuit level)
 - supply voltage too low or too high
 - broken current or light sensor wire

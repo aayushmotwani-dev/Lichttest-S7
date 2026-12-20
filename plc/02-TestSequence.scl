@@ -94,8 +94,9 @@ BEGIN
 	END_REGION
 
 	REGION Checks that run in many steps
-	    // Order matters: a broken wire (F07) must win over the short check,
-	    // because a broken wire also reads as a very high current.
+	    // Order matters: the broken-signal checks (F07) come before the short check.
+	    // A current above the sensor range while powered is treated as a short,
+	    // because a broken wire and a hard short read the same (fail-safe NOK).
 	    #stepIn := #stepNo;
 	    IF NOT "DI_EStopOk" AND #stepNo <> 900 THEN
 	        #fault := 1;
@@ -114,12 +115,18 @@ BEGIN
 	        // end position lost while powered
 	        #fault := 4;
 	        #stepNo := 900;
-	    ELSIF (#stepNo = 40 OR #stepNo = 50)
-	        AND ("AI_Current" < #RAW_MIN OR "AI_Current" > #RAW_MAX
-	        OR "AI_Light" < #RAW_MIN OR "AI_Light" > #RAW_MAX) THEN
+	    ELSIF #stepNo >= 20 AND #stepNo <= 50
+	        AND ("AI_Current" < #RAW_MIN OR "AI_Light" < #RAW_MIN OR "AI_Light" > #RAW_MAX) THEN
+	        #fault := 7;
+	        #stepNo := 900;
+	    ELSIF "AI_Current" > #RAW_MAX
+	        AND (#stepNo = 20 OR #stepNo = 30 OR #stepNo = 70 OR #stepNo = 80) THEN
+	        // Above 21 mA with the power off: no real current, so the wire is broken.
+	        // In 70 and 80 a verdict made before is stored after Reset (step 0 to 90).
 	        #fault := 7;
 	        #stepNo := 900;
 	    ELSIF (#stepNo = 40 OR #stepNo = 50) AND #iShort > #SHORT_LIMIT THEN
+	        // Above 1.5 A, or above the sensor range (a broken wire too): NOK SHORT.
 	        #warning := 6;
 	        #reason := 1;
 	        #u := #uNow;
@@ -326,7 +333,9 @@ BEGIN
 	            END_IF;
 
 	        110: // NOK, part must go into the reject box
-	            IF #rSlot.Q THEN
+	            // The part must leave the fixture first, then pass the slot, so
+	            // something else in the slot cannot stand in for the part.
+	            IF #rSlot.Q AND NOT "DI_PartPresent" THEN
 	                #rejectSeen := TRUE;
 	            END_IF;
 	            IF #rejectSeen AND NOT "DI_PartPresent" THEN

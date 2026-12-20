@@ -27,7 +27,7 @@ forgotten "on" when a step is left early.
 | 80 | Unclamp | yellow | clamp open → 90 | 2 s → F03 |
 | 90 | Store result | yellow | record written → 100 (OK) or 110 (NOK) | |
 | 100 | OK, remove part | green | part removed → 10 | |
-| 110 | NOK, reject part | red, reject flap unlocked, yellow flashing | part removed and seen in reject slot → 10 | 30 s → warning F09, horn until Reset, then 30 s again |
+| 110 | NOK, reject part | red, reject flap unlocked, yellow flashing | part out of the fixture, then seen in the reject slot → 10 | 30 s → warning F09, horn until Reset, then 30 s again |
 | 200 | Manual | as commanded on the HMI | key switch back to Auto → 0 (pins down: via 70 and 80) | |
 | 900 | Fault | red flashing | Reset pressed and cause gone → 0 | |
 
@@ -66,8 +66,9 @@ These are checked before the step logic on every PLC cycle:
 | Part missing | 20-80 | F10 → step 900 |
 | Clamp closed signal lost | 30-60 | F03 → step 900 |
 | Pins down signal lost | 40-50 | F04 → step 900 |
-| Current or light signal broken | 40-50 | F07 → step 900 |
-| Current above 1.5 A, without calibration | 40-50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
+| Light signal broken, or current below 3.6 mA | 20-50 | F07 → step 900 |
+| Current signal above 21 mA, power off | 20-30, 70-80 | F07 → step 900 (in 70-80 the verdict is stored after Reset) |
+| Current above 1.5 A without calibration, or signal above 21 mA | 40-50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
 | Key switch moved to Manual | 0, 10 | → step 200 |
 | Key switch moved to Manual | 20-80 | test aborted, see below |
 | Stop pressed | 20-80 | test aborted, see below |

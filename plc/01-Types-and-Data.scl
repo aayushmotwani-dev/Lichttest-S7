@@ -126,6 +126,7 @@ NON_RETAIN
       // fault injection
       fLedOpen : Bool;
       fLedShort : Bool;
+      fLedHardShort : Bool;     // 3 A, above the current sensor range
       fLedDim : Bool;
       fCurrentHigh : Bool;
       fVoltLow : Bool;

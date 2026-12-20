@@ -25,6 +25,7 @@ class Invariants:
         self.slot_seen = False
         self.records_this_cycle = 0
         self.slot_before = False
+        self.cycle = dict(reached40=False, fault=False, aborted=False, short=False, f07=False)
 
     def before(self):
         h = self.st.Hmi
@@ -77,6 +78,15 @@ class Invariants:
         if not 0.0 <= h.fpy <= 100.0:
             self.fail(f'FPY {h.fpy}')
 
+        cyc = self.cycle
+        if sb == 10 and s == 20:
+            self.cycle = cyc = dict(reached40=False, fault=False, aborted=False, short=False, f07=False)
+        cyc['reached40'] |= s == 40
+        cyc['fault'] |= s == 900
+        cyc['f07'] |= s == 900 and seq.fault == 7
+        cyc['aborted'] |= seq.aborted
+        cyc['short'] |= sb in (40, 50) and io.AI_Current > RAW_1A5
+
         if sb == 60 and s == 70 and not seq.aborted:
             if self.verdict_open:
                 self.fail('second verdict before the first was stored')
@@ -87,6 +97,8 @@ class Invariants:
             last = h.last
             if last.ok != self.verdict_ok or last.ok != (last.reason == 0):
                 self.fail('record does not match the verdict')
+            if cyc['short'] and last.reason != 1:
+                self.fail('more than 1.5 A was read while powered, but the record is not SHORT')
             self.records += 1
             self.records_this_cycle += 1
             if self.records_this_cycle > 1:
@@ -95,7 +107,7 @@ class Invariants:
             self.nok_open, self.slot_seen = not last.ok, False
         if st.Results.stored != min(self.records, 100) or st.Results.nextIdx != self.records % 100:
             self.fail('ring buffer index or count wrong')
-        if io.DI_RejectSlot and not self.slot_before and sb == 110:
+        if io.DI_RejectSlot and not self.slot_before and sb == 110 and not io.DI_PartPresent:
             self.slot_seen = True
         self.slot_before = io.DI_RejectSlot
         if s == 10 and sb != 10:
@@ -103,6 +115,15 @@ class Invariants:
                 self.fail('verdict lost: ready again without a record')
             if self.nok_open and not self.slot_seen:
                 self.fail('NOK part left without passing the reject slot')
+            if (cyc['reached40'] and self.records_this_cycle == 0
+                    and not cyc['fault'] and not cyc['aborted']):
+                self.fail('cycle reached step 40 but ended without record, fault or abort')
+            if cyc['short'] and self.records_this_cycle == 0 and not cyc['fault']:
+                self.fail('short read, but neither a NOK record nor a fault')
+            if cyc['short'] and self.records_this_cycle == 0 and cyc['f07']:
+                self.fail('short read but ended as F07 without a NOK record: '
+                          'the part would be tested again and again')
+            self.cycle = dict(reached40=False, fault=False, aborted=False, short=False, f07=False)
             self.nok_open = False
             self.records_this_cycle = 0
 
@@ -281,6 +302,18 @@ class B_NokParts(unittest.TestCase):
         self.assertEqual((b.hmi.last.reason, b.hmi.warning), (1, 6))
         self.assertAlmostEqual(b.hmi.last.i, 1.8, delta=0.001)
 
+    def test_B10_hard_short_3A(self):
+        b = ready_bench()
+        b.sim.fLedHardShort = True
+        b.start()
+        b.until(lambda: b.step == 40)
+        self.assertEqual(b.io.AI_Current, 0)
+        b.scan()
+        self.assertEqual((b.step, b.io.DQ_TestPower), (60, False))
+        b.until(lambda: b.step in (110, 900))
+        self.assertEqual((b.step, b.hmi.fault, b.hmi.warning), (110, 0, 6))
+        self.assertEqual((b.hmi.last.reason, b.hmi.last.ok), (1, False))
+
     def test_B2_volt_low(self):
         _, rec = self.nok(fVoltLow=True)
         self.assertEqual(rec.reason, 2)
@@ -318,6 +351,18 @@ class B_NokParts(unittest.TestCase):
             yellow.add(b.io.DQ_LampYellow)
         self.assertEqual(yellow, {True, False})
         b.run(5000)
+        self.assertEqual(b.step, 110)
+        b.press('putInReject')
+        self.assertEqual(b.step, 10)
+
+    def test_B11_slot_before_part_out_does_not_count(self):
+        b, _ = self.nok(fLedOpen=True)
+        b.st.force = {'DI_RejectSlot': True}       # a hand in the slot, part still in place
+        b.scan(3)
+        b.st.force = {}
+        b.scan()
+        b.sim.partIn = False
+        b.run(1000)
         self.assertEqual(b.step, 110)
         b.press('putInReject')
         self.assertEqual(b.step, 10)
@@ -394,9 +439,46 @@ class C_Faults(unittest.TestCase):
             with self.subTest(bit=bit):
                 b = ready_bench()
                 setattr(b.sim, bit, True)
-                b.test_part()
-                self.assertEqual((b.step, b.hmi.fault, b.trace[-2]), (900, 7, 40))
+                b.start()
+                powered = False
+                while b.step not in (100, 110, 900):
+                    b.scan()
+                    powered |= b.io.DQ_TestPower
+                self.assertEqual((b.step, b.hmi.fault, b.trace[-2]), (900, 7, 20))
+                self.assertFalse(powered)
                 self.assertEqual((b.hmi.total, b.st.Results.stored), (0, 0))
+
+    def test_C16_wire_break_while_measuring_gives_nok_and_f07(self):
+        b = ready_bench()
+        b.start()
+        b.until(lambda: b.step == 50)
+        b.sim.fCurrentWire = True
+        b.scan()
+        self.assertEqual((b.step, b.io.DQ_TestPower, b.hmi.warning), (60, False, 6))
+        b.until(lambda: b.step == 900)
+        self.assertEqual((b.trace[-2], b.hmi.fault, b.hmi.total), (70, 7, 0))
+        b.scan(3)
+        b.press('reset')
+        b.until(lambda: b.step == 110, ms=1000)       # wire still broken
+        self.assertEqual(b.trace[-3:], [0, 90, 110])
+        self.assertEqual((b.hmi.total, b.hmi.last.reason, b.hmi.last.ok), (1, 1, False))
+        b.press('putInReject')
+        self.assertEqual(b.step, 10)
+
+    def test_C17_wire_break_in_step_30_before_power(self):
+        b = ready_bench()
+        b.start()
+        b.until(lambda: b.step == 30)
+        b.sim.fCurrentWire = True
+        b.scan()
+        self.assertEqual((b.step, b.hmi.fault, b.io.DQ_TestPower), (900, 7, False))
+        b.sim.fCurrentWire = False
+        b.scan(3)
+        b.press('reset')
+        b.ready()
+        rec = b.test_part()                             # repaired wire: tested again
+        self.assertTrue(rec.ok)
+        self.assertEqual(b.hmi.total, 1)
 
     def test_C9_part_removed_in_every_step_20_to_80(self):
         for step in (20, 30, 40, 50, 60, 70, 80):
@@ -916,7 +998,7 @@ def monkey(seed, scans=SCANS):
     rng = random.Random(seed)
     b = Bench()
     sim, hmi = b.sim, b.hmi
-    faults = ('fLedOpen', 'fLedShort', 'fLedDim', 'fCurrentHigh', 'fVoltLow', 'fVoltHigh',
+    faults = ('fLedOpen', 'fLedShort', 'fLedHardShort', 'fLedDim', 'fCurrentHigh', 'fVoltLow', 'fVoltHigh',
               'fCurrentWire', 'fLightWire', 'fClampStuck', 'fPinsStuck', 'fSupplyOff',
               'fRejectMissed')
     seen = set()
@@ -936,7 +1018,7 @@ def monkey(seed, scans=SCANS):
         flip('partIn', 0.01, 0.0005)
         flip('putInReject', 0.001 if b.step == 110 else 0.0005, 0.3)
         for f in faults:
-            flip(f, 0.0003, 0.002)
+            flip(f, 0.0003, 0.004)
         if rng.random() < 0.003:
             hmi.serial = rng.choice(('', 'A', 'B', '0', 'SN-1234567890123456'))
         if rng.random() < 0.001:

@@ -148,8 +148,8 @@ Faults stop the station (red, alarm class "Alarm"). Warnings only inform
 | F03 | Alarm | Clamp did not reach position | No "closed" within 2 s, no "open" within 2 s, or "closed" lost during the test | Check air pressure and the clamp sensor, press Reset |
 | F04 | Alarm | Contact pins did not reach position | No "down" or "up" within 2 s, or "down" lost while powered | Check the pin unit and its sensors, press Reset |
 | F05 | Warning | Test supply not ready | Supply "ready" contact off at Start | Switch on or reset the test supply, press Start again |
-| F06 | Warning | Short circuit on the part | Current above 1.5 A while powered | None at the station. The part is NOK and goes into the reject box |
-| F07 | Alarm | Current or light sensor signal broken | 4-20 mA signal below 3.6 mA or above 21 mA | Check the sensor wire and plug, press Reset. No verdict was made |
+| F06 | Warning | Short circuit on the part | Current above 1.5 A, or current signal above 21 mA, while powered | None at the station. The part is NOK and goes into the reject box |
+| F07 | Alarm | Current or light sensor signal broken | Light signal below 3.6 mA or above 21 mA, current below 3.6 mA, or current above 21 mA with the power off | Check the sensor wire and plug, press Reset. If F06 came first, the part is NOK SHORT and goes into the reject box; otherwise no verdict was made |
 | F08 | Warning | No serial number | Start pressed with an empty serial | Scan or type the serial, press Start again |
 | F09 | Warning | NOK part not in the reject box | 30 s in step 110 without the reject slot seeing the part | Put the part into the reject box. Reset silences the horn for another 30 s |
 | F10 | Alarm | Part removed during test | "Part present" lost in steps 20-80 | Put the part back, press Reset. The part is tested again |

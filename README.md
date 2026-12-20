@@ -25,7 +25,7 @@ switchable faults, so the station can be tested in PLCSIM without hardware.
 ## Status
 
 - Done: specification, I/O list, step sequence, SCL sources, test plan,
-  HMI screen description, a Python model of the sequence with 64 tests.
+  HMI screen description, a Python model of the sequence with 68 tests.
 - Not done yet: compiling the SCL in TIA Portal, building the WinCC Unified
   screens, running the test plan in PLCSIM. These wait for the TIA Portal trial.
 - The SCL has been checked by reading it against the step table and by the
@@ -40,6 +40,8 @@ Points to confirm on first compile:
 - `REAL_TO_LREAL`, `LREAL_TO_REAL`, `INT_TO_LREAL` in step 50.
 - `REAL_TO_INT` in `PlantSim`: the Python model rounds to the nearest
   integer, ties to even. No test depends on the tie case.
+- The analog module reports 32767 above 32511 (overflow) and for a broken
+  4-20 mA wire. `PlantSim` and F07 rely on this; check it in the module manual.
 - Generating OB1 "Main" from source replaces the empty OB1 of a new project.
 - `PlantSim` writes the input image. This works because the CPU reads the
   inputs once at the start of each cycle, but watch tables can show the real
