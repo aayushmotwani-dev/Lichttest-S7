@@ -75,7 +75,7 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 
 | No. | Setup | Action | Expected | Result |
 |-----|-------|--------|----------|--------|
-| D1 | During step 50 | `stop` = 1 | Steps 60, 70, 80, 0 in that order (power off, pins up, clamp open), no record | |
+| D1 | During step 50 | `stop` = 1 | Steps 60, 70, 80, 90, 0 in that order (power off, pins up, clamp open). One ABORTED record: values 0 and not measured, cycle time so far. Aborted counter 1, total and FPY unchanged, F11 shown | |
 | D2 | In step 110 | `stop` = 1 | Stays in 110 until the part is in the box | |
 | D3 | In step 10 | `manual` = 1 | Step 200 | |
 | D4 | Step 200 | `manPins` = 1 with clamp open | Pins stay up, command cleared | |
@@ -86,6 +86,8 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | D9 | Step 200, pins down | `manual` = 0 | Steps 70, 80, 0: pins up before the clamp opens | |
 | D10 | `fLedShort`, normal start | `stop` = 1 right after the short | Stop ignored, part ends NOK SHORT | |
 | D11 | Step 70 (verdict made) | `stop` = 1 | Stop ignored until the part is out, record written | |
+| D12 | During step 60 (measured) | `stop` = 1 | ABORTED record with the measured values, marked measured | |
+| D13 | D1, then `guardOpen` = 1 in step 70 | Reset | F02, no record, aborted counter 0. Then Manual, pins down, back to Auto: still no record | |
 
 ## E. Data
 
@@ -95,6 +97,7 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | E2 | `newShift` = 1 | Counters 0, FPY 0, `newShift` back to 0 | |
 | E3 | Calibration gain 1.1 on voltage | U shown ≈ 13.2 V for LM-12, part NOK U_HIGH | |
 | E4 | Calibration gain 0 on current, `fLedShort`, normal start | NOK SHORT, power off at once (the short check ignores calibration) | |
+| E5 | Serial with an ABORTED record only | Normal start, then the same serial again | First run OK, not a retest, FPY counts it. Second run is a retest. F11 cleared by the first Start | |
 
 The expected cycle time in A2 comes from the simulation: clamp 0.4 s, pins
 0.3 s, settle 0.5 s, measure 0.5 s, discharge 0.2 s, pins up 0.3 s, unclamp

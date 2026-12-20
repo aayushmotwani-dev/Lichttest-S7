@@ -66,11 +66,11 @@ The step name comes from a text list on `Hmi.stepNo`: 0 Home, 10 Ready,
 | Serial | IO field, string, 20 characters | `Hmi.serial` | stands in for the barcode scanner |
 | Part present, guard, supply | square, filled = 1, plus the text 0 / 1 | `DI_PartPresent`, `DI_GuardClosed`, `DI_SupplyReady` | grey; no green |
 | Signal tower | three circles with the word next to each | `DQ_LampGreen`, `DQ_LampYellow`, `DQ_LampRed` | the only green on any screen, because it is a picture of the real lamp |
-| Last result | IO fields, output only | `Hmi.last.serial`, `.variantName`, `.u`, `.i`, `.lux`, `.cycleTime`, `.retest` | U with 2 decimals, I with 3, E with 0 |
-| Verdict | text field | `Hmi.last.ok` | "OK" on grey, "NOK" on red with the reason text |
+| Last result | IO fields, output only | `Hmi.last.serial`, `.variantName`, `.u`, `.i`, `.lux`, `.cycleTime`, `.retest` | U with 2 decimals, I with 3, E with 0. When `.measured` = 0 the fields show "not measured" instead of 0 |
+| Verdict | text field | `Hmi.last.ok`, `Hmi.last.aborted` | "OK" on grey, "NOK" on red with the reason text, "ABORTED" on grey with "Part not tested: test again" |
 | Reason | text list | `Hmi.last.reason` | 0 OK, 1 SHORT, 2 U_LOW, 3 U_HIGH, 4 I_LOW, 5 I_HIGH, 6 LUX_LOW |
 | Limit bars | bar, with the OK band drawn as two lines | value and `TestSequence_DB.rcp` | grey bar, the value marker turns red outside the band |
-| Shift counters | IO fields, output only | `Hmi.total`, `.okCount`, `.nokCount`, `.fpy` | FPY with 1 decimal and "%" |
+| Shift counters | IO fields, output only | `Hmi.total`, `.okCount`, `.nokCount`, `.abortedCount`, `.fpy` | FPY with 1 decimal and "%". Aborted is shown apart from total |
 
 The limit bars read the recipe of the running test from the instance DB, so
 they match the verdict even if the variant was changed on the screen. That
@@ -79,7 +79,7 @@ needs the instance DB values to be visible to the HMI (on by default).
 ## 4. Results (level 2)
 
 - The last record in full, as on the overview, plus the time stamp `Hmi.last.stamp`.
-- Shift counters and FPY.
+- Shift counters (total, OK, NOK, aborted) and FPY.
 - Button "Start new shift": opens a confirm window ("Clear the counters of this
   shift?" Yes / No). Yes writes `Hmi.newShift` = 1. Needs the shift lead login.
 - The ring buffer `"Results".buf` holds the last 100 records. The screen shows
@@ -139,7 +139,7 @@ come from PlantSim" in the header.
 ## 7. Alarms
 
 Faults stop the station (red, alarm class "Alarm"). Warnings only inform
-(yellow, class "Warning"). Text = what the operator sees in the alarm line.
+(yellow, class "Warning"). F11 is information only (cyan, class "Message"). Text = what the operator sees in the alarm line.
 
 | Code | Class | Text | Cause | Action |
 |------|-------|------|-------|--------|
@@ -153,6 +153,7 @@ Faults stop the station (red, alarm class "Alarm"). Warnings only inform
 | F08 | Warning | No serial number | Start pressed with an empty serial | Scan or type the serial, press Start again |
 | F09 | Warning | NOK part not in the reject box | 30 s in step 110 without the reject slot seeing the part | Put the part into the reject box. Reset silences the horn for another 30 s |
 | F10 | Alarm | Part removed during test | "Part present" lost in steps 20-80 | Put the part back, press Reset. The part is tested again |
+| F11 | Message (cyan) | Part not tested: test again | Stop or the key switch ended the test before the verdict. An ABORTED record was stored | Test the part again. Shown until the next Start |
 
 The alarm screen (navigation "Alarms") shows active alarms first, newest at
 the top, with acknowledged and unacknowledged shown by text and icon, and the

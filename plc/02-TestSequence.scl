@@ -42,6 +42,8 @@ VERSION : 0.1
       warning : Int;
       rejectSeen : Bool;
       aborted : Bool;           // test stopped, leave the fixture without a verdict
+      abortRec : Bool;          // a started test was stopped: write an ABORTED record
+      measured : Bool;          // u, i, lux hold measured values
       afterHome : Int := 10;    // where step 0 goes: 10, or back to 100/110 when a verdict waits
    END_VAR
 
@@ -132,6 +134,7 @@ BEGIN
 	        #u := #uNow;
 	        #i := #iNow;
 	        #lux := #luxNow;
+	        #measured := TRUE;
 	        #stepNo := 60;            // power goes off in this PLC cycle
 	    ELSIF NOT "DI_ModeAuto" AND (#stepNo = 0 OR #stepNo = 10) THEN
 	        #stepNo := 200;
@@ -142,6 +145,7 @@ BEGIN
 	        // Once a short is found (#reason = 1) or the verdict is made
 	        // (#afterHome = 90) the test runs to its record.
 	        #aborted := TRUE;
+	        #abortRec := TRUE;
 	        CASE #stepNo OF
 	            20:
 	                #stepNo := 80;
@@ -187,6 +191,8 @@ BEGIN
 	                    #serial := "Hmi".serial;
 	                    #reason := 0;
 	                    #ok := FALSE;
+	                    #abortRec := FALSE;
+	                    #measured := FALSE;
 	                    #stepNo := 20;
 	                END_IF;
 	            END_IF;
@@ -226,6 +232,7 @@ BEGIN
 	                    #u := LREAL_TO_REAL(#sumU / INT_TO_LREAL(#nSamples));
 	                    #i := LREAL_TO_REAL(#sumI / INT_TO_LREAL(#nSamples));
 	                    #lux := LREAL_TO_REAL(#sumLux / INT_TO_LREAL(#nSamples));
+	                    #measured := TRUE;
 	                    #stepNo := 60;
 	                END_IF;
 	            END_IF;
@@ -245,7 +252,7 @@ BEGIN
 	                        #reason := 6;
 	                    END_IF;
 	                END_IF;
-	                #ok := #reason = 0;
+	                #ok := #reason = 0 AND NOT #aborted;
 	                // From here on the verdict is kept. After a fault the station
 	                // homes and then stores it in step 90.
 	                IF NOT #aborted THEN
@@ -263,7 +270,8 @@ BEGIN
 	            END_IF;
 
 	        80: // Unclamp
-	            IF "DI_ClampOpen" AND #aborted THEN
+	            // Leaving manual mode needs no record; a stopped test gets ABORTED in 90.
+	            IF "DI_ClampOpen" AND #aborted AND NOT #abortRec THEN
 	                #stepNo := 0;
 	            ELSIF "DI_ClampOpen" THEN
 	                #stepNo := 90;
@@ -272,12 +280,14 @@ BEGIN
 	                #stepNo := 900;
 	            END_IF;
 
-	        90: // Store result
+	        90: // Store result (OK, NOK or ABORTED)
 	            // ponytail: linear search over the last 100 records only. A real line
 	            // would ask the MES or a database whether the serial was tested before.
+	            // ABORTED records do not count: a serial with only those is untested.
 	            #retest := FALSE;
 	            FOR #k := 0 TO 99 DO
-	                IF #k < "Results".stored AND "Results".buf[#k].serial = #serial THEN
+	                IF #k < "Results".stored AND "Results".buf[#k].serial = #serial
+	                    AND NOT "Results".buf[#k].aborted THEN
 	                    #retest := TRUE;
 	                END_IF;
 	            END_FOR;
@@ -294,6 +304,13 @@ BEGIN
 	            "Hmi".last.reason := #reason;
 	            "Hmi".last.retest := #retest;
 	            "Hmi".last.cycleTime := #tCycle.ET;
+	            "Hmi".last.aborted := #abortRec;
+	            "Hmi".last.measured := #measured;
+	            IF NOT #measured THEN
+	                "Hmi".last.u := 0.0;
+	                "Hmi".last.i := 0.0;
+	                "Hmi".last.lux := 0.0;
+	            END_IF;
 
 	            "Results".buf["Results".nextIdx] := "Hmi".last;
 	            "Results".nextIdx := ("Results".nextIdx + 1) MOD 100;
@@ -301,28 +318,36 @@ BEGIN
 	                "Results".stored := "Results".stored + 1;
 	            END_IF;
 
-	            "Hmi".total := "Hmi".total + 1;
-	            IF #ok THEN
-	                "Hmi".okCount := "Hmi".okCount + 1;
+	            IF #abortRec THEN
+	                // Stopped before the verdict: no OK, NOK or FPY count.
+	                "Hmi".abortedCount := "Hmi".abortedCount + 1;
+	                #warning := 11;
+	                #abortRec := FALSE;
+	                #stepNo := 0;
 	            ELSE
-	                "Hmi".nokCount := "Hmi".nokCount + 1;
-	            END_IF;
-	            IF NOT #retest THEN
-	                "Hmi".firstTested := "Hmi".firstTested + 1;
+	                "Hmi".total := "Hmi".total + 1;
 	                IF #ok THEN
-	                    "Hmi".firstOk := "Hmi".firstOk + 1;
+	                    "Hmi".okCount := "Hmi".okCount + 1;
+	                ELSE
+	                    "Hmi".nokCount := "Hmi".nokCount + 1;
 	                END_IF;
-	            END_IF;
+	                IF NOT #retest THEN
+	                    "Hmi".firstTested := "Hmi".firstTested + 1;
+	                    IF #ok THEN
+	                        "Hmi".firstOk := "Hmi".firstOk + 1;
+	                    END_IF;
+	                END_IF;
 
-	            // A fault from now on returns to step 100 or 110 after Reset (via
-	            // step 0), so a NOK part can never skip the reject box.
-	            IF #ok THEN
-	                #afterHome := 100;
-	                #stepNo := 100;
-	            ELSE
-	                #rejectSeen := FALSE;
-	                #afterHome := 110;
-	                #stepNo := 110;
+	                // A fault from now on returns to step 100 or 110 after Reset (via
+	                // step 0), so a NOK part can never skip the reject box.
+	                IF #ok THEN
+	                    #afterHome := 100;
+	                    #stepNo := 100;
+	                ELSE
+	                    #rejectSeen := FALSE;
+	                    #afterHome := 110;
+	                    #stepNo := 110;
+	                END_IF;
 	            END_IF;
 
 	        100: // OK, operator removes the part
@@ -373,6 +398,7 @@ BEGIN
 	            END_IF;
 
 	        900: // Fault
+	            #abortRec := FALSE;     // a fault ends the cycle without a record
 	            // #tMs > 0: a Reset in the same scan as the fault does not count,
 	            // so the fault always shows on the HMI.
 	            IF #rReset.Q AND #tMs > 0 AND "DI_EStopOk" THEN
@@ -416,6 +442,7 @@ BEGIN
 	        "Hmi".nokCount := 0;
 	        "Hmi".firstTested := 0;
 	        "Hmi".firstOk := 0;
+	        "Hmi".abortedCount := 0;
 	    END_IF;
 	    IF "Hmi".firstTested > 0 THEN
 	        "Hmi".fpy := DINT_TO_REAL("Hmi".firstOk) / DINT_TO_REAL("Hmi".firstTested) * 100.0;

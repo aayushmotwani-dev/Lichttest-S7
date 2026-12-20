@@ -77,7 +77,8 @@ def Scale(raw, fullScale, gain, offset):
 
 def typResult():
     return SimpleNamespace(serial='', variantName='', stamp=0, u=0.0, i=0.0, lux=0.0,
-                           ok=False, reason=0, retest=False, cycleTime=0)
+                           ok=False, reason=0, retest=False, cycleTime=0,
+                           aborted=False, measured=False)
 
 
 def typRecipe(name='', uNom=0.0, iMin=0.0, iMax=0.0, luxMin=0.0):
@@ -116,6 +117,8 @@ class TestSequence:
         self.warning = 0
         self.rejectSeen = False
         self.aborted = False
+        self.abortRec = False
+        self.measured = False
         self.afterHome = 10
 
     def __call__(self):
@@ -166,12 +169,14 @@ class TestSequence:
             self.warning = 6
             self.reason = 1
             self.u, self.i, self.lux = uNow, iNow, luxNow
+            self.measured = True
             self.stepNo = 60
         elif not io.DI_ModeAuto and self.stepNo in (0, 10):
             self.stepNo = 200
         elif ((not io.DI_ModeAuto or not io.DI_BtnStopOk) and 20 <= self.stepNo <= 80
               and not self.aborted and self.reason == 0 and self.afterHome == 10):
             self.aborted = True
+            self.abortRec = True
             self.stepNo = {20: 80, 30: 70, 40: 60, 50: 60}.get(self.stepNo, self.stepNo)
         if self.stepNo != stepIn:
             tMs = 0
@@ -199,6 +204,8 @@ class TestSequence:
                     self.serial = Hmi.serial
                     self.reason = 0
                     self.ok = False
+                    self.abortRec = False
+                    self.measured = False
                     self.stepNo = 20
         elif s == 20:
             if io.DI_ClampClosed:
@@ -227,6 +234,7 @@ class TestSequence:
                     self.u = r32(self.sumU / self.nSamples)
                     self.i = r32(self.sumI / self.nSamples)
                     self.lux = r32(self.sumLux / self.nSamples)
+                    self.measured = True
                     self.stepNo = 60
         elif s == 60:
             if tMs >= self.T_DISCHARGE:
@@ -242,7 +250,7 @@ class TestSequence:
                         self.reason = 5
                     elif self.lux < rcp.luxMin:
                         self.reason = 6
-                self.ok = self.reason == 0
+                self.ok = self.reason == 0 and not self.aborted
                 if not self.aborted:
                     self.afterHome = 90
                 self.stepNo = 70
@@ -253,7 +261,7 @@ class TestSequence:
                 self.fault = 4
                 self.stepNo = 900
         elif s == 80:
-            if io.DI_ClampOpen and self.aborted:
+            if io.DI_ClampOpen and self.aborted and not self.abortRec:
                 self.stepNo = 0
             elif io.DI_ClampOpen:
                 self.stepNo = 90
@@ -263,7 +271,8 @@ class TestSequence:
         elif s == 90:
             retest = False
             for k in range(100):
-                if k < Results.stored and Results.buf[k].serial == self.serial:
+                if (k < Results.stored and Results.buf[k].serial == self.serial
+                        and not Results.buf[k].aborted):
                     retest = True
             last = Hmi.last
             last.serial = self.serial
@@ -274,26 +283,36 @@ class TestSequence:
             last.reason = self.reason
             last.retest = retest
             last.cycleTime = self.tCycle.ET
+            last.aborted = self.abortRec
+            last.measured = self.measured
+            if not self.measured:
+                last.u = last.i = last.lux = 0.0
             Results.buf[Results.nextIdx] = copy.copy(last)
             Results.nextIdx = (Results.nextIdx + 1) % 100
             if Results.stored < 100:
                 Results.stored += 1
-            Hmi.total += 1
-            if self.ok:
-                Hmi.okCount += 1
+            if self.abortRec:
+                Hmi.abortedCount += 1
+                self.warning = 11
+                self.abortRec = False
+                self.stepNo = 0
             else:
-                Hmi.nokCount += 1
-            if not retest:
-                Hmi.firstTested += 1
+                Hmi.total += 1
                 if self.ok:
-                    Hmi.firstOk += 1
-            if self.ok:
-                self.afterHome = 100
-                self.stepNo = 100
-            else:
-                self.rejectSeen = False
-                self.afterHome = 110
-                self.stepNo = 110
+                    Hmi.okCount += 1
+                else:
+                    Hmi.nokCount += 1
+                if not retest:
+                    Hmi.firstTested += 1
+                    if self.ok:
+                        Hmi.firstOk += 1
+                if self.ok:
+                    self.afterHome = 100
+                    self.stepNo = 100
+                else:
+                    self.rejectSeen = False
+                    self.afterHome = 110
+                    self.stepNo = 110
         elif s == 100:
             if not io.DI_PartPresent:
                 Hmi.serial = ''
@@ -327,6 +346,7 @@ class TestSequence:
                 if not (io.DI_ClampClosed and io.DI_PinsDown and io.DI_GuardClosed):
                     Hmi.manPower = False
         elif s == 900:
+            self.abortRec = False
             if self.rReset.Q and tMs > 0 and io.DI_EStopOk:
                 self.fault = 0
                 self.warning = 0
@@ -352,6 +372,7 @@ class TestSequence:
         if Hmi.newShift:
             Hmi.newShift = False
             Hmi.total = Hmi.okCount = Hmi.nokCount = Hmi.firstTested = Hmi.firstOk = 0
+            Hmi.abortedCount = 0
         if Hmi.firstTested > 0:
             Hmi.fpy = r32(r32(r32(Hmi.firstOk) / r32(Hmi.firstTested)) * 100.0)
         else:
@@ -457,7 +478,8 @@ class Station:
             variantNo=1, serial='', newShift=False, manClamp=False, manPins=False,
             manPower=False, calGain=[1.0, 1.0, 1.0], calOffset=[0.0, 0.0, 0.0],
             stepNo=0, fault=0, warning=0, uNow=0.0, iNow=0.0, luxNow=0.0, last=typResult(),
-            total=0, okCount=0, nokCount=0, firstTested=0, firstOk=0, fpy=0.0)
+            total=0, okCount=0, nokCount=0, firstTested=0, firstOk=0, abortedCount=0,
+            fpy=0.0)
         self.SimCtrl = SimpleNamespace(
             enabled=True, estop=False, guardOpen=False, start=False, stop=False, reset=False,
             manual=False, partIn=False, putInReject=False, fLedOpen=False, fLedShort=False, fLedHardShort=False,

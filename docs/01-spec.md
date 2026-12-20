@@ -95,6 +95,7 @@ Target cycle time: 12 s or less from Start to verdict.
 | F08 | No serial number | Cycle does not start |
 | F09 | NOK part not put in reject box within 30 s | Horn, waits for reset |
 | F10 | Part removed during cycle | Cycle aborted |
+| F11 | Test stopped before the verdict (Stop or key switch) | Message "Part not tested: test again" until the next Start, ABORTED record |
 
 Measurement results outside the limits are not faults. They make the part
 NOK with a reason code: U_LOW, U_HIGH, I_LOW, I_HIGH, LUX_LOW, SHORT.
@@ -118,18 +119,29 @@ station cannot trust.
 
 ## 7. Traceability and counters
 
-Each cycle writes one record:
+Each started cycle writes one record, unless a fault ends it before the
+verdict:
 
 - serial number, variant, date and time
-- measured voltage, current, brightness
-- verdict (OK / NOK) and reason code
+- measured voltage, current, brightness, and whether they were measured
+- verdict (OK, NOK or ABORTED) and reason code
 - cycle time
 
+A test stopped before the verdict (Stop or key switch) gets the verdict
+ABORTED, so the history shows that the serial was in the station but not
+tested. The record holds the cycle time so far. Voltage, current and
+brightness are stored only if the measurement had finished; otherwise they
+are 0 and marked as not measured. An ABORTED record never counts as OK.
+
 The PLC keeps the last 100 records in a ring buffer. The HMI logs every
-record to a file. Counters: total, OK, NOK, first pass yield (FPY) per shift.
-A serial number that was tested before is flagged as a retest. FPY counts
-only first tests. The check looks at the last 100 records only. A record
-stored after a fault has cycle time 0, because the cycle was interrupted.
+record to a file. Counters per shift: total, OK, NOK, aborted, first pass
+yield (FPY). Total, OK, NOK and FPY count OK and NOK records only.
+A serial number that already has an OK or NOK record is flagged as a retest.
+FPY counts only first tests, so a serial with only ABORTED records counts as
+a first test when it is tested. The check looks at the last 100 records only,
+and ABORTED records take buffer places too: a serial whose verdict is more
+than 100 records back counts as a first test again. A record stored after a
+fault has cycle time 0, because the cycle was interrupted.
 
 ## 8. Fault injection (for testing)
 

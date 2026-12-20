@@ -25,8 +25,10 @@ VERSION : 0.1
       lux : Real;          // mean brightness in lx
       ok : Bool;
       reason : Int;        // 0 OK, 1 SHORT, 2 U_LOW, 3 U_HIGH, 4 I_LOW, 5 I_HIGH, 6 LUX_LOW
-      retest : Bool;       // serial was tested before
+      retest : Bool;       // serial has an OK or NOK record already
       cycleTime : Time;
+      aborted : Bool;      // ABORTED: test stopped before the verdict, ok is FALSE
+      measured : Bool;     // FALSE: u, i, lux were not measured and are stored as 0
    END_STRUCT;
 
 END_TYPE
@@ -86,7 +88,7 @@ NON_RETAIN
       // written by the PLC
       stepNo : Int;
       fault : Int;              // stops the station (F01..F04, F07, F10)
-      warning : Int;            // message only (F05, F06, F08, F09)
+      warning : Int;            // message only (F05, F06, F08, F09, F11)
       uNow : Real;
       iNow : Real;
       luxNow : Real;
@@ -96,6 +98,7 @@ NON_RETAIN
       nokCount : DInt;
       firstTested : DInt;
       firstOk : DInt;
+      abortedCount : DInt;      // tests stopped before the verdict, not in total or FPY
       fpy : Real;               // first pass yield in %
    END_VAR
 

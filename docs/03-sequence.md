@@ -24,8 +24,8 @@ forgotten "on" when a step is left early.
 | 50 | Measure | Clamp, pins, power, yellow | 10 samples taken (one per 50 ms) → 60 | |
 | 60 | Power off | Clamp, pins, yellow | 200 ms passed, verdict made → 70 | |
 | 70 | Pins up | Clamp, yellow | pins up → 80 | 2 s → F04 |
-| 80 | Unclamp | yellow | clamp open → 90 | 2 s → F03 |
-| 90 | Store result | yellow | record written → 100 (OK) or 110 (NOK) | |
+| 80 | Unclamp | yellow | clamp open → 90 (after leaving manual mode: → 0) | 2 s → F03 |
+| 90 | Store result | yellow | record written → 100 (OK), 110 (NOK) or 0 (ABORTED) | |
 | 100 | OK, remove part | green | part removed → 10 | |
 | 110 | NOK, reject part | red, reject flap unlocked, yellow flashing | part out of the fixture, then seen in the reject slot → 10 | 30 s → warning F09, horn until Reset, then 30 s again |
 | 200 | Manual | as commanded on the HMI | key switch back to Auto → 0 (pins down: via 70 and 80) | |
@@ -36,8 +36,8 @@ so the pins do not spark.
 
 ## Messages that do not stop the station
 
-F05, F06, F08 and F09 are warnings. They show on the HMI but do not lead to
-step 900. They are cleared when the next test starts (F09 by Reset).
+F05, F06, F08, F09 and F11 are warnings. They show on the HMI but do not lead
+to step 900. They are cleared when the next test starts (F09 by Reset).
 
 ## Start conditions (step 10)
 
@@ -73,9 +73,14 @@ These are checked before the step logic on every PLC cycle:
 | Key switch moved to Manual | 20-80 | test aborted, see below |
 | Stop pressed | 20-80 | test aborted, see below |
 
-An aborted test gets no verdict and no record. The fixture is emptied in
-order: power off (step 60), pins up (70), clamp open (80), then step 0. Once a
-short has been found, Stop no longer aborts: the part must get its NOK.
+An aborted test gets the verdict ABORTED, not OK or NOK. The fixture is
+emptied in order: power off (step 60), pins up (70), clamp open (80), then
+step 90 writes the ABORTED record, sets F11 "Part not tested: test again"
+and goes to step 0. The record does not count in total, OK, NOK or FPY, only
+in the aborted counter. A fault on the way out ends the cycle without a
+record. Leaving manual mode uses the same path (70, 80) but writes no record,
+because no test was started. Once a short has been found, Stop no longer
+aborts: the part must get its NOK.
 
 From the verdict at the end of step 60 on, Stop and the key switch wait
 until the part is out. A NOK part can never leave the station without

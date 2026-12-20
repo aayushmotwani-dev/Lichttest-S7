@@ -25,14 +25,15 @@ class Invariants:
         self.slot_seen = False
         self.records_this_cycle = 0
         self.slot_before = False
-        self.cycle = dict(reached40=False, fault=False, aborted=False, short=False, f07=False)
+        self.cycle = dict(fault=False, aborted=False, short=False, f07=False)
+        self.in_cycle = False
 
     def before(self):
         h = self.st.Hmi
         self.t = self.st.now
         self.step_before = self.seq.stepNo
         self.new_shift = h.newShift
-        self.counts = (h.total, h.okCount, h.nokCount, h.firstTested, h.firstOk)
+        self.counts = (h.total, h.okCount, h.nokCount, h.firstTested, h.firstOk, h.abortedCount)
 
     def fail(self, msg):
         raise AssertionError(f't={self.t} ms, step {self.step_before}->{self.seq.stepNo}: {msg}')
@@ -66,13 +67,18 @@ class Invariants:
         if sb in (40, 50) and io.AI_Current > RAW_1A5 and io.DQ_TestPower:
             self.fail('power still on in the scan that read more than 1.5 A')
 
-        counts = (h.total, h.okCount, h.nokCount, h.firstTested, h.firstOk)
-        record = sb == 90 and s in (100, 110)
+        counts = (h.total, h.okCount, h.nokCount, h.firstTested, h.firstOk, h.abortedCount)
+        record = sb == 90 and s in (100, 110)         # OK or NOK
+        abort_record = sb == 90 and s == 0            # ABORTED
         if not self.new_shift:
             if any(a < b for a, b in zip(counts, self.counts)):
                 self.fail('a counter went down without newShift')
             if h.total - self.counts[0] != (1 if record else 0):
-                self.fail('total changed without a record')
+                self.fail('total changed without an OK or NOK record')
+            if h.abortedCount - self.counts[5] != (1 if abort_record else 0):
+                self.fail('aborted counter does not match the ABORTED records')
+            if abort_record and h.okCount != self.counts[1]:
+                self.fail('ABORTED part counted as OK')
         if h.total != h.okCount + h.nokCount or not 0 <= h.firstOk <= h.firstTested <= h.total:
             self.fail(f'counters inconsistent {counts}')
         if not 0.0 <= h.fpy <= 100.0:
@@ -80,8 +86,8 @@ class Invariants:
 
         cyc = self.cycle
         if sb == 10 and s == 20:
-            self.cycle = cyc = dict(reached40=False, fault=False, aborted=False, short=False, f07=False)
-        cyc['reached40'] |= s == 40
+            self.in_cycle = True
+            self.cycle = cyc = dict(fault=False, aborted=False, short=False, f07=False)
         cyc['fault'] |= s == 900
         cyc['f07'] |= s == 900 and seq.fault == 7
         cyc['aborted'] |= seq.aborted
@@ -97,14 +103,24 @@ class Invariants:
             last = h.last
             if last.ok != self.verdict_ok or last.ok != (last.reason == 0):
                 self.fail('record does not match the verdict')
+            if last.aborted:
+                self.fail('verdict record marked ABORTED')
             if cyc['short'] and last.reason != 1:
                 self.fail('more than 1.5 A was read while powered, but the record is not SHORT')
+        if abort_record:
+            last = h.last
+            if self.verdict_open or not cyc['aborted'] or not last.aborted or last.ok:
+                self.fail('ABORTED record without a Stop abort, or with a verdict')
+        if record or abort_record:
+            if not self.in_cycle:
+                self.fail('record outside a started test cycle')
             self.records += 1
             self.records_this_cycle += 1
             if self.records_this_cycle > 1:
                 self.fail('two records in one cycle')
+        if record:
             self.verdict_open = False
-            self.nok_open, self.slot_seen = not last.ok, False
+            self.nok_open, self.slot_seen = not h.last.ok, False
         if st.Results.stored != min(self.records, 100) or st.Results.nextIdx != self.records % 100:
             self.fail('ring buffer index or count wrong')
         if io.DI_RejectSlot and not self.slot_before and sb == 110 and not io.DI_PartPresent:
@@ -115,15 +131,15 @@ class Invariants:
                 self.fail('verdict lost: ready again without a record')
             if self.nok_open and not self.slot_seen:
                 self.fail('NOK part left without passing the reject slot')
-            if (cyc['reached40'] and self.records_this_cycle == 0
-                    and not cyc['fault'] and not cyc['aborted']):
-                self.fail('cycle reached step 40 but ended without record, fault or abort')
+            if self.in_cycle and self.records_this_cycle != 1 and not cyc['fault']:
+                self.fail('test cycle ended without exactly one record and without a fault')
+            self.in_cycle = False
             if cyc['short'] and self.records_this_cycle == 0 and not cyc['fault']:
                 self.fail('short read, but neither a NOK record nor a fault')
             if cyc['short'] and self.records_this_cycle == 0 and cyc['f07']:
                 self.fail('short read but ended as F07 without a NOK record: '
                           'the part would be tested again and again')
-            self.cycle = dict(reached40=False, fault=False, aborted=False, short=False, f07=False)
+            self.cycle = dict(fault=False, aborted=False, short=False, f07=False)
             self.nok_open = False
             self.records_this_cycle = 0
 
@@ -576,15 +592,57 @@ class D_StopAndModes(unittest.TestCase):
         self.assertEqual(b.step, 200)
         return b
 
-    def test_D1_stop_in_50_empties_fixture_no_record(self):
+    def test_D1_stop_in_50_empties_fixture_aborted_record(self):
         b = ready_bench()
-        b.start()
+        b.test_part('SN-D0')                   # leaves measured values in the block
+        b.clear()
+        b.start('SN-D1')
         b.until(lambda: b.step == 50)
         b.press('stop')
         self.assertFalse(b.io.DQ_TestPower)
         b.until(lambda: b.step == 10)
-        self.assertEqual(b.trace[b.trace.index(50):], [50, 60, 70, 80, 0, 10])
-        self.assertEqual(b.hmi.total, 0)
+        self.assertEqual(b.trace[-7:], [50, 60, 70, 80, 90, 0, 10])
+        last = b.hmi.last
+        self.assertEqual((last.serial, last.aborted, last.ok, last.measured),
+                         ('SN-D1', True, False, False))
+        self.assertEqual((last.u, last.i, last.lux), (0.0, 0.0, 0.0))
+        self.assertTrue(1000 < last.cycleTime < 2600, last.cycleTime)
+        self.assertEqual((b.hmi.total, b.hmi.abortedCount, b.hmi.fpy, b.hmi.warning),
+                         (1, 1, 100.0, 11))
+        self.assertEqual(b.st.Results.stored, 2)
+
+    def test_D12_stop_after_measuring_keeps_values(self):
+        b = ready_bench()
+        b.start()
+        b.until(lambda: b.step == 60)
+        b.press('stop')
+        b.until(lambda: b.step == 10)
+        last = b.hmi.last
+        self.assertEqual((last.aborted, last.ok, last.measured), (True, False, True))
+        self.assertAlmostEqual(last.u, 12.0, delta=0.01)
+
+    def test_D13_fault_while_leaving_after_stop_no_record(self):
+        b = ready_bench()
+        b.start()
+        b.until(lambda: b.step == 50)
+        b.press('stop')
+        b.until(lambda: b.step == 70)
+        b.sim.guardOpen = True
+        b.scan()
+        b.sim.guardOpen = False
+        b.scan(3)
+        b.press('reset')
+        b.ready()
+        self.assertEqual((b.st.Results.stored, b.hmi.abortedCount), (0, 0))
+        b.sim.manual = True                    # manual mode exit writes no record
+        b.scan()
+        b.hmi.manClamp = True
+        b.run(500)
+        b.hmi.manPins = True
+        b.run(400)
+        b.sim.manual = False
+        b.until(lambda: b.step == 10)
+        self.assertEqual((b.st.Results.stored, b.hmi.abortedCount), (0, 0))
 
     def test_D2_stop_in_110_waits_for_reject(self):
         b = ready_bench()
@@ -692,14 +750,28 @@ class E_Data(unittest.TestCase):
         b.clear()
         self.assertTrue(b.test_part('SN-50').retest)
 
+    def test_E5_aborted_serial_counts_as_first_test(self):
+        b = ready_bench()
+        b.start('SN-E5')
+        b.until(lambda: b.step == 40)
+        b.press('stop')
+        b.until(lambda: b.step == 10)
+        self.assertEqual(b.hmi.warning, 11)
+        rec = b.test_part('SN-E5')
+        self.assertEqual(b.hmi.warning, 0)
+        self.assertEqual((rec.ok, rec.retest, b.hmi.firstTested, b.hmi.fpy), (True, False, 1, 100.0))
+        b.clear()
+        self.assertTrue(b.test_part('SN-E5').retest)
+        self.assertEqual((b.hmi.total, b.hmi.abortedCount, b.st.Results.stored), (2, 1, 3))
+
     def test_E2_new_shift(self):
         b = ready_bench()
         b.test_part()
         b.hmi.newShift = True
         b.scan()
         h = b.hmi
-        self.assertEqual((h.total, h.okCount, h.nokCount, h.firstTested, h.firstOk, h.fpy,
-                          h.newShift), (0, 0, 0, 0, 0, 0.0, False))
+        self.assertEqual((h.total, h.okCount, h.nokCount, h.firstTested, h.firstOk,
+                          h.abortedCount, h.fpy, h.newShift), (0, 0, 0, 0, 0, 0, 0.0, False))
 
     def test_E4_gain_zero_short_still_found(self):
         b = ready_bench()
@@ -1050,7 +1122,7 @@ class Monkey(unittest.TestCase):
                 records += b.inv.records
         # the random operator must reach every step and every fault and warning code,
         # or the invariants prove little
-        codes = {('F', f) for f in (0, 1, 2, 3, 4, 7, 10)} | {('W', w) for w in (0, 5, 6, 8, 9)}
+        codes = {('F', f) for f in (0, 1, 2, 3, 4, 7, 10)} | {('W', w) for w in (0, 5, 6, 8, 9, 11)}
         self.assertEqual(seen, set(STEPS) | codes)
         self.assertGreater(records, 20)
 
