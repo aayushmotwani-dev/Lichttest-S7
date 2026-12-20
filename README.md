@@ -9,6 +9,11 @@ number. NOK parts must go into a locked reject box before the next test.
 A simulation block in the PLC plays the fixture and the LED module, with
 switchable faults, so the station can be tested in PLCSIM without hardware.
 
+![Lichttest S7 station in step 50, Measure](docs/station.png)
+
+A Blender render of the station as the documents describe it, in step 50
+(Measure). There is no real hardware.
+
 ## Folders
 
 | Path | Content |
@@ -21,6 +26,7 @@ switchable faults, so the station can be tested in PLCSIM without hardware.
 | `docs/learn.md` | How it all works, explained from the start |
 | `plc/*.scl` | SCL sources: data types and DBs, sequence, simulation, OB1 |
 | `sim/` | Python model of the SCL, scan by scan, with tests |
+| `docs/render/` | Blender script for the station pictures |
 
 ## Status
 
@@ -72,6 +78,19 @@ python -m unittest discover sim
 It takes a few seconds. The model tests the logic, not the compiled blocks:
 see `docs/learn.md`, section 10. `.github/workflows/tests.yml` runs the same
 command on Ubuntu with Python 3.12 once the repo is on GitHub.
+
+## Pictures
+
+`docs/render/station.py` models the station from simple shapes and renders
+`docs/station.png` and `docs/station-detail.png` (fixture, clamp and contact
+pins over the LED module). To render them again with Blender 5.1:
+
+```
+blender -b --factory-startup -P docs/render/station.py
+```
+
+The lighting uses the HDRI `empty_warehouse_01` by Poly Haven (CC0), stored in
+`docs/render/`.
 
 ## Tools
 
