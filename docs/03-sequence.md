@@ -16,7 +16,7 @@ forgotten "on" when a step is left early.
 
 | Step | Name | Outputs on | Next step when | Timeout / fault |
 |------|------|-----------|----------------|-----------------|
-| 0 | Home | none | clamp open and pins up → 10, or back to 100 / 110 if a verdict waits | 2 s → F03 or F04 |
+| 0 | Home | none | clamp open and pins up → 10, or to 90 / 100 / 110 if a verdict waits | 2 s → F03 or F04 |
 | 10 | Ready | Start lamp | Start pressed and all start conditions true → 20 | see "Start conditions" |
 | 20 | Clamp | Clamp, yellow | clamp closed → 30 | 2 s → F03 |
 | 30 | Pins down | Clamp, pins, yellow | pins down → 40 | 2 s → F04 |
@@ -44,6 +44,7 @@ step 900. They are cleared when the next test starts (F09 by Reset).
 All must be true when Start is pressed:
 
 - Key switch on Auto
+- Stop not pressed
 - Part present
 - Guard door closed
 - Test supply ready (else warning F05, stay in step 10)
@@ -63,8 +64,10 @@ These are checked before the step logic on every PLC cycle:
 | E-stop pressed | all except 900 | F01 → step 900 |
 | Guard door open | 20-80 | F02 → step 900 |
 | Part missing | 20-80 | F10 → step 900 |
+| Clamp closed signal lost | 30-60 | F03 → step 900 |
+| Pins down signal lost | 40-50 | F04 → step 900 |
 | Current or light signal broken | 40-50 | F07 → step 900 |
-| Current above 1.5 A | 40-50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
+| Current above 1.5 A, without calibration | 40-50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
 | Key switch moved to Manual | 0, 10 | → step 200 |
 | Key switch moved to Manual | 20-80 | test aborted, see below |
 | Stop pressed | 20-80 | test aborted, see below |
@@ -73,16 +76,18 @@ An aborted test gets no verdict and no record. The fixture is emptied in
 order: power off (step 60), pins up (70), clamp open (80), then step 0. Once a
 short has been found, Stop no longer aborts: the part must get its NOK.
 
-In steps 90-110 the verdict is already made, so Stop and the key switch
-wait until the part is out. A NOK part can never leave the station without
+From the verdict at the end of step 60 on, Stop and the key switch wait
+until the part is out. A NOK part can never leave the station without
 passing the reject box.
 
 Step 900 switches every actuator off. The valves spring back, so the clamp
 opens and the pins lift without the PLC. After Reset the station goes to
 step 0 and checks that it is home before it is ready again. If the fault came
 before the verdict, the part is tested again with the same serial number. If
-it came in step 100 or 110, the station goes back to that step, so a NOK part
-still has to go into the reject box.
+it came in steps 70-90, after the verdict but before the record, step 0 goes to
+step 90 once the fixture is home, stores the record and goes on to 100 or 110.
+If it came in step 100 or 110, the station goes back to that step, so a NOK
+part still has to go into the reject box.
 
 A Reset in the same PLC cycle as the fault is ignored, so every fault shows on
 the HMI at least once. The horn is off in step 900.
@@ -90,7 +95,8 @@ the HMI at least once. The horn is off in step 900.
 ## Verdict (end of step 60)
 
 Mean values U, I and E (brightness) are compared with the recipe of the
-running variant, in this order. The first failing check sets the reason:
+running variant, in this order. The samples are summed as LReal, so ten equal
+samples give exactly that value as the mean, and a value on a limit passes. The first failing check sets the reason:
 
 1. SHORT already set → NOK
 2. U below nominal - 5 % → U_LOW, above nominal + 5 % → U_HIGH
@@ -110,7 +116,8 @@ The HMI has three toggle buttons. Each has an interlock:
 
 If an interlock drops (for example the clamp opens), the commands that
 depend on it are switched off too. The clamp also stays closed while the pins
-are not up, so the clamp can never open on a part with the pins still on it.
+are commanded down or not up, so the clamp can never open on a part with the
+pins still on it.
 Outside manual mode all three commands are cleared, so none is left set
 after a fault or a mode change.
 

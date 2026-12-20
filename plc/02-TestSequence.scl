@@ -30,9 +30,9 @@ VERSION : 0.1
       rcp : "typRecipe";        // recipe of the selected variant, frozen during a test
       serial : String[20];      // serial copied at start
       nSamples : Int;
-      sumU : Real;
-      sumI : Real;
-      sumLux : Real;
+      sumU : LReal;             // LReal, so 10 equal samples average to exactly that value
+      sumI : LReal;
+      sumLux : LReal;
       u : Real;                 // mean values of the running test
       i : Real;
       lux : Real;
@@ -51,6 +51,7 @@ VERSION : 0.1
       uNow : Real;
       iNow : Real;
       luxNow : Real;
+      iShort : Real;            // current without calibration, for the short check
       k : Int;
       retest : Bool;
       now : DTL;
@@ -88,6 +89,8 @@ BEGIN
 	    #uNow := "Scale"(raw := "AI_Voltage", fullScale := #U_RANGE, gain := "Hmi".calGain[0], offset := "Hmi".calOffset[0]);
 	    #iNow := "Scale"(raw := "AI_Current", fullScale := #I_RANGE, gain := "Hmi".calGain[1], offset := "Hmi".calOffset[1]);
 	    #luxNow := "Scale"(raw := "AI_Light", fullScale := #LUX_RANGE, gain := "Hmi".calGain[2], offset := "Hmi".calOffset[2]);
+	    // A wrong gain or offset must not hide a short, so this one is not calibrated.
+	    #iShort := "Scale"(raw := "AI_Current", fullScale := #I_RANGE, gain := 1.0, offset := 0.0);
 	END_REGION
 
 	REGION Checks that run in many steps
@@ -103,12 +106,20 @@ BEGIN
 	    ELSIF #stepNo >= 20 AND #stepNo <= 80 AND NOT #aborted AND NOT "DI_PartPresent" THEN
 	        #fault := 10;
 	        #stepNo := 900;
+	    ELSIF #stepNo >= 30 AND #stepNo <= 60 AND NOT "DI_ClampClosed" THEN
+	        // end position lost while the pins are on the part
+	        #fault := 3;
+	        #stepNo := 900;
+	    ELSIF (#stepNo = 40 OR #stepNo = 50) AND NOT "DI_PinsDown" THEN
+	        // end position lost while powered
+	        #fault := 4;
+	        #stepNo := 900;
 	    ELSIF (#stepNo = 40 OR #stepNo = 50)
 	        AND ("AI_Current" < #RAW_MIN OR "AI_Current" > #RAW_MAX
 	        OR "AI_Light" < #RAW_MIN OR "AI_Light" > #RAW_MAX) THEN
 	        #fault := 7;
 	        #stepNo := 900;
-	    ELSIF (#stepNo = 40 OR #stepNo = 50) AND #iNow > #SHORT_LIMIT THEN
+	    ELSIF (#stepNo = 40 OR #stepNo = 50) AND #iShort > #SHORT_LIMIT THEN
 	        #warning := 6;
 	        #reason := 1;
 	        #u := #uNow;
@@ -118,10 +129,11 @@ BEGIN
 	    ELSIF NOT "DI_ModeAuto" AND (#stepNo = 0 OR #stepNo = 10) THEN
 	        #stepNo := 200;
 	    ELSIF (NOT "DI_ModeAuto" OR NOT "DI_BtnStopOk") AND #stepNo >= 20 AND #stepNo <= 80
-	        AND NOT #aborted AND #reason = 0 THEN
+	        AND NOT #aborted AND #reason = 0 AND #afterHome = 10 THEN
 	        // Test aborted, no verdict. Leave the fixture in order:
 	        // power off, pins up, clamp open. Steps 60, 70, 80 just carry on.
-	        // Once a short is found (#reason = 1) the test runs to its NOK verdict.
+	        // Once a short is found (#reason = 1) or the verdict is made
+	        // (#afterHome = 90) the test runs to its record.
 	        #aborted := TRUE;
 	        CASE #stepNo OF
 	            20:
@@ -162,7 +174,7 @@ BEGIN
 	                    #warning := 5;
 	                ELSIF LEN("Hmi".serial) = 0 THEN
 	                    #warning := 8;
-	                ELSIF "DI_PartPresent" AND "DI_GuardClosed"
+	                ELSIF "DI_PartPresent" AND "DI_GuardClosed" AND "DI_BtnStopOk"
 	                    AND "Hmi".variantNo >= 1 AND "Hmi".variantNo <= 2 THEN
 	                    #warning := 0;
 	                    #serial := "Hmi".serial;
@@ -199,14 +211,14 @@ BEGIN
 
 	        50: // Measure: one sample every 50 ms
 	            IF #tMs >= (#nSamples + 1) * #T_SAMPLE THEN
-	                #sumU := #sumU + #uNow;
-	                #sumI := #sumI + #iNow;
-	                #sumLux := #sumLux + #luxNow;
+	                #sumU := #sumU + REAL_TO_LREAL(#uNow);
+	                #sumI := #sumI + REAL_TO_LREAL(#iNow);
+	                #sumLux := #sumLux + REAL_TO_LREAL(#luxNow);
 	                #nSamples := #nSamples + 1;
 	                IF #nSamples >= #N_SAMPLES THEN
-	                    #u := #sumU / INT_TO_REAL(#nSamples);
-	                    #i := #sumI / INT_TO_REAL(#nSamples);
-	                    #lux := #sumLux / INT_TO_REAL(#nSamples);
+	                    #u := LREAL_TO_REAL(#sumU / INT_TO_LREAL(#nSamples));
+	                    #i := LREAL_TO_REAL(#sumI / INT_TO_LREAL(#nSamples));
+	                    #lux := LREAL_TO_REAL(#sumLux / INT_TO_LREAL(#nSamples));
 	                    #stepNo := 60;
 	                END_IF;
 	            END_IF;
@@ -227,6 +239,11 @@ BEGIN
 	                    END_IF;
 	                END_IF;
 	                #ok := #reason = 0;
+	                // From here on the verdict is kept. After a fault the station
+	                // homes and then stores it in step 90.
+	                IF NOT #aborted THEN
+	                    #afterHome := 90;
+	                END_IF;
 	                #stepNo := 70;
 	            END_IF;
 
@@ -290,8 +307,8 @@ BEGIN
 	                END_IF;
 	            END_IF;
 
-	            // A fault from now on returns here after Reset (via step 0),
-	            // so a NOK part can never skip the reject box.
+	            // A fault from now on returns to step 100 or 110 after Reset (via
+	            // step 0), so a NOK part can never skip the reject box.
 	            IF #ok THEN
 	                #afterHome := 100;
 	                #stepNo := 100;
@@ -328,7 +345,8 @@ BEGIN
 	            END_IF;
 
 	        200: // Manual
-	            IF "Hmi".variantNo >= 1 AND "Hmi".variantNo <= 2 THEN
+	            // Not while a verdict waits: step 90 still needs the recipe of the test.
+	            IF #afterHome = 10 AND "Hmi".variantNo >= 1 AND "Hmi".variantNo <= 2 THEN
 	                #rcp := "Recipe".v["Hmi".variantNo];
 	            END_IF;
 	            IF "DI_ModeAuto" AND "DI_PinsUp" THEN
@@ -361,7 +379,7 @@ BEGIN
 
 	REGION Outputs from the step
 	    "DQ_ClampClose" := (#stepNo >= 20 AND #stepNo <= 70)
-	        OR (#stepNo = 200 AND ("Hmi".manClamp OR NOT "DI_PinsUp"));
+	        OR (#stepNo = 200 AND ("Hmi".manClamp OR "Hmi".manPins OR NOT "DI_PinsUp"));
 	    "DQ_PinsDown" := (#stepNo >= 30 AND #stepNo <= 60)
 	        OR (#stepNo = 200 AND "Hmi".manPins);
 	    "DQ_TestPower" := #stepNo = 40 OR #stepNo = 50

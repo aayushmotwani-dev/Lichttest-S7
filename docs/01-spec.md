@@ -26,7 +26,8 @@ Shared limits for both variants:
 
 - Supply voltage at the module must be within ±5 % of nominal.
 - Short circuit: current above 1.5 A at any time during the test → stop the
-  test at once and switch the power off.
+  test at once and switch the power off. This check uses the current without
+  calibration, so a wrong gain or offset cannot hide a short.
 - Settle time after power on: 500 ms before measuring.
 - Each value is the mean of 10 samples, one every 50 ms.
 
@@ -85,8 +86,8 @@ Target cycle time: 12 s or less from Start to verdict.
 |------|-------|----------|
 | F01 | E-stop pressed | Everything off, cycle aborted |
 | F02 | Guard door opened during cycle | Test power off, cycle aborted |
-| F03 | Clamp did not close / open in 2 s | Cycle aborted |
-| F04 | Contact pins did not reach position in 2 s | Cycle aborted |
+| F03 | Clamp did not close / open in 2 s, or lost "closed" while the pins are on the part | Cycle aborted |
+| F04 | Contact pins did not reach position in 2 s, or lost "down" while powered | Cycle aborted |
 | F05 | Test supply not ready | Cycle does not start |
 | F06 | Short circuit (current > 1.5 A) | Power off at once, part is NOK |
 | F07 | Current or light sensor signal broken (below 3.6 mA or above 21 mA) | Cycle aborted, no verdict |
@@ -100,8 +101,9 @@ If more than one check fails, the record keeps the first one in this order:
 SHORT, voltage, current, brightness. All measured values are still stored.
 
 After F01-F04, F07 and F10 the station needs Reset, and the part is tested again.
-If the fault comes after the verdict, the station goes back to the verdict
-step instead, so a NOK part still has to pass the reject box.
+If the fault comes after the verdict (end of step 60), the station homes,
+stores the record if it is not stored yet, and goes back to the verdict step
+instead, so a NOK part still has to pass the reject box.
 
 ## 7. Traceability and counters
 
@@ -115,7 +117,8 @@ Each cycle writes one record:
 The PLC keeps the last 100 records in a ring buffer. The HMI logs every
 record to a file. Counters: total, OK, NOK, first pass yield (FPY) per shift.
 A serial number that was tested before is flagged as a retest. FPY counts
-only first tests. The check looks at the last 100 records only.
+only first tests. The check looks at the last 100 records only. A record
+stored after a fault has cycle time 0, because the cycle was interrupted.
 
 ## 8. Fault injection (for testing)
 
