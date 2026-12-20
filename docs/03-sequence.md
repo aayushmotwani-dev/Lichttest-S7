@@ -1,4 +1,4 @@
-# Lichttest S7 – Step sequence
+# Lichttest S7: Step sequence
 
 Version 0.1, December 2026
 
@@ -61,15 +61,15 @@ These are checked before the step logic on every PLC cycle:
 | Check | Active in steps | Result |
 |-------|-----------------|--------|
 | E-stop pressed | all except 900 | F01 → step 900 |
-| Guard door open | 20–80 | F02 → step 900 |
-| Part missing | 20–80 | F10 → step 900 |
-| Current or light signal broken | 40–50 | F07 → step 900 |
-| Current above 1.5 A | 40–50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
+| Guard door open | 20-80 | F02 → step 900 |
+| Part missing | 20-80 | F10 → step 900 |
+| Current or light signal broken | 40-50 | F07 → step 900 |
+| Current above 1.5 A | 40-50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
 | Key switch moved to Manual | 0, 10 | → step 200 |
-| Key switch moved to Manual | 20–80 | test aborted → step 0 |
-| Stop pressed | 20–80 | test aborted, no verdict → step 0 |
+| Key switch moved to Manual | 20-80 | test aborted → step 0 |
+| Stop pressed | 20-80 | test aborted, no verdict → step 0 |
 
-In steps 90–110 the verdict is already made, so Stop and the key switch
+In steps 90-110 the verdict is already made, so Stop and the key switch
 wait until the part is out. A NOK part can never leave the station without
 passing the reject box.
 
@@ -84,7 +84,7 @@ Mean values U, I and E (brightness) are compared with the recipe of the
 running variant, in this order. The first failing check sets the reason:
 
 1. SHORT already set → NOK
-2. U below nominal − 5 % → U_LOW, above nominal + 5 % → U_HIGH
+2. U below nominal - 5 % → U_LOW, above nominal + 5 % → U_HIGH
 3. I below I min → I_LOW, above I max → I_HIGH
 4. E below E min → LUX_LOW
 5. none failed → OK
@@ -95,7 +95,7 @@ The HMI has three toggle buttons. Each has an interlock:
 
 | Command | Allowed only if |
 |---------|-----------------|
-| Clamp close | – |
+| Clamp close | - |
 | Pins down | clamp closed |
 | Test power | clamp closed, pins down, guard closed |
 

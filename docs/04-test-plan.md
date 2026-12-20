@@ -1,4 +1,4 @@
-# Lichttest S7 – Test plan
+# Lichttest S7: Test plan
 
 Version 0.1, December 2026
 
@@ -17,7 +17,7 @@ Write the result in the last column (pass / fail, and what happened).
 | No. | Setup | Action | Expected | Result |
 |-----|-------|--------|----------|--------|
 | A1 | After download | Wait 1 s | Step 0 → 10, Start lamp on | |
-| A2 | Variant 1 (LM-12) | Normal start | Steps 20…90 → 100. Green lamp. Record: OK, reason 0, U ≈ 12.0 V, I ≈ 0.35 A, E ≈ 1000 lx, cycle time ≈ 2.6 s | |
+| A2 | Variant 1 (LM-12) | Normal start | Steps 20...90 → 100. Green lamp. Record: OK, reason 0, U ≈ 12.0 V, I ≈ 0.35 A, E ≈ 1000 lx, cycle time ≈ 2.6 s | |
 | A3 | After A2 | `partIn` = 0 | Step 10, serial cleared | |
 | A4 | Variant 2 (LM-24) | Normal start | OK, U ≈ 24.0 V, I ≈ 0.185 A, E ≈ 1125 lx | |
 | A5 | Same serial as A2 | Normal start | OK, record marked retest. FPY unchanged | |
@@ -38,8 +38,8 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | B5 | `fCurrentHigh` | 5 I_HIGH | I ≈ 0.46 A | |
 | B6 | `fLedDim` | 6 LUX_LOW | E ≈ 480 lx | |
 | B7 | `fVoltLow` + `fLedDim` | 2 U_LOW | first failing check wins | |
-| B8 | any NOK | — | Red lamp, flap unlocked, yellow flashing. Step 110 until the part is in the box, then step 10 | |
-| B9 | any NOK, `fRejectMissed` | — | `putInReject`: part leaves the fixture but the slot does not see it. After 30 s warning F09 and horn. Reset: horn off, 30 s again. Clear `fRejectMissed`, `partIn` 1 then `putInReject` again → step 10 | |
+| B8 | any NOK | - | Red lamp, flap unlocked, yellow flashing. Step 110 until the part is in the box, then step 10 | |
+| B9 | any NOK, `fRejectMissed` | - | `putInReject`: part leaves the fixture but the slot does not see it. After 30 s warning F09 and horn. Reset: horn off, 30 s again. Clear `fRejectMissed`, `partIn` 1 then `putInReject` again → step 10 | |
 
 ## C. Faults
 
@@ -53,7 +53,7 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | C6 | `fPinsStuck` | Normal start | F04 after 2 s in step 30 | |
 | C7 | `fCurrentWire` | Normal start | F07 in step 40, no verdict, no record | |
 | C8 | `fLightWire` | Normal start | F07 | |
-| C9 | During steps 20–80 | `partIn` = 0 | F10, step 900 | |
+| C9 | During steps 20-80 | `partIn` = 0 | F10, step 900 | |
 | C10 | After any fault | Reset, normal start | Same serial tested again, record written once | |
 
 ## D. Stop and modes

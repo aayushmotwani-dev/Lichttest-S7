@@ -1,4 +1,4 @@
-# Lichttest S7 – I/O list
+# Lichttest S7: I/O list
 
 Version 0.1, December 2026
 
@@ -28,7 +28,7 @@ this way so a broken wire stops the machine instead of hiding a fault.
 | I1.2 | DI_SupplyReady | Test supply ready | |
 | I1.3 | DI_RejectSlot | Part passing reject box slot | light barrier |
 | I1.4 | DI_ModeAuto | Key switch on Auto | 0 = Manual |
-| I1.5 | – | spare | |
+| I1.5 | - | spare | |
 
 ## Digital outputs
 
@@ -43,7 +43,7 @@ this way so a broken wire stops the machine instead of hiding a fault.
 | Q0.6 | DQ_StartLamp | Light in Start button (ready) | |
 | Q0.7 | DQ_RejectUnlock | Unlocks the reject box flap | |
 | Q1.0 | DQ_Horn | Horn | |
-| Q1.1 | – | spare | |
+| Q1.1 | - | spare | |
 
 ## Analog inputs (4-channel module)
 
@@ -51,15 +51,15 @@ Raw value range of a Siemens analog input: 0 to 27648 for the full signal.
 
 | Address | Tag | Signal | Range | Engineering range |
 |---------|-----|--------|-------|-------------------|
-| IW96 | AI_Voltage | 0–10 V | 0–27648 | 0–30 V (voltage divider) |
-| IW98 | AI_Current | 4–20 mA | 0–27648 | 0–2 A (current transducer) |
-| IW100 | AI_Light | 4–20 mA | 0–27648 | 0–2000 lx |
-| IW102 | – | spare | | |
+| IW96 | AI_Voltage | 0-10 V | 0-27648 | 0-30 V (voltage divider) |
+| IW98 | AI_Current | 4-20 mA | 0-27648 | 0-2 A (current transducer) |
+| IW100 | AI_Light | 4-20 mA | 0-27648 | 0-2000 lx |
+| IW102 | - | spare | | |
 
 Scaling: value = raw / 27648 × range × gain + offset (gain and offset from
 the calibration page, spec section 9).
 
-For 4–20 mA, a raw value below about −691 (3.6 mA) or above about 29376 (21 mA)
+For 4-20 mA, a raw value below about -691 (3.6 mA) or above about 29376 (21 mA)
 counts as a broken signal (fault F07). The exact limits are checked in the
 module's manual during the TIA Portal step.
 

@@ -1,4 +1,4 @@
-# Lichttest S7 – Specification
+# Lichttest S7: Specification
 
 Version 0.1, December 2026
 
@@ -40,7 +40,7 @@ The limits are stored as recipe data, so a new variant needs no code change.
   pins). Both valves are single-acting with spring return: if power or air is
   lost, the clamp opens and the pins go up.
 - Switchable test supply (relay output) with a "ready" contact.
-- Light sensor above the module (4–20 mA).
+- Light sensor above the module (4-20 mA).
 - Guard door with a door switch.
 - Reject box with a light barrier in its slot and a lockable flap.
 - Signal tower (green, yellow, red) and a horn.
@@ -73,8 +73,8 @@ Target cycle time: 12 s or less from Start to verdict.
 
 ## 5. Modes
 
-- **Auto**: the cycle above.
-- **Manual** (key switch): the operator can move clamp and pins and switch
+- Auto: the cycle above.
+- Manual (key switch): the operator can move clamp and pins and switch
   test power from the HMI, one at a time, for setup and fault finding. Test
   power in manual only with clamp closed and pins down. Guard door rules
   still apply.
@@ -99,7 +99,7 @@ NOK with a reason code: U_LOW, U_HIGH, I_LOW, I_HIGH, LUX_LOW, SHORT.
 If more than one check fails, the record keeps the first one in this order:
 SHORT, voltage, current, brightness. All measured values are still stored.
 
-After F01–F04, F07 and F10 the station needs Reset, and the part is tested again.
+After F01-F04, F07 and F10 the station needs Reset, and the part is tested again.
 
 ## 7. Traceability and counters
 

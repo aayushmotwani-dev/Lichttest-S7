@@ -1,4 +1,4 @@
-# Learning guide – how Lichttest S7 works
+# Learning guide: how Lichttest S7 works
 
 This guide explains the ideas behind the project, in the order you meet them.
 It does not explain TIA Portal clicks. Those come once TIA Portal is installed,
@@ -39,7 +39,7 @@ Structured Text) looks like Pascal. Three things to know:
 - `#step` with a hash is a variable of this block. `"DI_PartPresent"` in quotes
   is a global name, here a PLC tag from the tag table.
 - `:=` assigns, `=` compares.
-- `REGION … END_REGION` only folds the code in the editor. It changes nothing.
+- `REGION ... END_REGION` only folds the code in the editor. It changes nothing.
 
 Example from `TestSequence`, step 20:
 
@@ -60,12 +60,12 @@ have passed in this step, raise fault F03 and go to the fault step.
 
 `TestSequence` has four parts, always in this order:
 
-1. **Timers, edges, analog values.** Everything the rest needs.
-2. **Checks that run in many steps.** E-stop, guard door, broken wire. They can
+1. Timers, edges, analog values. Everything the rest needs.
+2. Checks that run in many steps. E-stop, guard door, broken wire. They can
    jump to step 900 from anywhere.
-3. **The steps** (`CASE #step OF`). Each step only decides when to move on.
-4. **Outputs from the step.** Each output is one line, for example
-   `"DQ_TestPower" := #step = 40 OR #step = 50 …`.
+3. The steps (`CASE #step OF`). Each step only decides when to move on.
+4. Outputs from the step. Each output is one line, for example
+   `"DQ_TestPower" := #step = 40 OR #step = 50 ...`.
 
 Part 4 is the important habit. The test power is on in steps 40 and 50 and
 nowhere else. You can see that in one line, and no jump to another step can
@@ -86,7 +86,7 @@ leave it on by mistake.
 ## 6. Analog values
 
 The analog module gives a number from 0 to 27648. `Scale` turns it into volts,
-amps or lux, with the calibration gain and offset from the HMI. A 4–20 mA
+amps or lux, with the calibration gain and offset from the HMI. A 4-20 mA
 signal has a built-in wire check: 4 mA means "zero", so 0 mA can only mean a
 broken wire. The module then reports 32767, and the program raises F07
 instead of failing a good part.
@@ -114,10 +114,12 @@ for the first time, how many passed.
 
 ## 9. Words you will hear in interviews
 
-- **Schrittkette**: step sequence.
-- **IO / NIO** (in Ordnung / nicht in Ordnung): OK / NOK.
-- **EOL-Prüfstand**: end-of-line test station.
-- **Rückverfolgbarkeit**: traceability.
-- **Verriegelung**: interlock.
-- **Drahtbruchüberwachung**: wire-break detection.
-- **Inbetriebnahme**: commissioning.
+| German | English |
+|--------|---------|
+| Schrittkette | step sequence |
+| IO / NIO (in Ordnung / nicht in Ordnung) | OK / NOK |
+| EOL-Prüfstand | end-of-line test station |
+| Rückverfolgbarkeit | traceability |
+| Verriegelung | interlock |
+| Drahtbruchüberwachung | wire-break detection |
+| Inbetriebnahme | commissioning |
