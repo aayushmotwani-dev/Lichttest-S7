@@ -16,7 +16,6 @@ VERSION : 0.1
    END_VAR
 
    VAR_TEMP
-      v : Int;
       u : Real;
       i : Real;
       lux : Real;
@@ -67,21 +66,18 @@ BEGIN
 	END_REGION
 
 	REGION LED module
-	    #v := "Hmi".variantNo;
-	    IF #v < 1 OR #v > 2 THEN
-	        #v := 1;
-	    END_IF;
-
+	    // The part matches the recipe the sequence uses, so changing the
+	    // variant on the HMI during a test does not change the part.
 	    // Powered only when the supply is on and the pins really touch the part.
 	    IF "DQ_TestPower" AND #tPinsOn.Q AND "SimCtrl".partIn THEN
-	        #u := "Recipe".v[#v].uNom;
+	        #u := "TestSequence_DB".rcp.uNom;
 	        IF "SimCtrl".fVoltLow THEN
 	            #u := #u * 0.9;
 	        ELSIF "SimCtrl".fVoltHigh THEN
 	            #u := #u * 1.1;
 	        END_IF;
-	        #i := ("Recipe".v[#v].iMin + "Recipe".v[#v].iMax) / 2.0;
-	        #lux := "Recipe".v[#v].luxMin * 1.25;
+	        #i := ("TestSequence_DB".rcp.iMin + "TestSequence_DB".rcp.iMax) / 2.0;
+	        #lux := "TestSequence_DB".rcp.luxMin * 1.25;
 	        IF "SimCtrl".fLedOpen THEN
 	            #i := 0.0;
 	            #lux := 0.0;
@@ -89,10 +85,10 @@ BEGIN
 	            #i := #I_SHORT;
 	            #lux := 0.0;
 	        ELSIF "SimCtrl".fCurrentHigh THEN
-	            #i := "Recipe".v[#v].iMax * 1.15;
+	            #i := "TestSequence_DB".rcp.iMax * 1.15;
 	        END_IF;
 	        IF "SimCtrl".fLedDim THEN
-	            #lux := "Recipe".v[#v].luxMin * 0.6;
+	            #lux := "TestSequence_DB".rcp.luxMin * 0.6;
 	        END_IF;
 	    ELSE
 	        #u := 0.0;

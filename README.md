@@ -25,8 +25,19 @@ switchable faults, so the station can be tested in PLCSIM without hardware.
 - Done: specification, I/O list, step sequence, SCL sources, test plan.
 - Not done yet: compiling the SCL in TIA Portal, the WinCC Unified HMI,
   running the test plan in PLCSIM. These wait for the TIA Portal trial.
-- The SCL has been checked by reading only. Expect a few compile fixes on
-  first import.
+- The SCL has been checked by reading it against the step table, not by
+  compiling. Expect a few compile fixes on first import.
+
+Points to confirm on first compile:
+
+- Static timers and edges declared as `TON_TIME`, `TP_TIME`, `R_TRIG` without
+  the instruction attributes TIA writes on export.
+- `RD_LOC_T(OUT => ...)`, `TIME_TO_DINT`, String compare with `=`, `VAR CONSTANT`.
+- Generating OB1 "Main" from source replaces the empty OB1 of a new project.
+- `PlantSim` writes the input image. This works because the CPU reads the
+  inputs once at the start of each cycle, but watch tables can show the real
+  (empty) inputs in between.
+- Tag table and the `Clock_1Hz` system memory must exist before generating.
 
 ## Using the sources in TIA Portal
 

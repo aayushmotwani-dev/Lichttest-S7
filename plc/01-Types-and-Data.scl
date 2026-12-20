@@ -84,7 +84,7 @@ NON_RETAIN
       calGain : Array[0..2] of Real;     // 0 voltage, 1 current, 2 light
       calOffset : Array[0..2] of Real;
       // written by the PLC
-      step : Int;
+      stepNo : Int;
       fault : Int;              // stops the station (F01..F04, F07, F10)
       warning : Int;            // message only (F05, F06, F08, F09)
       uNow : Real;

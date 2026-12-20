@@ -36,7 +36,7 @@ timer), and an FC for pure calculations.
 SCL (Structured Control Language, Siemens' version of IEC 61131-3
 Structured Text) looks like Pascal. Three things to know:
 
-- `#step` with a hash is a variable of this block. `"DI_PartPresent"` in quotes
+- `#stepNo` with a hash is a variable of this block. `"DI_PartPresent"` in quotes
   is a global name, here a PLC tag from the tag table.
 - `:=` assigns, `=` compares.
 - `REGION ... END_REGION` only folds the code in the editor. It changes nothing.
@@ -46,10 +46,10 @@ Example from `TestSequence`, step 20:
 ```
 20: // Clamp
     IF "DI_ClampClosed" THEN
-        #step := 30;
+        #stepNo := 30;
     ELSIF #tMs > #T_MOVE THEN
         #fault := 3;
-        #step := 900;
+        #stepNo := 900;
     END_IF;
 ```
 
@@ -63,9 +63,9 @@ have passed in this step, raise fault F03 and go to the fault step.
 1. Timers, edges, analog values. Everything the rest needs.
 2. Checks that run in many steps. E-stop, guard door, broken wire. They can
    jump to step 900 from anywhere.
-3. The steps (`CASE #step OF`). Each step only decides when to move on.
+3. The steps (`CASE #stepNo OF`). Each step only decides when to move on.
 4. Outputs from the step. Each output is one line, for example
-   `"DQ_TestPower" := #step = 40 OR #step = 50 ...`.
+   `"DQ_TestPower" := #stepNo = 40 OR #stepNo = 50 ...`.
 
 Part 4 is the important habit. The test power is on in steps 40 and 50 and
 nowhere else. You can see that in one line, and no jump to another step can
@@ -75,7 +75,7 @@ leave it on by mistake.
 
 - `TON_TIME` is an on-delay timer. While `IN` is true, `ET` (elapsed time)
   counts up. When `IN` goes false, it resets. The step timer uses
-  `IN := #step = #prevStep`, so it resets for one loop every time the step
+  `IN := #stepNo = #prevStep`, so it resets for one loop every time the step
   changes. All timeouts read its time.
 - `R_TRIG` detects a rising edge: its `Q` is true for exactly one loop when the
   signal goes from 0 to 1. Without it, holding Start down would start a new

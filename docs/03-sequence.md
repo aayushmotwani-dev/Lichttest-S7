@@ -3,7 +3,7 @@
 Version 0.1, December 2026
 
 The station program is one step sequence (in German: Schrittkette). The
-variable `step` holds the current step. Each step does one thing and waits
+variable `stepNo` holds the current step. Each step does one thing and waits
 for one condition to move on. Step numbers go up in tens so a step can be
 added later without renumbering.
 
@@ -16,7 +16,7 @@ forgotten "on" when a step is left early.
 
 | Step | Name | Outputs on | Next step when | Timeout / fault |
 |------|------|-----------|----------------|-----------------|
-| 0 | Home | none | clamp open and pins up → 10 | 2 s → F03 or F04 |
+| 0 | Home | none | clamp open and pins up → 10, or back to 100 / 110 if a verdict waits | 2 s → F03 or F04 |
 | 10 | Ready | Start lamp | Start pressed and all start conditions true → 20 | see "Start conditions" |
 | 20 | Clamp | Clamp, yellow | clamp closed → 30 | 2 s → F03 |
 | 30 | Pins down | Clamp, pins, yellow | pins down → 40 | 2 s → F04 |
@@ -28,7 +28,7 @@ forgotten "on" when a step is left early.
 | 90 | Store result | yellow | record written → 100 (OK) or 110 (NOK) | |
 | 100 | OK, remove part | green | part removed → 10 | |
 | 110 | NOK, reject part | red, reject flap unlocked, yellow flashing | part removed and seen in reject slot → 10 | 30 s → warning F09, horn until Reset, then 30 s again |
-| 200 | Manual | as commanded on the HMI | key switch back to Auto → 0 | |
+| 200 | Manual | as commanded on the HMI | key switch back to Auto → 0 (pins down: via 70 and 80) | |
 | 900 | Fault | red flashing | Reset pressed and cause gone → 0 | |
 
 The 200 ms wait in step 60 lets the current die down before the pins lift,
@@ -66,8 +66,12 @@ These are checked before the step logic on every PLC cycle:
 | Current or light signal broken | 40-50 | F07 → step 900 |
 | Current above 1.5 A | 40-50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
 | Key switch moved to Manual | 0, 10 | → step 200 |
-| Key switch moved to Manual | 20-80 | test aborted → step 0 |
-| Stop pressed | 20-80 | test aborted, no verdict → step 0 |
+| Key switch moved to Manual | 20-80 | test aborted, see below |
+| Stop pressed | 20-80 | test aborted, see below |
+
+An aborted test gets no verdict and no record. The fixture is emptied in
+order: power off (step 60), pins up (70), clamp open (80), then step 0. Once a
+short has been found, Stop no longer aborts: the part must get its NOK.
 
 In steps 90-110 the verdict is already made, so Stop and the key switch
 wait until the part is out. A NOK part can never leave the station without
@@ -75,8 +79,13 @@ passing the reject box.
 
 Step 900 switches every actuator off. The valves spring back, so the clamp
 opens and the pins lift without the PLC. After Reset the station goes to
-step 0 and checks that it is home before it is ready again. The part is then
-tested again with the same serial number.
+step 0 and checks that it is home before it is ready again. If the fault came
+before the verdict, the part is tested again with the same serial number. If
+it came in step 100 or 110, the station goes back to that step, so a NOK part
+still has to go into the reject box.
+
+A Reset in the same PLC cycle as the fault is ignored, so every fault shows on
+the HMI at least once. The horn is off in step 900.
 
 ## Verdict (end of step 60)
 
@@ -108,5 +117,6 @@ after a fault or a mode change.
 ## Timers used
 
 One step timer restarts at every step change, and the timeouts, the settle
-time and the sample times are read from it. A second timer runs from step 20
+time and the sample times are read from it. When one of the checks jumps to
+another step, the time for the new step starts at 0 in that same cycle. A second timer runs from step 20
 to step 90 and gives the cycle time stored in the record.

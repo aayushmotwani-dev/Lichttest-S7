@@ -100,6 +100,8 @@ If more than one check fails, the record keeps the first one in this order:
 SHORT, voltage, current, brightness. All measured values are still stored.
 
 After F01-F04, F07 and F10 the station needs Reset, and the part is tested again.
+If the fault comes after the verdict, the station goes back to the verdict
+step instead, so a NOK part still has to pass the reject box.
 
 ## 7. Traceability and counters
 

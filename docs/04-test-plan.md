@@ -24,6 +24,7 @@ Write the result in the last column (pass / fail, and what happened).
 | A6 | Any | Start without serial | Warning F08, stays in step 10 | |
 | A7 | `fSupplyOff` = 1 | Normal start | Warning F05, stays in step 10 | |
 | A8 | Guard open or `partIn` = 0 | Start | Nothing happens, step 10 | |
+| A9 | During a test | Change the variant on the HMI | Running test unaffected, verdict uses the old variant | |
 
 ## B. NOK parts
 
@@ -55,19 +56,24 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | C8 | `fLightWire` | Normal start | F07 | |
 | C9 | During steps 20-80 | `partIn` = 0 | F10, step 900 | |
 | C10 | After any fault | Reset, normal start | Same serial tested again, record written once | |
+| C11 | NOK part in step 110 | `estop` = 1, then 0, Reset | Back to step 110, part must still go into the reject box | |
+| C12 | During test | `guardOpen` = 1 and Reset in the same moment | F02 shows, station stays in 900 until a later Reset | |
+| C13 | F09 horn on in step 110 | `estop` = 1 | Horn off in step 900 | |
 
 ## D. Stop and modes
 
 | No. | Setup | Action | Expected | Result |
 |-----|-------|--------|----------|--------|
-| D1 | During step 50 | `stop` = 1 | Step 0, power off, no record | |
+| D1 | During step 50 | `stop` = 1 | Steps 60, 70, 80, 0 in that order (power off, pins up, clamp open), no record | |
 | D2 | In step 110 | `stop` = 1 | Stays in 110 until the part is in the box | |
 | D3 | In step 10 | `manual` = 1 | Step 200 | |
 | D4 | Step 200 | `manPins` = 1 with clamp open | Pins stay up, command cleared | |
 | D5 | Step 200 | Clamp, then pins, then power | Power on only with clamp closed, pins down, guard closed | |
 | D6 | D5, power on | `guardOpen` = 1 | Power off, `manPower` cleared | |
 | D7 | Step 200, pins down | `manClamp` = 0 | Clamp stays closed until the pins are up | |
-| D8 | Step 200 | `manual` = 0 | Step 0 → 10, all manual commands cleared | |
+| D8 | Step 200, pins up | `manual` = 0 | Step 0 → 10, all manual commands cleared | |
+| D9 | Step 200, pins down | `manual` = 0 | Steps 70, 80, 0: pins up before the clamp opens | |
+| D10 | `fLedShort`, normal start | `stop` = 1 right after the short | Stop ignored, part ends NOK SHORT | |
 
 ## E. Data
 
