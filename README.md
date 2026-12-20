@@ -25,7 +25,7 @@ switchable faults, so the station can be tested in PLCSIM without hardware.
 ## Status
 
 - Done: specification, I/O list, step sequence, SCL sources, test plan,
-  HMI screen description, a Python model of the sequence with 71 tests.
+  HMI screen description, a Python model of the sequence with 73 tests.
 - Not done yet: compiling the SCL in TIA Portal, building the WinCC Unified
   screens, running the test plan in PLCSIM. These wait for the TIA Portal trial.
 - The SCL has been checked by reading it against the step table and by the

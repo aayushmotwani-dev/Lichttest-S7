@@ -1061,6 +1061,41 @@ class Edge_ScanTimes(unittest.TestCase):
         self.assertTrue(b.hmi.last.isOk)
 
 
+class Edge_HomeTimeouts(unittest.TestCase):
+    """2 s timeouts on the way out (steps 70, 80) and in step 0. PlantSim has no
+    fault for a sensor stuck on "up" or "open", so the input is forced."""
+
+    def stuck(self, tag, step, fault, nok):
+        b = ready_bench()
+        b.sim.fVoltLow = nok
+        b.start()
+        b.until(lambda: b.step == step)
+        b.st.force[tag] = False
+        t = b.until(lambda: b.step == 900)
+        self.assertEqual(b.hmi.fault, fault)
+        self.assertTrue(2000 < t <= 2050, t)
+        # after Reset the fixture is still not home: same fault from step 0
+        b.scan(2)
+        b.press('reset')
+        self.assertEqual(b.step, 0)
+        t = b.until(lambda: b.step == 900)
+        self.assertEqual(b.hmi.fault, fault)
+        self.assertTrue(2000 < t <= 2050, t)
+        # sensor repaired: home, then the verdict made in step 60 is stored
+        del b.st.force[tag]
+        b.scan(2)
+        b.press('reset')
+        b.until(lambda: b.step in (100, 110), ms=1000)
+        self.assertEqual(b.trace[-4:], [900, 0, 90, 110 if nok else 100])
+        self.assertEqual((b.hmi.total, b.hmi.last.isOk), (1, not nok))
+
+    def test_pins_not_up_f04_in_70_and_0(self):
+        self.stuck('DI_PinsUp', 70, 4, nok=False)
+
+    def test_clamp_not_open_f03_in_80_and_0(self):
+        self.stuck('DI_ClampOpen', 80, 3, nok=True)
+
+
 SEEDS = (11, 22, 33, 44, 55)
 SCANS = 20000
 
