@@ -70,7 +70,8 @@ python -m unittest discover sim
 ```
 
 It takes a few seconds. The model tests the logic, not the compiled blocks:
-see `docs/learn.md`, section 10.
+see `docs/learn.md`, section 10. `.github/workflows/tests.yml` runs the same
+command on Ubuntu with Python 3.12 once the repo is on GitHub.
 
 ## Tools
 
