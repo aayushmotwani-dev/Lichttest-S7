@@ -12,6 +12,10 @@ back to 0.
 
 Write the result in the last column (pass / fail, and what happened).
 
+The Python model in `sim/` runs groups A-E and more without TIA Portal
+(`python -m unittest discover sim`). It tests a copy of the logic, not the
+compiled blocks, so this table still has to be worked through in PLCSIM.
+
 ## A. Normal cycles
 
 | No. | Setup | Action | Expected | Result |
@@ -25,6 +29,7 @@ Write the result in the last column (pass / fail, and what happened).
 | A7 | `fSupplyOff` = 1 | Normal start | Warning F05, stays in step 10 | |
 | A8 | Guard open or `partIn` = 0 | Start | Nothing happens, step 10 | |
 | A9 | During a test | Change the variant on the HMI | Running test unaffected, verdict uses the old variant | |
+| A10 | Step 10 | `stop` = 1 and Start together | Nothing moves, stays in step 10 | |
 
 ## B. NOK parts
 
@@ -59,6 +64,8 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | C11 | NOK part in step 110 | `estop` = 1, then 0, Reset | Back to step 110, part must still go into the reject box | |
 | C12 | During test | `guardOpen` = 1 and Reset in the same moment | F02 shows, station stays in 900 until a later Reset | |
 | C13 | F09 horn on in step 110 | `estop` = 1 | Horn off in step 900 | |
+| C14 | `fVoltLow`, step 70 (after the verdict) | `estop` = 1, then 0, Reset | Steps 0, 90, 110: record U_LOW written once, part must go into the reject box | |
+| C15 | Normal start, in step 40 | `fClampStuck` = 1 | F03 at once, power off, step 900 | |
 
 ## D. Stop and modes
 
@@ -74,6 +81,7 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | D8 | Step 200, pins up | `manual` = 0 | Step 0 → 10, all manual commands cleared | |
 | D9 | Step 200, pins down | `manual` = 0 | Steps 70, 80, 0: pins up before the clamp opens | |
 | D10 | `fLedShort`, normal start | `stop` = 1 right after the short | Stop ignored, part ends NOK SHORT | |
+| D11 | Step 70 (verdict made) | `stop` = 1 | Stop ignored until the part is out, record written | |
 
 ## E. Data
 
@@ -82,6 +90,7 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | E1 | 101 normal cycles (watch table or a loop on the HMI) | `stored` = 100, `nextIdx` wraps to 1, oldest record overwritten | |
 | E2 | `newShift` = 1 | Counters 0, FPY 0, `newShift` back to 0 | |
 | E3 | Calibration gain 1.1 on voltage | U shown ≈ 13.2 V for LM-12, part NOK U_HIGH | |
+| E4 | Calibration gain 0 on current, `fLedShort`, normal start | NOK SHORT, power off at once (the short check ignores calibration) | |
 
 The expected cycle time in A2 comes from the simulation: clamp 0.4 s, pins
 0.3 s, settle 0.5 s, measure 0.5 s, discharge 0.2 s, pins up 0.3 s, unclamp

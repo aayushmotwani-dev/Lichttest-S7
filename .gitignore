@@ -12,3 +12,4 @@ System/
 TMP/
 XRef/
 AdditionalFiles/
+__pycache__/
