@@ -1,0 +1,145 @@
+// Lichttest S7 - data types and global data blocks
+// Import in TIA Portal: External source files > Add new external file,
+// then right-click > Generate blocks from source. Import this file first.
+
+TYPE "typRecipe"
+VERSION : 0.1
+   STRUCT
+      name : String[8];
+      uNom : Real;     // nominal supply voltage in V
+      iMin : Real;     // lowest allowed current in A
+      iMax : Real;     // highest allowed current in A
+      luxMin : Real;   // lowest allowed brightness in lx
+   END_STRUCT;
+
+END_TYPE
+
+TYPE "typResult"
+VERSION : 0.1
+   STRUCT
+      serial : String[20];
+      variantName : String[8];
+      stamp : DTL;         // local date and time of the verdict
+      u : Real;            // mean voltage in V
+      i : Real;            // mean current in A
+      lux : Real;          // mean brightness in lx
+      ok : Bool;
+      reason : Int;        // 0 OK, 1 SHORT, 2 U_LOW, 3 U_HIGH, 4 I_LOW, 5 I_HIGH, 6 LUX_LOW
+      retest : Bool;       // serial was tested before
+      cycleTime : Time;
+   END_STRUCT;
+
+END_TYPE
+
+DATA_BLOCK "Recipe"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      v : Array[1..2] of "typRecipe";
+   END_VAR
+
+
+BEGIN
+   v[1].name := 'LM-12';
+   v[1].uNom := 12.0;
+   v[1].iMin := 0.30;
+   v[1].iMax := 0.40;
+   v[1].luxMin := 800.0;
+   v[2].name := 'LM-24';
+   v[2].uNom := 24.0;
+   v[2].iMin := 0.15;
+   v[2].iMax := 0.22;
+   v[2].luxMin := 900.0;
+
+END_DATA_BLOCK
+
+DATA_BLOCK "Results"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      buf : Array[0..99] of "typResult";   // ring buffer, last 100 tests
+      nextIdx : Int;                        // where the next record goes
+      stored : Int;                         // records in the buffer, max 100
+   END_VAR
+
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "Hmi"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      // written by the HMI
+      variantNo : Int;          // 1 = LM-12, 2 = LM-24
+      serial : String[20];      // stands in for the barcode scanner
+      newShift : Bool;          // clears the counters
+      manClamp : Bool;          // manual mode commands
+      manPins : Bool;
+      manPower : Bool;
+      calGain : Array[0..2] of Real;     // 0 voltage, 1 current, 2 light
+      calOffset : Array[0..2] of Real;
+      // written by the PLC
+      step : Int;
+      fault : Int;              // stops the station (F01..F04, F07, F10)
+      warning : Int;            // message only (F05, F06, F08, F09)
+      uNow : Real;
+      iNow : Real;
+      luxNow : Real;
+      last : "typResult";
+      total : DInt;
+      okCount : DInt;
+      nokCount : DInt;
+      firstTested : DInt;
+      firstOk : DInt;
+      fpy : Real;               // first pass yield in %
+   END_VAR
+
+
+BEGIN
+   variantNo := 1;
+   calGain[0] := 1.0;
+   calGain[1] := 1.0;
+   calGain[2] := 1.0;
+
+END_DATA_BLOCK
+
+DATA_BLOCK "SimCtrl"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      enabled : Bool;           // TRUE = PlantSim writes the inputs. Must be FALSE on real hardware.
+      // operator controls
+      estop : Bool;             // TRUE = E-stop pressed
+      guardOpen : Bool;
+      start : Bool;
+      stop : Bool;
+      reset : Bool;
+      manual : Bool;            // key switch on Manual
+      partIn : Bool;            // part placed in the fixture
+      putInReject : Bool;       // operator takes the part out and drops it in the reject box
+      // fault injection
+      fLedOpen : Bool;
+      fLedShort : Bool;
+      fLedDim : Bool;
+      fCurrentHigh : Bool;
+      fVoltLow : Bool;
+      fVoltHigh : Bool;
+      fCurrentWire : Bool;      // broken 4-20 mA wire, current sensor
+      fLightWire : Bool;        // broken 4-20 mA wire, light sensor
+      fClampStuck : Bool;       // "clamp closed" sensor never switches
+      fPinsStuck : Bool;        // "pins down" sensor never switches
+      fSupplyOff : Bool;
+      fRejectMissed : Bool;     // part never passes the reject slot
+   END_VAR
+
+
+BEGIN
+   enabled := TRUE;
+
+END_DATA_BLOCK

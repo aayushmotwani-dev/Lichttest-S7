@@ -63,6 +63,12 @@ For 4–20 mA, a raw value below about −691 (3.6 mA) or above about 29376 (21 
 counts as a broken signal (fault F07). The exact limits are checked in the
 module's manual during the TIA Portal step.
 
+## Data types and system tags
+
+Digital tags are Bool, analog tags are Int. The flashing lamps use the
+system tag `Clock_1Hz`. It exists once the clock memory byte is switched on
+in the CPU properties (address MB0).
+
 ## Count check
 
 - Digital inputs: 13 used of 14, 1 spare.

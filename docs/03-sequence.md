@@ -1,0 +1,112 @@
+# Lichttest S7 – Step sequence
+
+Version 0.1, December 2026
+
+The station program is one step sequence (in German: Schrittkette). The
+variable `step` holds the current step. Each step does one thing and waits
+for one condition to move on. Step numbers go up in tens so a step can be
+added later without renumbering.
+
+The outputs are not switched inside the steps. A separate part at the end of
+the block decides every output from the current step. So you can read off what
+the machine does in each step from one table, and an output can never be
+forgotten "on" when a step is left early.
+
+## Steps
+
+| Step | Name | Outputs on | Next step when | Timeout / fault |
+|------|------|-----------|----------------|-----------------|
+| 0 | Home | none | clamp open and pins up → 10 | 2 s → F03 or F04 |
+| 10 | Ready | Start lamp | Start pressed and all start conditions true → 20 | see "Start conditions" |
+| 20 | Clamp | Clamp, yellow | clamp closed → 30 | 2 s → F03 |
+| 30 | Pins down | Clamp, pins, yellow | pins down → 40 | 2 s → F04 |
+| 40 | Power on, settle | Clamp, pins, power, yellow | 500 ms passed → 50 | |
+| 50 | Measure | Clamp, pins, power, yellow | 10 samples taken (one per 50 ms) → 60 | |
+| 60 | Power off | Clamp, pins, yellow | 200 ms passed, verdict made → 70 | |
+| 70 | Pins up | Clamp, yellow | pins up → 80 | 2 s → F04 |
+| 80 | Unclamp | yellow | clamp open → 90 | 2 s → F03 |
+| 90 | Store result | yellow | record written → 100 (OK) or 110 (NOK) | |
+| 100 | OK, remove part | green | part removed → 10 | |
+| 110 | NOK, reject part | red, reject flap unlocked, yellow flashing | part removed and seen in reject slot → 10 | 30 s → warning F09, horn until Reset, then 30 s again |
+| 200 | Manual | as commanded on the HMI | key switch back to Auto → 0 | |
+| 900 | Fault | red flashing | Reset pressed and cause gone → 0 | |
+
+The 200 ms wait in step 60 lets the current die down before the pins lift,
+so the pins do not spark.
+
+## Messages that do not stop the station
+
+F05, F06, F08 and F09 are warnings. They show on the HMI but do not lead to
+step 900. They are cleared when the next test starts (F09 by Reset).
+
+## Start conditions (step 10)
+
+All must be true when Start is pressed:
+
+- Key switch on Auto
+- Part present
+- Guard door closed
+- Test supply ready (else warning F05, stay in step 10)
+- Serial number entered (else warning F08, stay in step 10)
+- Variant 1 or 2 selected
+
+When the cycle starts, the serial number and the recipe of the selected
+variant are copied into the block. Changing them on the HMI during a cycle
+has no effect on the running test.
+
+## Checks that run in many steps
+
+These are checked before the step logic on every PLC cycle:
+
+| Check | Active in steps | Result |
+|-------|-----------------|--------|
+| E-stop pressed | all except 900 | F01 → step 900 |
+| Guard door open | 20–80 | F02 → step 900 |
+| Part missing | 20–80 | F10 → step 900 |
+| Current or light signal broken | 40–50 | F07 → step 900 |
+| Current above 1.5 A | 40–50 | F06, reason SHORT → step 60 (power off in the same PLC cycle) |
+| Key switch moved to Manual | 0, 10 | → step 200 |
+| Key switch moved to Manual | 20–80 | test aborted → step 0 |
+| Stop pressed | 20–80 | test aborted, no verdict → step 0 |
+
+In steps 90–110 the verdict is already made, so Stop and the key switch
+wait until the part is out. A NOK part can never leave the station without
+passing the reject box.
+
+Step 900 switches every actuator off. The valves spring back, so the clamp
+opens and the pins lift without the PLC. After Reset the station goes to
+step 0 and checks that it is home before it is ready again. The part is then
+tested again with the same serial number.
+
+## Verdict (end of step 60)
+
+Mean values U, I and E (brightness) are compared with the recipe of the
+running variant, in this order. The first failing check sets the reason:
+
+1. SHORT already set → NOK
+2. U below nominal − 5 % → U_LOW, above nominal + 5 % → U_HIGH
+3. I below I min → I_LOW, above I max → I_HIGH
+4. E below E min → LUX_LOW
+5. none failed → OK
+
+## Manual mode (step 200)
+
+The HMI has three toggle buttons. Each has an interlock:
+
+| Command | Allowed only if |
+|---------|-----------------|
+| Clamp close | – |
+| Pins down | clamp closed |
+| Test power | clamp closed, pins down, guard closed |
+
+If an interlock drops (for example the clamp opens), the commands that
+depend on it are switched off too. The clamp also stays closed while the pins
+are not up, so the clamp can never open on a part with the pins still on it.
+Outside manual mode all three commands are cleared, so none is left set
+after a fault or a mode change.
+
+## Timers used
+
+One step timer restarts at every step change, and the timeouts, the settle
+time and the sample times are read from it. A second timer runs from step 20
+to step 90 and gives the cycle time stored in the record.

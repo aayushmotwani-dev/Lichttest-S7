@@ -112,7 +112,8 @@ Each cycle writes one record:
 
 The PLC keeps the last 100 records in a ring buffer. The HMI logs every
 record to a file. Counters: total, OK, NOK, first pass yield (FPY) per shift.
-A serial number that already passed is flagged on the HMI as a retest.
+A serial number that was tested before is flagged as a retest. FPY counts
+only first tests. The check looks at the last 100 records only.
 
 ## 8. Fault injection (for testing)
 

@@ -1,0 +1,150 @@
+// Lichttest S7 - plant simulation and main program
+// PlantSim plays the fixture, the test supply and the LED module, so the
+// station can be tested in PLCSIM without hardware. It reads the outputs and
+// writes the inputs. Operator actions and faults come from DB "SimCtrl".
+
+FUNCTION_BLOCK "PlantSim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR
+      tClampOn : TON_TIME;      // clamp travel time, closing
+      tClampOff : TON_TIME;     // clamp travel time, opening
+      tPinsOn : TON_TIME;
+      tPinsOff : TON_TIME;
+      rPut : R_TRIG;
+      tSlot : TP_TIME;          // pulse of the reject slot light barrier
+   END_VAR
+
+   VAR_TEMP
+      v : Int;
+      u : Real;
+      i : Real;
+      lux : Real;
+   END_VAR
+
+   VAR CONSTANT
+      T_CLAMP : Time := T#400MS;
+      T_PINS : Time := T#300MS;
+      I_SHORT : Real := 1.8;
+   END_VAR
+
+
+BEGIN
+	// ponytail: the program writes the input image here. That is fine in PLCSIM
+	// and on a CPU with no input modules, but "SimCtrl".enabled must be FALSE on
+	// a real station, or the simulation would hide the real sensors.
+
+	REGION Fixture
+	    #tClampOn(IN := "DQ_ClampClose", PT := #T_CLAMP);
+	    #tClampOff(IN := NOT "DQ_ClampClose", PT := #T_CLAMP);
+	    #tPinsOn(IN := "DQ_PinsDown", PT := #T_PINS);
+	    #tPinsOff(IN := NOT "DQ_PinsDown", PT := #T_PINS);
+
+	    "DI_ClampClosed" := #tClampOn.Q AND NOT "SimCtrl".fClampStuck;
+	    "DI_ClampOpen" := #tClampOff.Q;
+	    "DI_PinsDown" := #tPinsOn.Q AND NOT "SimCtrl".fPinsStuck;
+	    "DI_PinsUp" := #tPinsOff.Q;
+	END_REGION
+
+	REGION Operator
+	    "DI_EStopOk" := NOT "SimCtrl".estop;
+	    "DI_GuardClosed" := NOT "SimCtrl".guardOpen;
+	    "DI_BtnStart" := "SimCtrl".start;
+	    "DI_BtnStopOk" := NOT "SimCtrl".stop;
+	    "DI_BtnReset" := "SimCtrl".reset;
+	    "DI_ModeAuto" := NOT "SimCtrl".manual;
+	    "DI_SupplyReady" := NOT "SimCtrl".fSupplyOff;
+
+	    // Taking the part out for the reject box empties the fixture. The light
+	    // barrier sees it unless the fault "reject missed" is set.
+	    #rPut(CLK := "SimCtrl".putInReject);
+	    IF #rPut.Q THEN
+	        "SimCtrl".partIn := FALSE;
+	    END_IF;
+	    #tSlot(IN := #rPut.Q AND NOT "SimCtrl".fRejectMissed, PT := T#200MS);
+	    "DI_RejectSlot" := #tSlot.Q;
+	    "DI_PartPresent" := "SimCtrl".partIn;
+	END_REGION
+
+	REGION LED module
+	    #v := "Hmi".variantNo;
+	    IF #v < 1 OR #v > 2 THEN
+	        #v := 1;
+	    END_IF;
+
+	    // Powered only when the supply is on and the pins really touch the part.
+	    IF "DQ_TestPower" AND #tPinsOn.Q AND "SimCtrl".partIn THEN
+	        #u := "Recipe".v[#v].uNom;
+	        IF "SimCtrl".fVoltLow THEN
+	            #u := #u * 0.9;
+	        ELSIF "SimCtrl".fVoltHigh THEN
+	            #u := #u * 1.1;
+	        END_IF;
+	        #i := ("Recipe".v[#v].iMin + "Recipe".v[#v].iMax) / 2.0;
+	        #lux := "Recipe".v[#v].luxMin * 1.25;
+	        IF "SimCtrl".fLedOpen THEN
+	            #i := 0.0;
+	            #lux := 0.0;
+	        ELSIF "SimCtrl".fLedShort THEN
+	            #i := #I_SHORT;
+	            #lux := 0.0;
+	        ELSIF "SimCtrl".fCurrentHigh THEN
+	            #i := "Recipe".v[#v].iMax * 1.15;
+	        END_IF;
+	        IF "SimCtrl".fLedDim THEN
+	            #lux := "Recipe".v[#v].luxMin * 0.6;
+	        END_IF;
+	    ELSE
+	        #u := 0.0;
+	        #i := 0.0;
+	        #lux := 0.0;
+	    END_IF;
+
+	    // Back to raw values: 0..27648 is 0 V..30 V, 4..20 mA is 0..2 A and 0..2000 lx.
+	    "AI_Voltage" := REAL_TO_INT(#u / 30.0 * 27648.0);
+	    "AI_Current" := REAL_TO_INT(#i / 2.0 * 27648.0);
+	    "AI_Light" := REAL_TO_INT(#lux / 2000.0 * 27648.0);
+	    // A broken 4-20 mA wire makes the module report 32767 (overflow).
+	    IF "SimCtrl".fCurrentWire THEN
+	        "AI_Current" := 32767;
+	    END_IF;
+	    IF "SimCtrl".fLightWire THEN
+	        "AI_Light" := 32767;
+	    END_IF;
+	END_REGION
+
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "PlantSim_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"PlantSim"
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "TestSequence_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"TestSequence"
+
+BEGIN
+
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+TITLE = "Main Program Sweep (Cycle)"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	// The simulation runs first, so the station logic sees its inputs in the same cycle.
+	IF "SimCtrl".enabled THEN
+	    "PlantSim_DB"();
+	END_IF;
+	"TestSequence_DB"();
+
+END_ORGANIZATION_BLOCK

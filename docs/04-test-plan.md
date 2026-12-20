@@ -1,0 +1,82 @@
+# Lichttest S7 – Test plan
+
+Version 0.1, December 2026
+
+Runs in PLCSIM with `"SimCtrl".enabled = TRUE`. All inputs come from the
+simulation block. You press buttons and set faults by writing the `"SimCtrl"`
+values (on the HMI test page or in a watch table).
+
+"Normal start" below means: no fault bit set, `manual` = 0, variant chosen,
+`partIn` = 1, a serial number typed into `"Hmi".serial`, then `start` 1 and
+back to 0.
+
+Write the result in the last column (pass / fail, and what happened).
+
+## A. Normal cycles
+
+| No. | Setup | Action | Expected | Result |
+|-----|-------|--------|----------|--------|
+| A1 | After download | Wait 1 s | Step 0 → 10, Start lamp on | |
+| A2 | Variant 1 (LM-12) | Normal start | Steps 20…90 → 100. Green lamp. Record: OK, reason 0, U ≈ 12.0 V, I ≈ 0.35 A, E ≈ 1000 lx, cycle time ≈ 2.6 s | |
+| A3 | After A2 | `partIn` = 0 | Step 10, serial cleared | |
+| A4 | Variant 2 (LM-24) | Normal start | OK, U ≈ 24.0 V, I ≈ 0.185 A, E ≈ 1125 lx | |
+| A5 | Same serial as A2 | Normal start | OK, record marked retest. FPY unchanged | |
+| A6 | Any | Start without serial | Warning F08, stays in step 10 | |
+| A7 | `fSupplyOff` = 1 | Normal start | Warning F05, stays in step 10 | |
+| A8 | Guard open or `partIn` = 0 | Start | Nothing happens, step 10 | |
+
+## B. NOK parts
+
+Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
+
+| No. | Fault bit | Expected reason | Also check | Result |
+|-----|-----------|-----------------|------------|--------|
+| B1 | `fLedShort` | 1 SHORT | Power off at once in step 40 (no 500 ms wait), warning F06 | |
+| B2 | `fVoltLow` | 2 U_LOW | U ≈ 10.8 V (LM-12) | |
+| B3 | `fVoltHigh` | 3 U_HIGH | U ≈ 13.2 V | |
+| B4 | `fLedOpen` | 4 I_LOW | I = 0, E = 0 | |
+| B5 | `fCurrentHigh` | 5 I_HIGH | I ≈ 0.46 A | |
+| B6 | `fLedDim` | 6 LUX_LOW | E ≈ 480 lx | |
+| B7 | `fVoltLow` + `fLedDim` | 2 U_LOW | first failing check wins | |
+| B8 | any NOK | — | Red lamp, flap unlocked, yellow flashing. Step 110 until the part is in the box, then step 10 | |
+| B9 | any NOK, `fRejectMissed` | — | `putInReject`: part leaves the fixture but the slot does not see it. After 30 s warning F09 and horn. Reset: horn off, 30 s again. Clear `fRejectMissed`, `partIn` 1 then `putInReject` again → step 10 | |
+
+## C. Faults
+
+| No. | Setup | Action | Expected | Result |
+|-----|-------|--------|----------|--------|
+| C1 | Any step | `estop` = 1 | F01, step 900, all outputs off, red flashing | |
+| C2 | After C1 | Reset while `estop` = 1 | Stays in 900 | |
+| C3 | After C1 | `estop` = 0, Reset | Step 0 → 10 | |
+| C4 | During test | `guardOpen` = 1 | F02, power off, step 900 | |
+| C5 | `fClampStuck` | Normal start | F03 after 2 s in step 20 | |
+| C6 | `fPinsStuck` | Normal start | F04 after 2 s in step 30 | |
+| C7 | `fCurrentWire` | Normal start | F07 in step 40, no verdict, no record | |
+| C8 | `fLightWire` | Normal start | F07 | |
+| C9 | During steps 20–80 | `partIn` = 0 | F10, step 900 | |
+| C10 | After any fault | Reset, normal start | Same serial tested again, record written once | |
+
+## D. Stop and modes
+
+| No. | Setup | Action | Expected | Result |
+|-----|-------|--------|----------|--------|
+| D1 | During step 50 | `stop` = 1 | Step 0, power off, no record | |
+| D2 | In step 110 | `stop` = 1 | Stays in 110 until the part is in the box | |
+| D3 | In step 10 | `manual` = 1 | Step 200 | |
+| D4 | Step 200 | `manPins` = 1 with clamp open | Pins stay up, command cleared | |
+| D5 | Step 200 | Clamp, then pins, then power | Power on only with clamp closed, pins down, guard closed | |
+| D6 | D5, power on | `guardOpen` = 1 | Power off, `manPower` cleared | |
+| D7 | Step 200, pins down | `manClamp` = 0 | Clamp stays closed until the pins are up | |
+| D8 | Step 200 | `manual` = 0 | Step 0 → 10, all manual commands cleared | |
+
+## E. Data
+
+| No. | Action | Expected | Result |
+|-----|--------|----------|--------|
+| E1 | 101 normal cycles (watch table or a loop on the HMI) | `stored` = 100, `nextIdx` wraps to 1, oldest record overwritten | |
+| E2 | `newShift` = 1 | Counters 0, FPY 0, `newShift` back to 0 | |
+| E3 | Calibration gain 1.1 on voltage | U shown ≈ 13.2 V for LM-12, part NOK U_HIGH | |
+
+The expected cycle time in A2 comes from the simulation: clamp 0.4 s, pins
+0.3 s, settle 0.5 s, measure 0.5 s, discharge 0.2 s, pins up 0.3 s, unclamp
+0.4 s ≈ 2.6 s, plus a few PLC cycles per step change.
