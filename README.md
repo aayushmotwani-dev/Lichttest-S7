@@ -17,22 +17,29 @@ switchable faults, so the station can be tested in PLCSIM without hardware.
 | `docs/02-io-list.md` | Inputs, outputs, analog channels |
 | `docs/03-sequence.md` | Step sequence, checks, verdict, manual mode |
 | `docs/04-test-plan.md` | Test cases for PLCSIM |
+| `docs/05-hmi.md` | WinCC Unified screens, alarm texts, colour rules |
 | `docs/learn.md` | How it all works, explained from the start |
 | `plc/*.scl` | SCL sources: data types and DBs, sequence, simulation, OB1 |
+| `sim/` | Python model of the SCL, scan by scan, with tests |
 
 ## Status
 
-- Done: specification, I/O list, step sequence, SCL sources, test plan.
-- Not done yet: compiling the SCL in TIA Portal, the WinCC Unified HMI,
-  running the test plan in PLCSIM. These wait for the TIA Portal trial.
-- The SCL has been checked by reading it against the step table, not by
-  compiling. Expect a few compile fixes on first import.
+- Done: specification, I/O list, step sequence, SCL sources, test plan,
+  HMI screen description, a Python model of the sequence with 64 tests.
+- Not done yet: compiling the SCL in TIA Portal, building the WinCC Unified
+  screens, running the test plan in PLCSIM. These wait for the TIA Portal trial.
+- The SCL has been checked by reading it against the step table and by the
+  Python model in `sim/`. It has not been compiled. Tested in simulation
+  only. Expect a few compile fixes on first import.
 
 Points to confirm on first compile:
 
 - Static timers and edges declared as `TON_TIME`, `TP_TIME`, `R_TRIG` without
   the instruction attributes TIA writes on export.
 - `RD_LOC_T(OUT => ...)`, `TIME_TO_DINT`, String compare with `=`, `VAR CONSTANT`.
+- `REAL_TO_LREAL`, `LREAL_TO_REAL`, `INT_TO_LREAL` in step 50.
+- `REAL_TO_INT` in `PlantSim`: the Python model rounds to the nearest
+  integer, ties to even. No test depends on the tie case.
 - Generating OB1 "Main" from source replaces the empty OB1 of a new project.
 - `PlantSim` writes the input image. This works because the CPU reads the
   inputs once at the start of each cycle, but watch tables can show the real
@@ -47,6 +54,21 @@ Points to confirm on first compile:
 3. Import the three files in `plc/` as external sources, in number order,
    and generate blocks from them.
 4. Compile, load into PLCSIM, and work through `docs/04-test-plan.md`.
+
+## Tests without TIA Portal
+
+`sim/lichttest_model.py` is a Python copy of `TestSequence`, `Scale`,
+`PlantSim` and OB1, written to behave like the S7 scan by scan (IEC timers,
+edges, REAL as 32-bit float). `sim/test_lichttest.py` runs the test plan
+groups A-E, edge cases and seeded random (monkey) tests, and checks safety
+invariants after every scan. Python 3, standard library only:
+
+```
+python -m unittest discover sim
+```
+
+It takes a few seconds. The model tests the logic, not the compiled blocks:
+see `docs/learn.md`, section 10.
 
 ## Tools
 

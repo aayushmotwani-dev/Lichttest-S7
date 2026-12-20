@@ -123,3 +123,25 @@ for the first time, how many passed.
 | Verriegelung | interlock |
 | Drahtbruchüberwachung | wire-break detection |
 | Inbetriebnahme | commissioning |
+
+## 10. Testing PLC logic without a PLC
+
+TIA Portal is not installed yet, so `sim/lichttest_model.py` copies the SCL
+into Python, line by line and with the same names. One call of `scan()` is one
+PLC cycle: PlantSim, then TestSequence, with the timers, edges and 32-bit REAL
+values behaving as on the S7. The tests then do in seconds what would take
+hours in PLCSIM: every limit value, an E-stop in every step, 101 cycles for
+the ring buffer, and 100,000 scans of random button presses and faults while
+safety rules are checked after every scan (power only with the pins down, no
+NOK part out without the reject box, and so on).
+
+This found real faults in the SCL that reading had missed, for example a
+verdict that was lost after an E-stop in step 70. Each fix went into the SCL,
+the docs and the model together.
+
+The limits: the model is a second copy of the logic, not the compiled code. A
+typo in the SCL that the Python copy does not have stays hidden, and so does
+anything that only the compiler or the CPU decides: types, instruction
+behaviour, timing of a real scan, what the analog module really reports. The
+model also only knows the simulated plant. So the PLCSIM test plan still has
+to be run, and the model is checked against PLCSIM once it can be.
