@@ -1,0 +1,141 @@
+# Lichttest S7 – Specification
+
+Version 0.1, December 2026
+
+## 1. Purpose
+
+Lichttest S7 is an end-of-line test station for LED modules. An operator puts
+one module into the fixture, and the station clamps it, powers it up, measures
+voltage, current and brightness, and decides OK or NOK (not OK). Every result
+is stored with the serial number so a part can be traced later.
+
+The project runs on a simulated Siemens S7-1200 G2 (PLCSIM) with a WinCC
+Unified HMI. A simulation block inside the PLC plays the role of the machine
+and the LED module, so the whole station can be tested without hardware.
+
+## 2. Parts under test
+
+Two product variants. The operator picks the variant on the HMI.
+
+| Variant | Supply | Current min | Current max | Brightness min |
+|---------|--------|-------------|-------------|----------------|
+| LM-12   | 12 V   | 0.30 A      | 0.40 A      | 800 lx         |
+| LM-24   | 24 V   | 0.15 A      | 0.22 A      | 900 lx         |
+
+Shared limits for both variants:
+
+- Supply voltage at the module must be within ±5 % of nominal.
+- Short circuit: current above 1.5 A at any time during the test → stop the
+  test at once and switch the power off.
+- Settle time after power on: 500 ms before measuring.
+- Each value is the mean of 10 samples, one every 50 ms.
+
+The limits are stored as recipe data, so a new variant needs no code change.
+
+## 3. Hardware (as it would be built)
+
+- CPU 1214C G2 (DC/DC/DC).
+- One analog input module, 4 channels, for voltage, current and brightness.
+- Fixture with a pneumatic clamp and a pneumatic contact unit (spring-loaded
+  pins). Both valves are single-acting with spring return: if power or air is
+  lost, the clamp opens and the pins go up.
+- Switchable test supply (relay output) with a "ready" contact.
+- Light sensor above the module (4–20 mA).
+- Guard door with a door switch.
+- Reject box with a light barrier in its slot and a lockable flap.
+- Signal tower (green, yellow, red) and a horn.
+- Buttons: Start (lit), Stop, Reset. Key switch Auto / Manual. E-stop.
+
+The E-stop and guard door are wired through a safety relay that cuts the
+valve and test supply power. The PLC only reads the status contacts. Safety
+does not depend on the PLC program.
+
+## 4. Normal cycle (Auto mode)
+
+1. Station ready: Start button light on, yellow lamp off.
+2. Operator selects the variant (once per batch) and places a module.
+   "Part present" sensor turns on.
+3. Serial number is read (here: typed into the HMI, standing in for a
+   barcode scanner).
+4. Operator closes the guard door and presses Start.
+5. Clamp closes, then contact pins go down. Each move has a 2 s timeout.
+6. Test power on. Short-circuit check runs for the whole powered time.
+7. After 500 ms, measure voltage, current, brightness (10 samples each).
+8. Test power off. Pins up, clamp opens.
+9. Verdict:
+   - OK: green lamp. Operator removes the part.
+   - NOK: red lamp, reject flap unlocks. The operator must drop the part
+     into the reject box. The light barrier confirms it. Only then can the
+     next cycle start.
+10. The result record is stored and the counters update.
+
+Target cycle time: 12 s or less from Start to verdict.
+
+## 5. Modes
+
+- **Auto**: the cycle above.
+- **Manual** (key switch): the operator can move clamp and pins and switch
+  test power from the HMI, one at a time, for setup and fault finding. Test
+  power in manual only with clamp closed and pins down. Guard door rules
+  still apply.
+
+## 6. Faults and alarms
+
+| Code | Fault | Reaction |
+|------|-------|----------|
+| F01 | E-stop pressed | Everything off, cycle aborted |
+| F02 | Guard door opened during cycle | Test power off, cycle aborted |
+| F03 | Clamp did not close / open in 2 s | Cycle aborted |
+| F04 | Contact pins did not reach position in 2 s | Cycle aborted |
+| F05 | Test supply not ready | Cycle does not start |
+| F06 | Short circuit (current > 1.5 A) | Power off at once, part is NOK |
+| F07 | Current or light sensor signal broken (below 3.6 mA or above 21 mA) | Cycle aborted, no verdict |
+| F08 | No serial number | Cycle does not start |
+| F09 | NOK part not put in reject box within 30 s | Horn, waits for reset |
+| F10 | Part removed during cycle | Cycle aborted |
+
+Measurement results outside the limits are not faults. They make the part
+NOK with a reason code: U_LOW, U_HIGH, I_LOW, I_HIGH, LUX_LOW, SHORT.
+If more than one check fails, the record keeps the first one in this order:
+SHORT, voltage, current, brightness. All measured values are still stored.
+
+After F01–F04, F07 and F10 the station needs Reset, and the part is tested again.
+
+## 7. Traceability and counters
+
+Each cycle writes one record:
+
+- serial number, variant, date and time
+- measured voltage, current, brightness
+- verdict (OK / NOK) and reason code
+- cycle time
+
+The PLC keeps the last 100 records in a ring buffer. The HMI logs every
+record to a file. Counters: total, OK, NOK, first pass yield (FPY) per shift.
+A serial number that already passed is flagged on the HMI as a retest.
+
+## 8. Fault injection (for testing)
+
+The simulation block can be told to misbehave, from a separate HMI page:
+
+- LED open (no current), LED short, dim LED (low brightness)
+- LED current too high (but below the short-circuit level)
+- supply voltage too low or too high
+- broken current or light sensor wire
+- clamp or pin sensor stuck
+- test supply not ready
+- part never reaches the reject box
+
+The same page has simulated operator controls: E-stop, guard door, part in or
+out, serial number. Every fault in section 6 and every NOK reason must be
+reachable with these controls or the list above. The test plan uses both.
+
+## 9. Calibration
+
+Each analog channel has an offset and a gain, set on the HMI under a password.
+Defaults are offset 0 and gain 1.
+
+## 10. Out of scope
+
+Real hardware wiring, safety PLC (F-CPU), barcode scanner driver, MES link.
+The Unity twin and OPC UA link are a later project.
