@@ -14,6 +14,11 @@ switchable faults, so the station can be tested in PLCSIM without hardware.
 A Blender render of the station as the documents describe it, in step 50
 (Measure). There is no real hardware.
 
+![One OK module, then one NOK module into the reject box](docs/demo.gif)
+
+One OK and one NOK test cycle, driven scan by scan by the Python model of the
+SCL: [docs/demo.mp4](docs/demo.mp4) (25 s).
+
 ## Folders
 
 | Path | Content |
@@ -26,7 +31,7 @@ A Blender render of the station as the documents describe it, in step 50
 | `docs/learn.md` | How it all works, explained from the start |
 | `plc/*.scl` | SCL sources: data types and DBs, sequence, simulation, OB1 |
 | `sim/` | Python model of the SCL, scan by scan, with tests |
-| `docs/render/` | Blender script for the station pictures |
+| `docs/render/` | Blender scripts for the station pictures and the demo video |
 
 ## Status
 
@@ -91,6 +96,17 @@ blender -b --factory-startup -P docs/render/station.py
 
 The lighting uses the HDRI `empty_warehouse_01` by Poly Haven (CC0), stored in
 `docs/render/`.
+
+The demo video follows `docs/render/cycle.json`, a trace of the Python model
+through one OK and one NOK cycle (outputs, step, U, I and lux per scan).
+`cycle.py` writes the trace, `demo.py` renders one frame per 1/30 s into
+`docs/render/frames/` (not in Git), ffmpeg joins them:
+
+```
+python docs/render/cycle.py
+blender -b --factory-startup -P docs/render/demo.py
+ffmpeg -framerate 30 -i docs/render/frames/f%04d.png -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart docs/demo.mp4
+```
 
 ## Tools
 
