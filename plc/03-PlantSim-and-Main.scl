@@ -2,6 +2,17 @@
 // PlantSim plays the fixture, the test supply and the LED module, so the
 // station can be tested in PLCSIM without hardware. It reads the outputs and
 // writes the inputs. Operator actions and faults come from DB "SimCtrl".
+// PlantSim reads "TestSequence_DB", so that instance DB comes first.
+
+DATA_BLOCK "TestSequence_DB"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"TestSequence"
+
+BEGIN
+
+END_DATA_BLOCK
 
 FUNCTION_BLOCK "PlantSim"
 { S7_Optimized_Access := 'TRUE' }
@@ -127,16 +138,6 @@ DATA_BLOCK "PlantSim_DB"
 VERSION : 0.1
 NON_RETAIN
 "PlantSim"
-
-BEGIN
-
-END_DATA_BLOCK
-
-DATA_BLOCK "TestSequence_DB"
-{ S7_Optimized_Access := 'TRUE' }
-VERSION : 0.1
-NON_RETAIN
-"TestSequence"
 
 BEGIN
 

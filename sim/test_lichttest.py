@@ -96,12 +96,12 @@ class Invariants:
         if sb == 60 and s == 70 and not seq.aborted:
             if self.verdict_open:
                 self.fail('second verdict before the first was stored')
-            self.verdict_open, self.verdict_ok = True, seq.ok
+            self.verdict_open, self.verdict_ok = True, seq.isOk
         if record:
             if not self.verdict_open:
                 self.fail('record without a verdict')
             last = h.last
-            if last.ok != self.verdict_ok or last.ok != (last.reason == 0):
+            if last.isOk != self.verdict_ok or last.isOk != (last.reason == 0):
                 self.fail('record does not match the verdict')
             if last.aborted:
                 self.fail('verdict record marked ABORTED')
@@ -109,7 +109,7 @@ class Invariants:
                 self.fail('more than 1.5 A was read while powered, but the record is not SHORT')
         if abort_record:
             last = h.last
-            if self.verdict_open or not cyc['aborted'] or not last.aborted or last.ok:
+            if self.verdict_open or not cyc['aborted'] or not last.aborted or last.isOk:
                 self.fail('ABORTED record without a Stop abort, or with a verdict')
         if record or abort_record:
             if not self.in_cycle:
@@ -120,7 +120,7 @@ class Invariants:
                 self.fail('two records in one cycle')
         if record:
             self.verdict_open = False
-            self.nok_open, self.slot_seen = not h.last.ok, False
+            self.nok_open, self.slot_seen = not h.last.isOk, False
         if st.Results.stored != min(self.records, 100) or st.Results.nextIdx != self.records % 100:
             self.fail('ring buffer index or count wrong')
         if io.DI_RejectSlot and not self.slot_before and sb == 110 and not io.DI_PartPresent:
@@ -224,7 +224,7 @@ class A_NormalCycles(unittest.TestCase):
         rec = b.test_part()
         self.assertEqual(b.trace, [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
         self.assertTrue(b.io.DQ_LampGreen)
-        self.assertTrue(rec.ok)
+        self.assertTrue(rec.isOk)
         self.assertEqual(rec.reason, 0)
         self.assertEqual(rec.variantName, 'LM-12')
         self.assertAlmostEqual(rec.u, 12.0, delta=0.01)
@@ -245,7 +245,7 @@ class A_NormalCycles(unittest.TestCase):
         b = ready_bench()
         b.hmi.variantNo = 2
         rec = b.test_part()
-        self.assertTrue(rec.ok)
+        self.assertTrue(rec.isOk)
         self.assertEqual(rec.variantName, 'LM-24')
         self.assertAlmostEqual(rec.u, 24.0, delta=0.01)
         self.assertAlmostEqual(rec.i, 0.185, delta=0.001)
@@ -257,7 +257,7 @@ class A_NormalCycles(unittest.TestCase):
         b.clear()
         fpy, first = b.hmi.fpy, b.hmi.firstTested
         rec = b.test_part('SN-7')
-        self.assertTrue(rec.ok and rec.retest)
+        self.assertTrue(rec.isOk and rec.retest)
         self.assertEqual((b.hmi.fpy, b.hmi.firstTested, b.hmi.total), (fpy, first, 2))
 
     def test_A6_no_serial_warning_f08(self):
@@ -290,7 +290,7 @@ class A_NormalCycles(unittest.TestCase):
         b.until(lambda: b.step == 50)
         b.hmi.variantNo = 2
         b.until(lambda: b.step in (100, 110))
-        self.assertTrue(b.hmi.last.ok)
+        self.assertTrue(b.hmi.last.isOk)
         self.assertEqual(b.hmi.last.variantName, 'LM-12')
         self.assertAlmostEqual(b.hmi.last.u, 12.0, delta=0.01)
 
@@ -301,7 +301,7 @@ class B_NokParts(unittest.TestCase):
         b.fault_bits(**bits)
         rec = b.test_part()
         self.assertEqual(b.step, 110)
-        self.assertFalse(rec.ok)
+        self.assertFalse(rec.isOk)
         return b, rec
 
     def test_B1_short_power_off_at_once(self):
@@ -328,7 +328,7 @@ class B_NokParts(unittest.TestCase):
         self.assertEqual((b.step, b.io.DQ_TestPower), (60, False))
         b.until(lambda: b.step in (110, 900))
         self.assertEqual((b.step, b.hmi.fault, b.hmi.warning), (110, 0, 6))
-        self.assertEqual((b.hmi.last.reason, b.hmi.last.ok), (1, False))
+        self.assertEqual((b.hmi.last.reason, b.hmi.last.isOk), (1, False))
 
     def test_B2_volt_low(self):
         _, rec = self.nok(fVoltLow=True)
@@ -477,7 +477,7 @@ class C_Faults(unittest.TestCase):
         b.press('reset')
         b.until(lambda: b.step == 110, ms=1000)       # wire still broken
         self.assertEqual(b.trace[-3:], [0, 90, 110])
-        self.assertEqual((b.hmi.total, b.hmi.last.reason, b.hmi.last.ok), (1, 1, False))
+        self.assertEqual((b.hmi.total, b.hmi.last.reason, b.hmi.last.isOk), (1, 1, False))
         b.press('putInReject')
         self.assertEqual(b.step, 10)
 
@@ -493,7 +493,7 @@ class C_Faults(unittest.TestCase):
         b.press('reset')
         b.ready()
         rec = b.test_part()                             # repaired wire: tested again
-        self.assertTrue(rec.ok)
+        self.assertTrue(rec.isOk)
         self.assertEqual(b.hmi.total, 1)
 
     def test_C9_part_removed_in_every_step_20_to_80(self):
@@ -517,7 +517,7 @@ class C_Faults(unittest.TestCase):
         b.press('reset')
         b.ready()
         rec = b.test_part('SN-10')
-        self.assertTrue(rec.ok)
+        self.assertTrue(rec.isOk)
         self.assertFalse(rec.retest)
         self.assertEqual((b.hmi.total, b.st.Results.stored), (1, 1))
 
@@ -603,7 +603,7 @@ class D_StopAndModes(unittest.TestCase):
         b.until(lambda: b.step == 10)
         self.assertEqual(b.trace[-7:], [50, 60, 70, 80, 90, 0, 10])
         last = b.hmi.last
-        self.assertEqual((last.serial, last.aborted, last.ok, last.measured),
+        self.assertEqual((last.serial, last.aborted, last.isOk, last.measured),
                          ('SN-D1', True, False, False))
         self.assertEqual((last.u, last.i, last.lux), (0.0, 0.0, 0.0))
         self.assertTrue(1000 < last.cycleTime < 2600, last.cycleTime)
@@ -618,7 +618,7 @@ class D_StopAndModes(unittest.TestCase):
         b.press('stop')
         b.until(lambda: b.step == 10)
         last = b.hmi.last
-        self.assertEqual((last.aborted, last.ok, last.measured), (True, False, True))
+        self.assertEqual((last.aborted, last.isOk, last.measured), (True, False, True))
         self.assertAlmostEqual(last.u, 12.0, delta=0.01)
 
     def test_D13_fault_while_leaving_after_stop_no_record(self):
@@ -733,7 +733,7 @@ class D_StopAndModes(unittest.TestCase):
         b.until(lambda: b.step == 70)
         b.sim.stop = True
         b.until(lambda: b.step in (0, 100, 900))
-        self.assertEqual((b.step, b.hmi.total, b.hmi.last.ok), (100, 1, True))
+        self.assertEqual((b.step, b.hmi.total, b.hmi.last.isOk), (100, 1, True))
 
 
 class E_Data(unittest.TestCase):
@@ -759,7 +759,7 @@ class E_Data(unittest.TestCase):
         self.assertEqual(b.hmi.warning, 11)
         rec = b.test_part('SN-E5')
         self.assertEqual(b.hmi.warning, 0)
-        self.assertEqual((rec.ok, rec.retest, b.hmi.firstTested, b.hmi.fpy), (True, False, 1, 100.0))
+        self.assertEqual((rec.isOk, rec.retest, b.hmi.firstTested, b.hmi.fpy), (True, False, 1, 100.0))
         b.clear()
         self.assertTrue(b.test_part('SN-E5').retest)
         self.assertEqual((b.hmi.total, b.hmi.abortedCount, b.st.Results.stored), (2, 1, 3))
@@ -948,7 +948,7 @@ class Edge_EStopEveryStep(unittest.TestCase):
                     b.until(lambda: b.step == expect, ms=3000)
                     if after is None:
                         self.assertEqual(b.hmi.total, 1)
-                        self.assertEqual(b.hmi.last.ok, not nok)
+                        self.assertEqual(b.hmi.last.isOk, not nok)
 
 
 class Edge_Data(unittest.TestCase):
@@ -969,7 +969,7 @@ class Edge_Data(unittest.TestCase):
         b.clear()
         b.sim.fLedOpen = False
         rec = b.test_part('SN-2')
-        self.assertEqual((rec.variantName, rec.ok), ('LM-24', True))
+        self.assertEqual((rec.variantName, rec.isOk), ('LM-24', True))
 
     def test_variant_change_in_manual_while_verdict_waits(self):
         b = ready_bench()
@@ -1036,7 +1036,7 @@ class Edge_ScanTimes(unittest.TestCase):
             with self.subTest(scan_ms=ms):
                 b = ready_bench(ms)
                 rec = b.test_part()
-                self.assertTrue(rec.ok)
+                self.assertTrue(rec.isOk)
                 # Each of the 8 step changes costs up to 2 scans before the step timer
                 # runs, and step 50 takes at most one sample per scan.
                 upper = 2100 + max(500, 10 * ms) + 8 * 2 * ms + 2 * ms
@@ -1058,7 +1058,7 @@ class Edge_ScanTimes(unittest.TestCase):
         b.start()
         while b.step not in (100, 110, 900):
             b.scan(dt=rng.choice((1, 3, 10, 27, 60)))
-        self.assertTrue(b.hmi.last.ok)
+        self.assertTrue(b.hmi.last.isOk)
 
 
 SEEDS = (11, 22, 33, 44, 55)

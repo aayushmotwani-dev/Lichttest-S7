@@ -77,7 +77,7 @@ def Scale(raw, fullScale, gain, offset):
 
 def typResult():
     return SimpleNamespace(serial='', variantName='', stamp=0, u=0.0, i=0.0, lux=0.0,
-                           ok=False, reason=0, retest=False, cycleTime=0,
+                           isOk=False, reason=0, retest=False, cycleTime=0,
                            aborted=False, measured=False)
 
 
@@ -112,7 +112,7 @@ class TestSequence:
         self.sumU = self.sumI = self.sumLux = 0.0     # LReal
         self.u = self.i = self.lux = 0.0
         self.reason = 0
-        self.ok = False
+        self.isOk = False
         self.fault = 0
         self.warning = 0
         self.rejectSeen = False
@@ -203,7 +203,7 @@ class TestSequence:
                     self.warning = 0
                     self.serial = Hmi.serial
                     self.reason = 0
-                    self.ok = False
+                    self.isOk = False
                     self.abortRec = False
                     self.measured = False
                     self.stepNo = 20
@@ -250,7 +250,7 @@ class TestSequence:
                         self.reason = 5
                     elif self.lux < rcp.luxMin:
                         self.reason = 6
-                self.ok = self.reason == 0 and not self.aborted
+                self.isOk = self.reason == 0 and not self.aborted
                 if not self.aborted:
                     self.afterHome = 90
                 self.stepNo = 70
@@ -279,7 +279,7 @@ class TestSequence:
             last.variantName = self.rcp.name
             last.stamp = now                      # RD_LOC_T
             last.u, last.i, last.lux = self.u, self.i, self.lux
-            last.ok = self.ok
+            last.isOk = self.isOk
             last.reason = self.reason
             last.retest = retest
             last.cycleTime = self.tCycle.ET
@@ -298,15 +298,15 @@ class TestSequence:
                 self.stepNo = 0
             else:
                 Hmi.total += 1
-                if self.ok:
+                if self.isOk:
                     Hmi.okCount += 1
                 else:
                     Hmi.nokCount += 1
                 if not retest:
                     Hmi.firstTested += 1
-                    if self.ok:
+                    if self.isOk:
                         Hmi.firstOk += 1
-                if self.ok:
+                if self.isOk:
                     self.afterHome = 100
                     self.stepNo = 100
                 else:

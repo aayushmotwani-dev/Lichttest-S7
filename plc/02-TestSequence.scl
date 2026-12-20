@@ -37,7 +37,7 @@ VERSION : 0.1
       i : Real;
       lux : Real;
       reason : Int;
-      ok : Bool;
+      isOk : Bool;
       fault : Int;
       warning : Int;
       rejectSeen : Bool;
@@ -190,7 +190,7 @@ BEGIN
 	                    #warning := 0;
 	                    #serial := "Hmi".serial;
 	                    #reason := 0;
-	                    #ok := FALSE;
+	                    #isOk := FALSE;
 	                    #abortRec := FALSE;
 	                    #measured := FALSE;
 	                    #stepNo := 20;
@@ -252,7 +252,7 @@ BEGIN
 	                        #reason := 6;
 	                    END_IF;
 	                END_IF;
-	                #ok := #reason = 0 AND NOT #aborted;
+	                #isOk := #reason = 0 AND NOT #aborted;
 	                // From here on the verdict is kept. After a fault the station
 	                // homes and then stores it in step 90.
 	                IF NOT #aborted THEN
@@ -300,7 +300,7 @@ BEGIN
 	            "Hmi".last.u := #u;
 	            "Hmi".last.i := #i;
 	            "Hmi".last.lux := #lux;
-	            "Hmi".last.ok := #ok;
+	            "Hmi".last.isOk := #isOk;
 	            "Hmi".last.reason := #reason;
 	            "Hmi".last.retest := #retest;
 	            "Hmi".last.cycleTime := #tCycle.ET;
@@ -326,21 +326,21 @@ BEGIN
 	                #stepNo := 0;
 	            ELSE
 	                "Hmi".total := "Hmi".total + 1;
-	                IF #ok THEN
+	                IF #isOk THEN
 	                    "Hmi".okCount := "Hmi".okCount + 1;
 	                ELSE
 	                    "Hmi".nokCount := "Hmi".nokCount + 1;
 	                END_IF;
 	                IF NOT #retest THEN
 	                    "Hmi".firstTested := "Hmi".firstTested + 1;
-	                    IF #ok THEN
+	                    IF #isOk THEN
 	                        "Hmi".firstOk := "Hmi".firstOk + 1;
 	                    END_IF;
 	                END_IF;
 
 	                // A fault from now on returns to step 100 or 110 after Reset (via
 	                // step 0), so a NOK part can never skip the reject box.
-	                IF #ok THEN
+	                IF #isOk THEN
 	                    #afterHome := 100;
 	                    #stepNo := 100;
 	                ELSE

@@ -67,7 +67,7 @@ The step name comes from a text list on `Hmi.stepNo`: 0 Home, 10 Ready,
 | Part present, guard, supply | square, filled = 1, plus the text 0 / 1 | `DI_PartPresent`, `DI_GuardClosed`, `DI_SupplyReady` | grey; no green |
 | Signal tower | three circles with the word next to each | `DQ_LampGreen`, `DQ_LampYellow`, `DQ_LampRed` | the only green on any screen, because it is a picture of the real lamp |
 | Last result | IO fields, output only | `Hmi.last.serial`, `.variantName`, `.u`, `.i`, `.lux`, `.cycleTime`, `.retest` | U with 2 decimals, I with 3, E with 0. When `.measured` = 0 the fields show "not measured" instead of 0 |
-| Verdict | text field | `Hmi.last.ok`, `Hmi.last.aborted` | "OK" on grey, "NOK" on red with the reason text, "ABORTED" on grey with "Part not tested: test again" |
+| Verdict | text field | `Hmi.last.isOk`, `Hmi.last.aborted` | "OK" on grey, "NOK" on red with the reason text, "ABORTED" on grey with "Part not tested: test again" |
 | Reason | text list | `Hmi.last.reason` | 0 OK, 1 SHORT, 2 U_LOW, 3 U_HIGH, 4 I_LOW, 5 I_HIGH, 6 LUX_LOW |
 | Limit bars | bar, with the OK band drawn as two lines | value and `TestSequence_DB.rcp` | grey bar, the value marker turns red outside the band |
 | Shift counters | IO fields, output only | `Hmi.total`, `.okCount`, `.nokCount`, `.abortedCount`, `.fpy` | FPY with 1 decimal and "%". Aborted is shown apart from total |
