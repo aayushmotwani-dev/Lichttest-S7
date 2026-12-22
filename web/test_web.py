@@ -48,7 +48,7 @@ class TestWeb(unittest.TestCase):
                     self.assertTrue(de and en and level in ('alarm', 'warn', 'info'))
 
     def test_page_is_offline_and_plain(self):
-        files = [build.WEB / 'index.html', *(build.WEB / 'src').glob('*'), build.ROOT / 'WEB-HANDOVER.md']
+        files = [build.WEB / 'index.html', *(build.WEB / 'src').glob('*'), build.ROOT / 'WEB.md']
         for path in files:
             text = path.read_text(encoding='utf-8')
             self.assertNotRegex(text, '[\u2013\u2014]', path.name)

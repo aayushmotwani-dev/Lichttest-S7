@@ -32,6 +32,9 @@ SCL: [docs/demo.mp4](docs/demo.mp4) (25 s).
 | `plc/*.scl` | SCL sources: data types and DBs, sequence, simulation, OB1 |
 | `sim/` | Python model of the SCL, scan by scan, with tests |
 | `docs/render/` | Blender scripts for the station pictures and the demo video |
+| `codesys/` | The SCL ported to CODESYS ST, run in the CODESYS simulation with 91 checks, see its README |
+| `unity/` | 3D twin of the station that replays the model or follows the CODESYS simulation live, see `UNITY-DEMO.md` |
+| `web/`, `hmi/` | Browser replay of three runs and a local operator panel on the model, see `WEB.md` |
 
 ## Status
 
