@@ -35,8 +35,12 @@ def mark(x, y, size, fill, kind, hide):
     return box(x, y, size, size, fill=fill, frame=fill, hide=hide, kind=kind)
 
 def toggle(x, y, w, h, text, var, state):
-    """Two-state switch: each click flips var. The text shows the state word from state."""
-    return dict(kind='Button', x=x, y=y, w=w, h=h, text=text, var=state, toggle=var, size=14, bold=False)
+    """Two-state switch: each click flips var. The text shows the state word from state.
+    Drawn as a framed rectangle: a toggled Button takes the pressed look of the visu
+    style (turquoise text on grey), which cannot be set per element."""
+    d = box(x, y, w, h, text, state, fill=BUTTON, frame=TEXT, align='HCENTER')
+    d['toggle'] = var
+    return d
 
 def push(x, y, w, h, text, var):
     """Momentary push button: var is TRUE while the button is pressed."""
@@ -159,6 +163,11 @@ def make(app, layout=LAYOUT, name='OperatorPanel'):
                 put('Tap/pVariable', it['tap'])
             if it.get('toggle'):
                 put('Toggle/pVariable', it['toggle'])
+                # A switched-on rectangle is drawn in its alarm colours (pink, red frame).
+                # Keep the same neutral look: the text names the state.
+                if it['kind'] != 'Button':
+                    put('m_StaticColors.AlarmColors.dwFillColor', _color(it['fill']))
+                    put('m_StaticColors.AlarmColors.dwFrameColor', _color(it['frame']))
             if it.get('edit'):
                 dialog, lo, hi, title = it['edit']
                 f = v.input_action_factory

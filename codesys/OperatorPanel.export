@@ -6,8 +6,8 @@
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">True</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
-        <Single Name="ParentGuid" Type="System.Guid">54d3bed1-39aa-4623-bea7-708012056c8d</Single>
+        <Single Name="Guid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
+        <Single Name="ParentGuid" Type="System.Guid">f180f3aa-754c-4ff5-9ff8-26e6b3e8a803</Single>
         <Single Name="Name" Type="string">OperatorPanel</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties">
           <Entry>
@@ -34,7 +34,7 @@
         </Dictionary>
         <Single Name="TypeGuid" Type="System.Guid">f18bec89-9fef-401d-9953-2f11739a6808</Single>
         <Null Name="EmbeddedTypeGuids" />
-        <Single Name="Timestamp" Type="long">639335646691571603</Single>
+        <Single Name="Timestamp" Type="long">639335672495263193</Single>
       </Single>
       <Single Name="Object" Type="{f18bec89-9fef-401d-9953-2f11739a6808}" Method="IArchivable">
         <Null Name="LastVisuLanguageModelEntry" />
@@ -193,8 +193,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">5cdc66a2-9133-4d83-9df6-b542bea85d2e</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">4fd678e8-a0b5-43f3-9a47-be546ba1f335</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">0</Single>
@@ -345,7 +345,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">475</Single>
+                    <Single Name="Value" Type="string">444</Single>
                   </Single>
                 </List>
               </Single>
@@ -356,8 +356,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">b7ef26b5-45b8-4bd2-88aa-5399edd53a49</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">f40dcc8a-e301-40e5-925a-7e972f6586c8</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">1</Single>
@@ -508,7 +508,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">29</Single>
+                    <Single Name="Value" Type="string">998</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -523,8 +523,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">4ebe4848-73e0-47df-8912-d2ce411e3b65</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">aa61b64a-8759-4446-8bfa-44522aa85733</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">2</Single>
@@ -675,7 +675,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">419</Single>
+                    <Single Name="Value" Type="string">389</Single>
                   </Single>
                 </List>
               </Single>
@@ -686,8 +686,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">ce98595f-d12c-44c8-94a8-f1482e9619c0</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">ce4d98cb-cb9f-4686-875e-229fb73fc1f4</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">3</Single>
@@ -838,7 +838,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">332</Single>
+                    <Single Name="Value" Type="string">943</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -853,8 +853,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">7650a443-b2bc-4fc4-8b51-2068bf49e8b0</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">2d01dbc9-f968-4101-aa78-5550e31ed1bf</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">4</Single>
@@ -1005,7 +1005,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">364</Single>
+                    <Single Name="Value" Type="string">138</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -1024,8 +1024,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">17cba20c-6d92-41f2-93dc-5e7e6014bc70</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">2d8c26ba-4056-4fb9-bcc6-a73fb6490113</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">5</Single>
@@ -1191,8 +1191,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">8b2d339f-fce5-41b8-8776-369d19ff2aeb</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">b9d97984-8157-406b-b576-3f05cb0d6cdf</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">6</Single>
@@ -1343,7 +1343,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">635</Single>
+                    <Single Name="Value" Type="string">887</Single>
                   </Single>
                 </List>
               </Single>
@@ -1354,8 +1354,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">9ef693de-7659-4544-b13c-f3996d28fa08</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">8b5f6aca-803b-482c-9c69-3e6596f393d9</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">7</Single>
@@ -1506,7 +1506,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">332</Single>
+                    <Single Name="Value" Type="string">943</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -1521,8 +1521,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">2c19545b-89f4-4f8c-b352-9592411131ea</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">2515c3df-65a0-4eaa-980a-bebf414f0901</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">8</Single>
@@ -1673,7 +1673,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">580</Single>
+                    <Single Name="Value" Type="string">159</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -1692,8 +1692,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">ead39d29-50ff-4573-919a-e9040b5fa3a8</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">b74a98ce-047f-4c1f-b495-1dc73ad9ba98</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">9</Single>
@@ -1863,8 +1863,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">f8012303-ecc4-49af-9cf2-3343a37ca9d2</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">11e595ad-4d89-491f-b910-d4b4ee4fdcb9</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">10</Single>
@@ -2015,7 +2015,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">329</Single>
+                    <Single Name="Value" Type="string">908</Single>
                   </Single>
                 </List>
               </Single>
@@ -2026,8 +2026,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">33df7b8b-5e0c-43e4-bc75-5bba14f6867b</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">af0f4c8f-b54c-4476-a84b-a7e872081c12</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">11</Single>
@@ -2178,7 +2178,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">332</Single>
+                    <Single Name="Value" Type="string">943</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -2193,8 +2193,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">a98d1557-3239-401f-adba-16b4dc2c1343</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">802d238b-5b77-4f50-81ad-ed2c59735236</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">12</Single>
@@ -2345,7 +2345,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">437</Single>
+                    <Single Name="Value" Type="string">493</Single>
                   </Single>
                 </List>
               </Single>
@@ -2356,8 +2356,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">aaaaf39b-4984-4fb8-b6f5-b3c8ebc7324b</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">87a6e93d-aed4-4b9c-8bfb-7a9cc1a4ec74</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">13</Single>
@@ -2508,7 +2508,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">991</Single>
+                    <Single Name="Value" Type="string">211</Single>
                   </Single>
                 </List>
               </Single>
@@ -2519,8 +2519,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">8ecb17ca-5e19-4f22-b3e2-d289f6c6970b</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">b55b2d37-48d6-4416-82cb-e525e0e5d634</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">14</Single>
@@ -2671,7 +2671,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">186</Single>
+                    <Single Name="Value" Type="string">765</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -2686,8 +2686,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">f5042d01-faaf-4562-8b86-75c7f21394de</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">bbf0cb86-6169-4cc4-9994-5fa9f75af7c5</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">15</Single>
@@ -2838,7 +2838,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">576</Single>
+                    <Single Name="Value" Type="string">796</Single>
                   </Single>
                 </List>
               </Single>
@@ -2849,8 +2849,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">8f44dfdf-9d67-48a8-ab47-16d598653f87</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">d012f984-940a-4a3e-826f-4fe955526939</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">16</Single>
@@ -3001,7 +3001,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">294</Single>
+                    <Single Name="Value" Type="string">514</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -3016,8 +3016,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">19bd50f8-4b5e-4242-a37b-dcdb01c5d98c</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">c97899ea-1d4a-494b-bb0b-3663c64ac8c8</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">17</Single>
@@ -3168,7 +3168,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">848</Single>
+                    <Single Name="Value" Type="string">68</Single>
                   </Single>
                 </List>
               </Single>
@@ -3179,8 +3179,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">8ecbb8db-d033-47b7-8a75-5e5bb450c0fe</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">c03f2ae4-9203-4ca1-9750-e5564537ad8b</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">18</Single>
@@ -3331,7 +3331,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">880</Single>
+                    <Single Name="Value" Type="string">100</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -3346,8 +3346,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">c3f5444b-2016-44c0-9fa6-5f75e9869e6d</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">0bcf72d3-a8b3-4967-b64f-0b21fc161808</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">19</Single>
@@ -3498,7 +3498,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">433</Single>
+                    <Single Name="Value" Type="string">654</Single>
                   </Single>
                 </List>
               </Single>
@@ -3509,8 +3509,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">b194a4cf-3c50-4ab2-97a5-3aa177c19692</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">a1667b76-3b36-4e4e-a926-a75748ac4a59</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">20</Single>
@@ -3661,7 +3661,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">151</Single>
+                    <Single Name="Value" Type="string">371</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -3676,8 +3676,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">93a20f9a-0111-4fa4-8a05-f4d81ca68703</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">ad87dd9c-9d5e-44a8-8aa1-0daa1c1bdeea</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">21</Single>
@@ -3828,7 +3828,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">183</Single>
+                    <Single Name="Value" Type="string">403</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -3843,8 +3843,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">2e60bc8e-c0ae-44c9-97b8-6f5a638aec51</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">cb351674-6fd4-4667-8fd1-e006b688c302</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">22</Single>
@@ -3995,7 +3995,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">737</Single>
+                    <Single Name="Value" Type="string">957</Single>
                   </Single>
                 </List>
               </Single>
@@ -4006,8 +4006,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">dbbf6be3-f9f0-4e47-b6df-58c9dcb3cc8d</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">96cc928f-c395-41e6-8531-597f5fe5942a</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">23</Single>
@@ -4158,7 +4158,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">291</Single>
+                    <Single Name="Value" Type="string">511</Single>
                   </Single>
                 </List>
               </Single>
@@ -4169,8 +4169,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">ff8f6132-e964-476a-9b76-0a1fcb08fe0e</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">6c00e379-e48a-492d-9add-d570817d4e15</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">24</Single>
@@ -4321,7 +4321,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">332</Single>
+                    <Single Name="Value" Type="string">943</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -4336,8 +4336,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">f5b4afcf-9851-41fe-b5a7-9a6e197d28f8</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">ff475702-b9e2-4f07-9278-8f8acaadfcf4</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">25</Single>
@@ -4488,7 +4488,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">399</Single>
+                    <Single Name="Value" Type="string">260</Single>
                   </Single>
                 </List>
               </Single>
@@ -4499,8 +4499,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">4c3a0aa5-5f0d-4ec1-9612-6f6d389fc799</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">e9aed620-62fb-443c-a87f-d074a8ec7fc5</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">26</Single>
@@ -4651,7 +4651,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">332</Single>
+                    <Single Name="Value" Type="string">943</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -4666,8 +4666,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">44794bbf-ab5e-4172-a851-9a7a52e6e390</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">09cff538-f0b7-4b27-aede-10d0079deabe</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">27</Single>
@@ -4818,7 +4818,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">148</Single>
+                    <Single Name="Value" Type="string">9</Single>
                   </Single>
                 </List>
               </Single>
@@ -4829,8 +4829,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">82b83016-a5b7-4fd4-b3f0-ff94a4bd2ee8</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">ee162fa8-97b8-45e3-a7db-b77b300d3ff5</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">28</Single>
@@ -4981,7 +4981,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">186</Single>
+                    <Single Name="Value" Type="string">765</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -4996,8 +4996,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">6ecee775-a18d-435d-a3bd-ea9abb8103a1</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">c97b3a6d-d43e-4541-b0db-c29b46027e57</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">29</Single>
@@ -5148,7 +5148,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">256</Single>
+                    <Single Name="Value" Type="string">117</Single>
                   </Single>
                 </List>
               </Single>
@@ -5159,8 +5159,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">43ea94a7-691d-4de8-be78-f00056f07c5b</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">6112c34f-d382-48e5-b3ea-6b024eb6539f</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">30</Single>
@@ -5311,7 +5311,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">294</Single>
+                    <Single Name="Value" Type="string">514</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -5326,8 +5326,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">08f7037d-3a60-4de6-9ea7-00558dde4599</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">d3704f11-4cb9-46ad-8296-9ba33e10140c</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">31</Single>
@@ -5478,7 +5478,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">365</Single>
+                    <Single Name="Value" Type="string">866</Single>
                   </Single>
                 </List>
               </Single>
@@ -5489,8 +5489,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">67a73720-0986-406b-bbce-70360b87ddc8</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">02464943-2b1d-4e36-9a06-5ad953148092</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">32</Single>
@@ -5641,7 +5641,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">880</Single>
+                    <Single Name="Value" Type="string">100</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -5656,8 +5656,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">b8416397-a491-402c-8d1a-0c8da0bd5170</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">2f9af360-9088-4d50-ba2c-b0733a89e856</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">33</Single>
@@ -5808,7 +5808,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">113</Single>
+                    <Single Name="Value" Type="string">974</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2880254039</Single>
@@ -5823,8 +5823,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">77e6e578-85a7-46c6-9e7f-b692e2140e1d</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">450946cf-550d-43e7-b03c-b9d2da9b7027</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">34</Single>
@@ -5975,7 +5975,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">667</Single>
+                    <Single Name="Value" Type="string">169</Single>
                   </Single>
                 </List>
               </Single>
@@ -5986,8 +5986,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">be143134-eb4b-4a4f-afd4-b160a6989de6</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">93ff3a9b-0824-4c4c-b7f5-00dd88aa85f9</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">35</Single>
@@ -6023,6 +6023,38 @@
                     <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1225741287</Single>
+                    <Single Name="Value" Type="string">VISU_ST_RELATIVE</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1869484343</Single>
+                    <Single Name="Value" Type="short">5</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">494569607</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2812299069</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">135947015</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">493260384</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2340015797</Single>
                     <Single Name="Value" Type="string">HCENTER</Single>
                   </Single>
@@ -6058,22 +6090,14 @@
                     <Single Name="Id" Type="long">663104332</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-1</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Button-FontColor</Single>
+                        <Single Name="Color" Type="int">-16777216</Single>
+                        <Single Name="CanonicalName" Type="string">Font-Default-Color</Single>
                       </Single>
                     </List>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1647042231</Single>
+                    <Single Name="Id" Type="long">1999528970</Single>
                     <Single Name="Value" Type="string">&lt;toggle/tap variable&gt;</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2812299069</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">494569607</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3719097617</Single>
@@ -6096,25 +6120,6 @@
                     <Single Name="Value" Type="int">44</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1651471674</Single>
-                    <Single Name="Value" Type="bool">True</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2341735680</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="uint">4291348680</Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">438423234</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-677707</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Alarm-Fill-Color</Single>
-                      </Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3729828405</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="string">Arial</Single>
@@ -6133,20 +6138,8 @@
                     <Single Name="Value" Type="int">460</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">493260384</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">135947015</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2678395525</Single>
                     <Single Name="Value" Type="uint">1</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2478807622</Single>
-                    <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">390574330</Single>
@@ -6154,7 +6147,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">416</Single>
+                    <Single Name="Value" Type="string">723</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -6162,15 +6155,15 @@
                   </Single>
                 </List>
               </Single>
-              <Single Name="VisualElementName" Type="string">Button</Single>
-              <Single Name="VisualElementTypeName" Type="string">VisuFbElemButton</Single>
+              <Single Name="VisualElementName" Type="string">Rectangle</Single>
+              <Single Name="VisualElementTypeName" Type="string">VisuFbElemSimple</Single>
               <Single Name="VisualElementIsRectangle" Type="bool">True</Single>
               <Single Name="VisualElementIdentifier" Type="string">GenElemInst_37</Single>
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">9dcfb8d6-a760-43f6-ae70-6ea608086f45</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">30f3ecbd-4f39-4961-b74f-79a9c531ef23</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">36</Single>
@@ -6206,6 +6199,38 @@
                     <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1225741287</Single>
+                    <Single Name="Value" Type="string">VISU_ST_RELATIVE</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1869484343</Single>
+                    <Single Name="Value" Type="short">5</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">494569607</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2812299069</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">135947015</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">493260384</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2340015797</Single>
                     <Single Name="Value" Type="string">HCENTER</Single>
                   </Single>
@@ -6241,22 +6266,14 @@
                     <Single Name="Id" Type="long">663104332</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-1</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Button-FontColor</Single>
+                        <Single Name="Color" Type="int">-16777216</Single>
+                        <Single Name="CanonicalName" Type="string">Font-Default-Color</Single>
                       </Single>
                     </List>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1647042231</Single>
+                    <Single Name="Id" Type="long">1999528970</Single>
                     <Single Name="Value" Type="string">&lt;toggle/tap variable&gt;</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2812299069</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">494569607</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3719097617</Single>
@@ -6279,25 +6296,6 @@
                     <Single Name="Value" Type="int">44</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1651471674</Single>
-                    <Single Name="Value" Type="bool">True</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2341735680</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="uint">4291348680</Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">438423234</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-677707</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Alarm-Fill-Color</Single>
-                      </Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3729828405</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="string">Arial</Single>
@@ -6316,20 +6314,8 @@
                     <Single Name="Value" Type="int">460</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">493260384</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">135947015</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2678395525</Single>
                     <Single Name="Value" Type="uint">1</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2478807622</Single>
-                    <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">390574330</Single>
@@ -6337,7 +6323,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">970</Single>
+                    <Single Name="Value" Type="string">636</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -6345,15 +6331,15 @@
                   </Single>
                 </List>
               </Single>
-              <Single Name="VisualElementName" Type="string">Button</Single>
-              <Single Name="VisualElementTypeName" Type="string">VisuFbElemButton</Single>
+              <Single Name="VisualElementName" Type="string">Rectangle</Single>
+              <Single Name="VisualElementTypeName" Type="string">VisuFbElemSimple</Single>
               <Single Name="VisualElementIsRectangle" Type="bool">True</Single>
               <Single Name="VisualElementIdentifier" Type="string">GenElemInst_38</Single>
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">a4a4d2d8-6d6b-4088-a2c8-dbecfdb3e17b</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">275806cc-d637-469a-960d-3106f9f74bc0</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">37</Single>
@@ -6389,6 +6375,38 @@
                     <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1225741287</Single>
+                    <Single Name="Value" Type="string">VISU_ST_RELATIVE</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1869484343</Single>
+                    <Single Name="Value" Type="short">5</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">494569607</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2812299069</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">135947015</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">493260384</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2340015797</Single>
                     <Single Name="Value" Type="string">HCENTER</Single>
                   </Single>
@@ -6424,22 +6442,14 @@
                     <Single Name="Id" Type="long">663104332</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-1</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Button-FontColor</Single>
+                        <Single Name="Color" Type="int">-16777216</Single>
+                        <Single Name="CanonicalName" Type="string">Font-Default-Color</Single>
                       </Single>
                     </List>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1647042231</Single>
+                    <Single Name="Id" Type="long">1999528970</Single>
                     <Single Name="Value" Type="string">&lt;toggle/tap variable&gt;</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2812299069</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">494569607</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3719097617</Single>
@@ -6462,25 +6472,6 @@
                     <Single Name="Value" Type="int">44</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1651471674</Single>
-                    <Single Name="Value" Type="bool">True</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2341735680</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="uint">4291348680</Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">438423234</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-677707</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Alarm-Fill-Color</Single>
-                      </Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3729828405</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="string">Arial</Single>
@@ -6499,20 +6490,8 @@
                     <Single Name="Value" Type="int">512</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">493260384</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">135947015</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2678395525</Single>
                     <Single Name="Value" Type="uint">1</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2478807622</Single>
-                    <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">390574330</Single>
@@ -6520,7 +6499,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">2</Single>
+                    <Single Name="Value" Type="string">190</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -6528,15 +6507,15 @@
                   </Single>
                 </List>
               </Single>
-              <Single Name="VisualElementName" Type="string">Button</Single>
-              <Single Name="VisualElementTypeName" Type="string">VisuFbElemButton</Single>
+              <Single Name="VisualElementName" Type="string">Rectangle</Single>
+              <Single Name="VisualElementTypeName" Type="string">VisuFbElemSimple</Single>
               <Single Name="VisualElementIsRectangle" Type="bool">True</Single>
               <Single Name="VisualElementIdentifier" Type="string">GenElemInst_39</Single>
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">540c7044-c3de-41cf-a7ac-5d2227e60bef</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">3e23f753-931b-4100-9a75-0cfbeecba1a7</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">38</Single>
@@ -6703,7 +6682,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">719</Single>
+                    <Single Name="Value" Type="string">581</Single>
                   </Single>
                 </List>
               </Single>
@@ -6714,8 +6693,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">d6ab7b44-cf1b-4bed-82dc-c1b30de0453e</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">beaafa36-ec85-4be4-95c7-afae6d51cf22</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">39</Single>
@@ -6882,7 +6861,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">273</Single>
+                    <Single Name="Value" Type="string">135</Single>
                   </Single>
                 </List>
               </Single>
@@ -6893,8 +6872,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">5a0f0d38-8e47-4465-a9bb-367d5c9f1eb4</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">60b96eed-5246-4c7b-814b-62a649e3c73d</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">40</Single>
@@ -7061,7 +7040,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">305</Single>
+                    <Single Name="Value" Type="string">330</Single>
                   </Single>
                 </List>
               </Single>
@@ -7072,8 +7051,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">b7d9193d-1959-4467-b680-11d074296d97</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">78d77ccc-ec99-42d1-a26d-617f49bc9e33</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">41</Single>
@@ -7224,7 +7203,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">22</Single>
+                    <Single Name="Value" Type="string">525</Single>
                   </Single>
                 </List>
               </Single>
@@ -7235,8 +7214,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">2cd4ef40-ae91-494d-8a52-1c63ff2986df</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">50066ec8-83d8-4856-9316-d7ac4559c129</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">42</Single>
@@ -7387,7 +7366,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">332</Single>
+                    <Single Name="Value" Type="string">943</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -7428,8 +7407,8 @@
                   </Value>
                 </Entry>
               </Dictionary>
-              <Single Name="VisualElementIdentification" Type="System.Guid">8ac2628b-e095-415a-871a-17dc0db69007</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">4b2a4ae8-900d-4ab9-84d3-d3ec64d39a2b</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">43</Single>
@@ -7580,7 +7559,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">608</Single>
+                    <Single Name="Value" Type="string">633</Single>
                   </Single>
                 </List>
               </Single>
@@ -7591,8 +7570,8 @@
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">847fa6bc-743c-457d-9f1b-5757637ac530</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">4992b7d0-25db-44b4-9f45-e12a10d1ecbb</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">44</Single>
@@ -7628,6 +7607,38 @@
                     <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1225741287</Single>
+                    <Single Name="Value" Type="string">VISU_ST_RELATIVE</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1869484343</Single>
+                    <Single Name="Value" Type="short">5</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">494569607</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2812299069</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">135947015</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">493260384</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2340015797</Single>
                     <Single Name="Value" Type="string">HCENTER</Single>
                   </Single>
@@ -7663,22 +7674,14 @@
                     <Single Name="Id" Type="long">663104332</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-1</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Button-FontColor</Single>
+                        <Single Name="Color" Type="int">-16777216</Single>
+                        <Single Name="CanonicalName" Type="string">Font-Default-Color</Single>
                       </Single>
                     </List>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1647042231</Single>
+                    <Single Name="Id" Type="long">1999528970</Single>
                     <Single Name="Value" Type="string">&lt;toggle/tap variable&gt;</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2812299069</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">494569607</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3719097617</Single>
@@ -7701,25 +7704,6 @@
                     <Single Name="Value" Type="int">44</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1651471674</Single>
-                    <Single Name="Value" Type="bool">True</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2341735680</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="uint">4291348680</Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">438423234</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-677707</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Alarm-Fill-Color</Single>
-                      </Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3729828405</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="string">Arial</Single>
@@ -7738,20 +7722,8 @@
                     <Single Name="Value" Type="int">460</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">493260384</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">135947015</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2678395525</Single>
                     <Single Name="Value" Type="uint">1</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2478807622</Single>
-                    <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">390574330</Single>
@@ -7759,7 +7731,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">521</Single>
+                    <Single Name="Value" Type="string">187</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -7767,15 +7739,15 @@
                   </Single>
                 </List>
               </Single>
-              <Single Name="VisualElementName" Type="string">Button</Single>
-              <Single Name="VisualElementTypeName" Type="string">VisuFbElemButton</Single>
+              <Single Name="VisualElementName" Type="string">Rectangle</Single>
+              <Single Name="VisualElementTypeName" Type="string">VisuFbElemSimple</Single>
               <Single Name="VisualElementIsRectangle" Type="bool">True</Single>
               <Single Name="VisualElementIdentifier" Type="string">GenElemInst_46</Single>
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">b2e5b32e-a06a-4a51-9d19-459edf2d5883</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">6196f865-04f4-475a-b35e-1855945b4bd3</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">45</Single>
@@ -7811,6 +7783,38 @@
                     <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1225741287</Single>
+                    <Single Name="Value" Type="string">VISU_ST_RELATIVE</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1869484343</Single>
+                    <Single Name="Value" Type="short">5</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">494569607</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2812299069</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">135947015</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4279900698</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">493260384</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="uint">4291348680</Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2340015797</Single>
                     <Single Name="Value" Type="string">HCENTER</Single>
                   </Single>
@@ -7846,22 +7850,14 @@
                     <Single Name="Id" Type="long">663104332</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-1</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Button-FontColor</Single>
+                        <Single Name="Color" Type="int">-16777216</Single>
+                        <Single Name="CanonicalName" Type="string">Font-Default-Color</Single>
                       </Single>
                     </List>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1647042231</Single>
+                    <Single Name="Id" Type="long">1999528970</Single>
                     <Single Name="Value" Type="string">&lt;toggle/tap variable&gt;</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2812299069</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">494569607</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3719097617</Single>
@@ -7884,25 +7880,6 @@
                     <Single Name="Value" Type="int">44</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">1651471674</Single>
-                    <Single Name="Value" Type="bool">True</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2341735680</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="uint">4291348680</Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">438423234</Single>
-                    <List Name="Value" Type="System.Collections.ArrayList">
-                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
-                        <Single Name="Color" Type="int">-677707</Single>
-                        <Single Name="CanonicalName" Type="string">Element-Alarm-Fill-Color</Single>
-                      </Single>
-                    </List>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">3729828405</Single>
                     <List Name="Value" Type="System.Collections.ArrayList">
                       <Single Type="string">Arial</Single>
@@ -7921,20 +7898,8 @@
                     <Single Name="Value" Type="int">460</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">493260384</Single>
-                    <Single Name="Value" Type="uint">4294967295</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">135947015</Single>
-                    <Single Name="Value" Type="uint">4278190080</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2678395525</Single>
                     <Single Name="Value" Type="uint">1</Single>
-                  </Single>
-                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
-                    <Single Name="Id" Type="long">2478807622</Single>
-                    <Single Name="Value" Type="string"></Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">390574330</Single>
@@ -7942,7 +7907,7 @@
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">823443203</Single>
-                    <Single Name="Value" Type="string">716</Single>
+                    <Single Name="Value" Type="string">101</Single>
                   </Single>
                   <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
                     <Single Name="Id" Type="long">2477733581</Single>
@@ -7950,15 +7915,15 @@
                   </Single>
                 </List>
               </Single>
-              <Single Name="VisualElementName" Type="string">Button</Single>
-              <Single Name="VisualElementTypeName" Type="string">VisuFbElemButton</Single>
+              <Single Name="VisualElementName" Type="string">Rectangle</Single>
+              <Single Name="VisualElementTypeName" Type="string">VisuFbElemSimple</Single>
               <Single Name="VisualElementIsRectangle" Type="bool">True</Single>
               <Single Name="VisualElementIdentifier" Type="string">GenElemInst_47</Single>
               <Null Name="VisualElementOfflinePaintCommands" />
               <Null Name="VisualElementFrameInformation" />
               <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
-              <Single Name="VisualElementIdentification" Type="System.Guid">1f986a91-36ab-4e43-b458-d345fd66010c</Single>
-              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+              <Single Name="VisualElementIdentification" Type="System.Guid">bac45714-4c1d-48e1-8f0e-ce7ebbb840d7</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
               <Array Name="LMGuids" Type="System.Guid" />
               <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
               <Single Name="VisualElementId" Type="int">46</Single>
@@ -7990,7 +7955,7 @@
                   <Single Type="string">GetResult</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">db210ef6-f574-47e8-963a-25ed0864f829</Single>
+                  <Single Type="System.Guid">d92a8912-bb17-480b-906a-19f891d73296</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -7998,7 +7963,7 @@
                   <Single Type="string">Update</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">425b3824-31c6-43da-9925-afdc1310e6d4</Single>
+                  <Single Type="System.Guid">9f7569c9-da0b-4765-97df-b1f40da685a3</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8006,7 +7971,7 @@
                   <Single Type="string">HasVisibilityAccessIntern</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">eb7ee903-5ded-588a-b265-87881ad08a8b</Single>
+                  <Single Type="System.Guid">16e717ec-8d28-5cf7-9c83-29634f65d380</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8014,7 +7979,7 @@
                   <Single Type="string">GetElementName</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">dbe22e0d-df02-5c53-94a8-ddb72ca5dd81</Single>
+                  <Single Type="System.Guid">f468936c-8251-52e0-b4e8-ec5e3b84128d</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8022,7 +7987,7 @@
                   <Single Type="string">IsAntialiasingInactive</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">e8ae46b9-2026-4899-88e0-562a37056a84</Single>
+                  <Single Type="System.Guid">fca5bbb3-806c-4730-8adc-1dd219ffd2a5</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8030,7 +7995,7 @@
                   <Single Type="string">SetStaticState</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">5a9855bf-2963-43a2-b41f-f9071ab69dab</Single>
+                  <Single Type="System.Guid">93058b99-c185-4ab3-bd75-722acff45b95</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8038,7 +8003,7 @@
                   <Single Type="string">Paint</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">f7e39451-5e82-4ce1-8d0a-7905b2319c7c</Single>
+                  <Single Type="System.Guid">4e980d56-a6bc-45b4-85c1-019dd94d1e35</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8046,7 +8011,7 @@
                   <Single Type="string">HandleInput</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">2fafddc7-de06-4256-a413-e92d16313d97</Single>
+                  <Single Type="System.Guid">e8bf73a4-9029-48d1-af07-1fd98943d81b</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8054,7 +8019,7 @@
                   <Single Type="string">GetDialogInterfaceSize</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">ff8a51b2-fa53-486e-8252-f4552582aaf3</Single>
+                  <Single Type="System.Guid">b4461c25-0f9a-421a-88f1-6c52438f126e</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8062,7 +8027,7 @@
                   <Single Type="string">GetUpdateRects</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">82552c5b-d2b5-4481-95bd-e1f8cd326474</Single>
+                  <Single Type="System.Guid">dcb46eed-bdb0-4304-a899-dfbfa14f0d1e</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8070,7 +8035,7 @@
                   <Single Type="string">SetResult</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">b293f857-c61d-4c94-a0cd-de7bc242deb1</Single>
+                  <Single Type="System.Guid">e54d8b47-9ad4-4a6d-9754-02b4eee7e93f</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8078,7 +8043,7 @@
                   <Single Type="string">GetName</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">017ad077-8b6b-4272-8f98-b7ebc8bbbc05</Single>
+                  <Single Type="System.Guid">8c49444b-15ab-4984-885d-0c78e5621b59</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8086,7 +8051,7 @@
                   <Single Type="string">SetContainerSize</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">a48c2834-71cb-5a12-bfb3-06b81f60c848</Single>
+                  <Single Type="System.Guid">18f93b90-0236-597b-9402-5a969ab6844b</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8094,7 +8059,7 @@
                   <Single Type="string">Initialize</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">b44a7f9d-3618-4ac9-b2f9-cb19a7f99f6e</Single>
+                  <Single Type="System.Guid">bb3f6063-d037-4af1-a702-8133b784b8db</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8102,7 +8067,7 @@
                   <Single Type="string">GetDialogInterface</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">93b252e9-176f-4827-b754-a7b69c5a8a61</Single>
+                  <Single Type="System.Guid">bebfaf62-8b58-4fad-8d82-f047dde64588</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8110,7 +8075,7 @@
                   <Single Type="string">AreAllElementsHidden</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">96dee583-24cb-590c-b0b2-5ba5fa399ab6</Single>
+                  <Single Type="System.Guid">3a87c572-24d3-5ebf-a74a-56436c0628ec</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8118,7 +8083,7 @@
                   <Single Type="string">GetCallerNamespace</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">b6a6ea3f-62d2-5ecc-a68d-b5d5b608e29a</Single>
+                  <Single Type="System.Guid">fc57eccf-72ee-5795-b63d-e7f31f63a893</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8126,7 +8091,7 @@
                   <Single Type="string">SetDialogInterface</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">9e87b2c2-7c17-4cbc-baf3-f1b05fabb7ba</Single>
+                  <Single Type="System.Guid">88052ed5-dd47-4262-a2ca-e4c6e66ba43b</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8134,7 +8099,7 @@
                   <Single Type="string">HasInputAccess</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">1bd2f4ab-2ca8-4299-adc1-19d4a49c2664</Single>
+                  <Single Type="System.Guid">66e4ee9c-550e-4ec0-bc27-de80d1099dd7</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8142,7 +8107,7 @@
                   <Single Type="string">SetClientData</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">0b428e56-69f6-46ab-8b59-43d624f35561</Single>
+                  <Single Type="System.Guid">46ef51bd-d1ae-4c91-8be6-607b2a676ab8</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8150,7 +8115,7 @@
                   <Single Type="string">HasVisibilityAccess</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">ea8342f2-f3d3-4665-9faa-7976e013ca8e</Single>
+                  <Single Type="System.Guid">dd098ade-2f73-4860-9b21-d52c98cdda24</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8158,7 +8123,7 @@
                   <Single Type="string">GetInstance</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">8fafab90-c83f-402f-8a6d-c388df36a87b</Single>
+                  <Single Type="System.Guid">ae93ffe8-7316-423f-a1ea-61b860be81cb</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8166,7 +8131,7 @@
                   <Single Type="string">ElementInfo</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">0c8324b5-c50f-485b-b3ed-fbf1d18ed2fb</Single>
+                  <Single Type="System.Guid">bdd05b5c-36fa-4912-b67b-65084d678246</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8174,7 +8139,7 @@
                   <Single Type="string">SetVisuFlagsInternal</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">861d2c2c-9c2d-4413-8906-a20a9db53de9</Single>
+                  <Single Type="System.Guid">0a31567e-0fd0-4b98-a169-c66f139807a6</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8182,7 +8147,7 @@
                   <Single Type="string">HasInputAccessIntern</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">5f018788-b206-508f-8cab-006c422ca5eb</Single>
+                  <Single Type="System.Guid">ecb1ddff-2dd2-5e43-85da-b1cdef61ee39</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8190,7 +8155,7 @@
                   <Single Type="string">GetLocalUsergroup</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">3a97fb94-8b5e-42d1-873f-40075f2975fa</Single>
+                  <Single Type="System.Guid">08428adf-338a-41ea-b0a7-2314c8b71745</Single>
                 </Value>
               </Entry>
             </Dictionary>
@@ -8200,7 +8165,7 @@
                   <Single Type="string">__getVisu</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">5765c0cc-92b3-48fa-88f1-c19231296c17</Single>
+                  <Single Type="System.Guid">7841133c-456d-4131-9948-1f8f426655ed</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8208,16 +8173,16 @@
                   <Single Type="string">__getContainer</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">c0195344-2880-470f-8d24-fd93a0e4d082</Single>
+                  <Single Type="System.Guid">a2cb73ed-0140-49aa-963b-16e8a38669e3</Single>
                 </Value>
               </Entry>
             </Dictionary>
             <Single Name="FbName" Type="string">NotImportant</Single>
-            <Single Name="FbGuid" Type="System.Guid">b92645b9-85d8-4c62-a751-8e043947e9a0</Single>
+            <Single Name="FbGuid" Type="System.Guid">692e9641-6039-4146-a4e2-23ae8d890ce2</Single>
           </Single>
-          <Single Name="GeneratedGlobalVisuVarsGuid" Type="System.Guid">905180f0-078b-4845-b75a-ddce80318e30</Single>
-          <Single Name="GeneratedGlobalTheVisuVarlistGuid" Type="System.Guid">6054833d-ba38-44a7-9ee3-519f1804aeca</Single>
-          <Single Name="GeneratedGlobalVisuConstants" Type="System.Guid">10e7c67f-3e4e-47cf-affa-31a66d9dce8c</Single>
+          <Single Name="GeneratedGlobalVisuVarsGuid" Type="System.Guid">97edc852-1dc3-4a01-b8f7-d20d5a1524a3</Single>
+          <Single Name="GeneratedGlobalTheVisuVarlistGuid" Type="System.Guid">71423a2b-cc8c-4ab0-8abb-d7109c6bb054</Single>
+          <Single Name="GeneratedGlobalVisuConstants" Type="System.Guid">7792d869-b4c3-431f-afc5-d345ae4afd75</Single>
           <Dictionary Type="System.Collections.Hashtable" Name="GeneratedAllElementsEntries" />
           <Single Name="VisuRegDesc" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
             <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbMethods">
@@ -8226,7 +8191,7 @@
                   <Single Type="string">FB_Init</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">3af8fd47-e588-4412-905c-0afc3fc42d0d</Single>
+                  <Single Type="System.Guid">7ea6fcbb-4181-48fb-ae46-bc58ee5b7acf</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8234,7 +8199,7 @@
                   <Single Type="string">FB_Reinit</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">baa681a4-fdab-492b-8499-f39ceb60dec5</Single>
+                  <Single Type="System.Guid">6d4a21b8-ef4d-4d17-81ee-aea799b83d20</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8242,15 +8207,15 @@
                   <Single Type="string">FB_Exit</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">f0e3d119-7afa-4eb0-a373-48fa882d46e7</Single>
+                  <Single Type="System.Guid">cb2aa0cb-667a-4cc2-8cf2-1357576df654</Single>
                 </Value>
               </Entry>
             </Dictionary>
             <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties" />
             <Single Name="FbName" Type="string">NotImportant</Single>
-            <Single Name="FbGuid" Type="System.Guid">ce6e6819-1f78-4e37-a788-c05656ec9ab0</Single>
+            <Single Name="FbGuid" Type="System.Guid">29e9f11c-9d62-4af6-a0fa-ee85fbfac186</Single>
           </Single>
-          <Single Name="VisuRegisterGvl" Type="System.Guid">39fd2367-b97a-41aa-adfa-a275337b2ea8</Single>
+          <Single Name="VisuRegisterGvl" Type="System.Guid">c5aade1a-6cd8-4328-8854-32b3b974daa5</Single>
           <Null Name="SettingsPou" />
           <Null Name="MemManPou" />
           <Single Name="InputsPou" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
@@ -8260,7 +8225,7 @@
                   <Single Type="string">ExecuteLooseCapture</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">f9f1b3d5-f735-4a90-99b9-ba07d5c2531c</Single>
+                  <Single Type="System.Guid">cea30db4-a9a5-4ccd-aa56-50dbf0a276ca</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8268,7 +8233,7 @@
                   <Single Type="string">ExecuteMouseDblClick</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">71e734c2-90a8-4918-87dc-75ad43e9662f</Single>
+                  <Single Type="System.Guid">d90e2021-bbfd-4e0d-99dd-453562300313</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8276,7 +8241,7 @@
                   <Single Type="string">ExecuteMouseDown</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">45b62e2c-bb52-40c6-acc5-5973f674f453</Single>
+                  <Single Type="System.Guid">a78f45f9-56fd-4a7d-9d1d-eb3d73c0db00</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8284,7 +8249,7 @@
                   <Single Type="string">ExecuteMouseUp</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">0455e768-bb02-4e13-95ba-e490a1b18387</Single>
+                  <Single Type="System.Guid">c3fce485-dabd-43d7-9d4c-a260e3a88a5e</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8292,7 +8257,7 @@
                   <Single Type="string">GetElementInfo</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">02afd6e1-f3d2-4e29-82e0-e5cfcfcb01e1</Single>
+                  <Single Type="System.Guid">dca4ef5a-80ba-483a-9df4-358c673a916d</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8300,7 +8265,7 @@
                   <Single Type="string">abstrGetDefaultCursor</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">aeedd0cc-a8e7-4bfd-b793-2589eb5a1ce2</Single>
+                  <Single Type="System.Guid">2da3c656-c547-48a1-b591-56a9b1960d21</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8308,7 +8273,7 @@
                   <Single Type="string">ExecuteDialogClosed</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">657edc04-7a45-4986-8d1b-4d48e4390c6b</Single>
+                  <Single Type="System.Guid">1ffafa07-da8f-471d-b2a6-08bc5fe8cab7</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8316,7 +8281,7 @@
                   <Single Type="string">ExecuteKeyUp</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">2d6e22cf-e8d9-4799-9450-1b4548ab16f1</Single>
+                  <Single Type="System.Guid">dd5d9cf4-7d05-43a4-a628-596281afd4a5</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8324,7 +8289,7 @@
                   <Single Type="string">ExecuteKeyDown</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">66a0501d-5f99-436f-a600-954f71344594</Single>
+                  <Single Type="System.Guid">c4fce621-97e7-44bc-b35a-1697549f585a</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8332,7 +8297,7 @@
                   <Single Type="string">ExecuteMouseMove</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">707d4e5c-7e51-43ea-82e2-3134022db76e</Single>
+                  <Single Type="System.Guid">ddd3c980-ed34-45c1-8411-fafb9c6c04e5</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8340,7 +8305,7 @@
                   <Single Type="string">Initialize</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">d96545c5-ea74-4352-b12d-782087138d3c</Single>
+                  <Single Type="System.Guid">58adcfb0-3859-4ddf-bc78-685f8eb11854</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8348,7 +8313,7 @@
                   <Single Type="string">ExecuteValueChanged</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">5e375c97-356e-4220-bfef-b9f8e7906f4f</Single>
+                  <Single Type="System.Guid">9535f78d-b5a6-4a63-a11f-449377f633db</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8356,7 +8321,7 @@
                   <Single Type="string">ExecuteMouseEnter</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">e014d0d0-a50a-4f83-807c-7e3db2cab791</Single>
+                  <Single Type="System.Guid">4a418131-d358-4c86-82eb-2f829720c564</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8364,7 +8329,7 @@
                   <Single Type="string">ExecuteMouseLeave</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">f932930e-e803-4a7f-9ed5-88fcc28b363f</Single>
+                  <Single Type="System.Guid">00eaee8c-799f-4025-9194-aa3eab5830f3</Single>
                 </Value>
               </Entry>
               <Entry>
@@ -8372,15 +8337,15 @@
                   <Single Type="string">ExecuteMouseClick</Single>
                 </Key>
                 <Value>
-                  <Single Type="System.Guid">2572158a-7a9f-401f-8336-137fcd0100f1</Single>
+                  <Single Type="System.Guid">60c4a6e4-e485-44ec-b2e3-1cc88e9175c9</Single>
                 </Value>
               </Entry>
             </Dictionary>
             <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties" />
             <Single Name="FbName" Type="string">NotImportant</Single>
-            <Single Name="FbGuid" Type="System.Guid">c22b9fb1-1499-48ce-a660-b2befb866244</Single>
+            <Single Name="FbGuid" Type="System.Guid">054e216f-6dee-43f4-a65b-e47b3df4e109</Single>
           </Single>
-          <Single Name="DialogDut" Type="System.Guid">517726f2-05df-4628-8ee2-1300962e9a4a</Single>
+          <Single Name="DialogDut" Type="System.Guid">0ebe3540-7dfe-44f8-b476-f03c9d87c0f9</Single>
         </Single>
         <Single Name="LastUsedIdForIdentifier" Type="int">47</Single>
         <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
@@ -8408,7 +8373,7 @@ END_VAR</Single>
         </Single>
         <Null Name="FrameInterfaceDataModel" />
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">54d3bed1-39aa-4623-bea7-708012056c8d</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">f180f3aa-754c-4ff5-9ff8-26e6b3e8a803</Single>
       <Array Name="Path" Type="string">
         <Single Type="string">Device</Single>
         <Single Type="string">PLC Logic</Single>
