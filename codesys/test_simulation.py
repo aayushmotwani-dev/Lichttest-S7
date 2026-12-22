@@ -34,6 +34,14 @@ def test(plc):
     def near(k,v,tol):
         actual=float(read(k))
         done(k,actual,abs(actual-v)<=tol,'%s +-%s'%(v,tol))
+    def shown(k,v):
+        # a display text or flag of the operator panel, from the PanelText program
+        want="'%s'"%v if isinstance(v,str) else str(v).upper()
+        for i in range(30):
+            actual=str(plc.read_value('PanelText.'+k)).strip()
+            if actual==want:break
+            se.system.delay(110)
+        done('PanelText.'+k,actual,actual==want,want)
     def stays(k,v,t=1200):
         # the value must not change for t ms
         for i in range(t//100):
@@ -55,9 +63,15 @@ def test(plc):
 
     note('-- A2 A3 A5 A6: OK cycle, part out, no serial, retest')
     fresh()
+    shown('verdictText','No test yet')
+    shown('nextText','Press Start.')
     begin('DEMO-001')
     check('Hmi.stepNo','100')
     check('Hmi.last.isOk','TRUE')
+    shown('stepText','Step 100 OK, remove the module')
+    shown('verdictText','OK')
+    shown('nextText','Remove the module (Module in fixture: NO).')
+    shown('hideValues',True)
     check('Hmi.last.reason','0')
     check('Hmi.last.variantName',"'LM-12'")
     near('Hmi.last.u',12.0,0.01)
@@ -68,9 +82,12 @@ def test(plc):
     write('SimCtrl.partIn','FALSE')
     check('Hmi.stepNo','10')
     check('Hmi.serial',"''")
+    shown('nextText','Put a module in. Type a serial number. Press Start.')
     write('SimCtrl.partIn','TRUE')
     pulse('SimCtrl.start')
     check('Hmi.warning','8')
+    shown('warnText','F08 No serial number')
+    shown('hideWarn',False)
     stays('Hmi.stepNo','10')
     begin('DEMO-001')
     check('Hmi.stepNo','100')
@@ -93,6 +110,9 @@ def test(plc):
     check('Hmi.stepNo','110')
     check('Hmi.last.reason','6')
     check('Hmi.nokCount','1')
+    shown('stepText','Step 110 NOK, put the module in the reject box')
+    shown('verdictText','NOK, reason LUX_LOW (light too low)')
+    shown('nextText','Press Put module in reject box.')
     check('DQ_RejectUnlock','TRUE')
     write('SimCtrl.fLedDim','FALSE')
     write('SimCtrl.fRejectMissed','TRUE')
@@ -162,6 +182,8 @@ def test(plc):
     check('DQ_TestPower','TRUE')
     write('SimCtrl.guardOpen','TRUE')
     check('Hmi.fault','2')
+    shown('faultText','F02 Guard door opened during test')
+    shown('guardText','OPEN')
     write('SimCtrl.guardOpen','FALSE')
     reset_to_ready()
     begin('S-10')
@@ -176,7 +198,11 @@ def test(plc):
     check('Hmi.stepNo','900')
     check('Hmi.fault','1')
     check('DQ_TestPower','FALSE')
+    shown('faultText','F01 E-stop pressed')
+    shown('hideFault',False)
+    shown('nextText','Release the E-stop, then press Reset.')
     write('SimCtrl.estop','FALSE')
+    shown('nextText','E-stop released. Press Reset.')
     reset_to_ready()
     check('Results.stored','1')
 
@@ -191,6 +217,9 @@ def test(plc):
     near('Hmi.last.u',0.0,0.0)
     check('Hmi.abortedCount','1')
     check('Hmi.total','1')
+    shown('warnText','Info: F11 Part not tested: test again')
+    shown('hideWarn',True)
+    shown('verdictText','ABORTED, not tested: test again')
     write('SimCtrl.stop','FALSE')
     begin('AB-1')
     check('Hmi.stepNo','100')

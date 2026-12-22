@@ -124,7 +124,36 @@ to test the link without Unity. The log is `live.log`, or
 ## Native operator panel
 
 Open `Lichttest-HMI.project`, log in to the simulation, start and open
-Application > OperatorPanel. It has eight readouts and eight checkboxes. Pulse a
-command by checking and unchecking it. Use a new `Hmi.serial` for each test, or
-the record counts as a retest. The panel compiles; its layout has not been
-checked by eye.
+Application > OperatorPanel (1000 x 640 pixels).
+
+| Area | Shows |
+|---|---|
+| Header | Step number and step name, e.g. `Step 100 OK, remove the module` |
+| Fault | `No fault`, or red: `FAULT F01 E-stop pressed` |
+| Warning | `No warning`, or yellow: `WARNING F08 No serial number`; F11 shows as `Info` without colour |
+| Next step | What to do now, e.g. `Put a module in. Type a serial number. Press Start.` |
+| Live values | Voltage, current and light now (0 while the test power is off), OK and NOK counts |
+| Last result | Serial, verdict (`OK`, `NOK, reason LUX_LOW (light too low)`, `ABORTED, not tested: test again`), U, I and light of the last test, kept until the next test |
+| Station | Switches `Module in fixture: YES/NO`, `Guard: CLOSED/OPEN`, `E-stop: released/PRESSED` |
+| Commands | Push buttons Start, Reset and Put module in reject box (TRUE only while pressed) |
+| Serial | Click the field to type the serial number. Use a new one for each test, or the record counts as a retest |
+| Fault simulation | Switches `LED dim (NOK test)` and `Clamp stuck (F03)` |
+
+Build.cmd draws the panel from `panel.py` (the list `LAYOUT`: position, size,
+text, variable and colour of every element) and saves a copy to
+`OperatorPanel.export`. To change the panel, edit `LAYOUT` and run Build.cmd.
+The texts come from the program `PanelText` (`src/PanelText.st`). It only reads
+PLC_PRG, so the station logic does not depend on it. `test_simulation.py`
+checks the texts for several states.
+
+Look: grey background (ISA-101). Colour only for an abnormal state: red with a
+white square for a fault, yellow with a black circle for a warning. Every state
+is also written as a word. Fields you can type into have a dark frame and a
+note such as "click to change".
+
+Project Environment dialog: Build.cmd opens the saved HMI project again with all
+updates (visualization profile, symbols, libraries), saves it and checks that a
+second open finds nothing to update (build.log: `updates on second open:
+False`). So the dialog and the changed mark (*) should not appear on opening.
+If they still do, choose "Set all to newest" and save once.
+
