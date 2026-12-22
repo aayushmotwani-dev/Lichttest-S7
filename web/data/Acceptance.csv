@@ -1,0 +1,4 @@
+﻿Project;Test;Model result;TIA result;Evidence
+Lichttest-S7;LM-12 normal;Step 100, OK, 12.00 V, 0.350 A, 1000 lx;Pending;
+Lichttest-S7;LM-12 dim LED;Step 110, NOK LUX_LOW, 480 lx, part placed in the reject box;Pending;
+Lichttest-S7;E-stop while powered;F01, step 900, DQ_TestPower = 0;Pending;

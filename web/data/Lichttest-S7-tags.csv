@@ -1,0 +1,26 @@
+﻿Name;Data type;Logical address;Comment
+DI_EStopOk;Bool;%I0.0;E-stop not pressed, safety relay OK
+DI_GuardClosed;Bool;%I0.1;Guard door closed
+DI_BtnStart;Bool;%I0.2;Start pressed
+DI_BtnStopOk;Bool;%I0.3;Stop not pressed
+DI_BtnReset;Bool;%I0.4;Reset pressed
+DI_PartPresent;Bool;%I0.5;Module in fixture
+DI_ClampClosed;Bool;%I0.6;Clamp closed end position
+DI_ClampOpen;Bool;%I0.7;Clamp open end position
+DI_PinsDown;Bool;%I1.0;Contact pins down
+DI_PinsUp;Bool;%I1.1;Contact pins up
+DI_SupplyReady;Bool;%I1.2;Test supply ready
+DI_RejectSlot;Bool;%I1.3;Part passing reject box slot
+DI_ModeAuto;Bool;%I1.4;Key switch on Auto
+DQ_ClampClose;Bool;%Q0.0;Closes the clamp
+DQ_PinsDown;Bool;%Q0.1;Lowers the contact pins
+DQ_TestPower;Bool;%Q0.2;Switches test supply to the module
+DQ_LampGreen;Bool;%Q0.3;Green lamp (OK)
+DQ_LampRed;Bool;%Q0.4;Red lamp (NOK or fault)
+DQ_LampYellow;Bool;%Q0.5;Yellow lamp (running / waiting for operator)
+DQ_StartLamp;Bool;%Q0.6;Light in Start button (ready)
+DQ_RejectUnlock;Bool;%Q0.7;Unlocks the reject box flap
+DQ_Horn;Bool;%Q1.0;Horn
+AI_Voltage;Int;%IW96;0-10 V
+AI_Current;Int;%IW98;4-20 mA
+AI_Light;Int;%IW100;4-20 mA
