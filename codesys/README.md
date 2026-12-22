@@ -11,7 +11,7 @@ mapping, no safety controller and no hardware download.
 | `src/*.st` | The Structured Text source, one file per POU or type |
 | `Lichttest.project` | Built from `src`, open this one in the IDE |
 | `Lichttest-HMI.project` | The same program plus the native operator panel |
-| `OperatorPanel.export` | The panel, imported into the HMI project |
+| `OperatorPanel.export` | Copy of the panel that Build.cmd draws from `panel.py` |
 | `Build.cmd`, `build.py` | Build both projects from an empty standard project |
 | `Test-PLC.cmd`, `test_simulation.py` | Run the scenario checks in the simulation |
 | `session.py` | Live link to the Unity player, started by `../Start-Live.cmd` |
@@ -40,7 +40,8 @@ The other fault switches are in `SimCtrl`, see `src/ST_SimCtrl.st`.
 ## Tests
 
 `Test-PLC.cmd` copies the project to a temporary folder, builds it, logs in to
-the simulation and runs 91 checks. They follow the tests in
+the simulation and runs 112 checks: 91 for the station logic and 21 for the
+panel texts. The logic checks follow the tests in
 `sim/test_lichttest.py`, named in the log, with the same expected values:
 
 - OK cycle with u, i, lux and cycle time, part removed, missing serial (F08),
@@ -62,7 +63,7 @@ The result is in `last-test.log`.
 Last run on 22 December 2026, integrated simulation only:
 
 - `Build.cmd`: both projects 0 errors, 0 warnings.
-- `Test-PLC.cmd`: 91 of 91 checks passed.
+- `Test-PLC.cmd`: 112 of 112 checks passed.
 - Break check: with `AND NOT Results.buf[k].aborted` removed from the retest
   search, the run failed at `Hmi.last.retest`. The line was restored and the
   run passed again.
