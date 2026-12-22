@@ -272,8 +272,10 @@ public partial class Station : MonoBehaviour
         float flapOpen = p.toBox >= 0 ? Mathf.Clamp01(Mathf.Sin(Mathf.PI * p.toBox) * 1.6f) : 0;
         flap.localRotation = flapRest * Quaternion.AngleAxis(-rig.flapOpenDeg * Ease(flapOpen), Vector3.right);
 
+        // Drawn only while it is really there: in the fixture, or in the
+        // operator's hand on the way out. At the end of the way it is gone.
         bool inFixture = f.part > 0;
-        bool moving = p.toTray >= 0 || (p.toBox >= 0 && p.toBox < 1);
+        bool moving = (p.toTray >= 0 && p.toTray < 1) || (p.toBox >= 0 && p.toBox < 1);
         module.gameObject.SetActive(inFixture || moving);
         module.localPosition = inFixture ? toBox[0] : p.toTray >= 0 ? Along(toTray, p.toTray) : Along(toBox, Mathf.Max(0, p.toBox));
 
@@ -350,7 +352,7 @@ public partial class Station : MonoBehaviour
         var bad = new List<string>();
         void Check(bool cond, string what) { if (!cond) bad.Add(what); }
         bool Lit(Renderer r) { r.GetPropertyBlock(block); return block.GetColor("_EmissionColor").maxColorComponent > 0.01f; }
-        Check(module.gameObject.activeSelf == (f.part > 0 || p.toTray >= 0 || (p.toBox >= 0 && p.toBox < 1)), "module visible");
+        Check(module.gameObject.activeSelf == (f.part > 0 || (p.toTray >= 0 && p.toTray < 1) || (p.toBox >= 0 && p.toBox < 1)), "module visible");
         Check(Mathf.Abs(jaw.localPosition.x - jawRest.x - look.rig.clampTravel * (1 - Ease(p.clamp))) < 1e-5f, "clamp travel");
         Check(Mathf.Abs(pins.localPosition.y - pinsRest.y - look.rig.pinTravel * (1 - Ease(p.pins))) < 1e-5f, "pin travel");
         Check(lamps["lamp_green"].All(r => Lit(r) == f.green > 0), "green lamp");
@@ -411,6 +413,7 @@ public partial class Station : MonoBehaviour
         InitLive();
         LoadScenario(0);
         Aim(true);
+        StartCoroutine(FitWindow());
         if (qa) StartCoroutine(Verify());
         if (record != null) StartCoroutine(Record());
     }
@@ -418,7 +421,8 @@ public partial class Station : MonoBehaviour
     void Aim(bool snap)
     {
         float w = Screen.width;
-        lens.rect = w > 800 ? new Rect(PanelWidth / w, 0, 1 - PanelWidth / w, 1) : new Rect(0, 0, 1, 1);
+        float panel = PanelPixels;
+        lens.rect = w > 2 * panel ? new Rect(panel / w, 0, 1 - panel / w, 1) : new Rect(0, 0, 1, 1);
         var v = Views[view];
         float dt = record != null ? 1 / 30f : Time.unscaledDeltaTime;
         float k = snap ? 1 : 1 - Mathf.Exp(-3.5f * dt);

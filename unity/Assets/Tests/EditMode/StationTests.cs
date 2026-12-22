@@ -115,9 +115,130 @@ public class StationTests
     [Test]
     public void SnapshotLineMustBeComplete()
     {
-        Assert.IsFalse(Station.TryParse("10 0 0 1", 18, out _));
-        Assert.IsFalse(Station.TryParse(string.Join(" ", Enumerable.Repeat("1", 17)) + " x", 18, out _));
-        Assert.IsTrue(Station.TryParse(string.Join(" ", Enumerable.Range(0, 18)), 18, out var v));
-        Assert.AreEqual(17f, v[17]);
+        int n = Station.SnapshotFields;
+        Assert.IsFalse(Station.TryParse("10 0 0 1", n, out _));
+        Assert.IsFalse(Station.TryParse(string.Join(" ", Enumerable.Repeat("1", n - 1)) + " x", n, out _));
+        Assert.IsTrue(Station.TryParse(string.Join(" ", Enumerable.Range(0, n)), n, out var v));
+        Assert.AreEqual(n - 1f, v[n - 1]);
+    }
+
+    [Test]
+    public void SnapshotFillsEverySignal()
+    {
+        // step 50, clamp and pins down, powered, 12 V 0.35 A 1000 lx, OK 3 NOK 1, start lamp off, E-stop ok
+        Assert.IsTrue(Station.TryParse("50 1 1 1 1 1 12.0 0.35 1000.0 0 1 0 0 3 1 0 0 1 0 1 0 0 0 0 1 775810809",
+                                       Station.SnapshotFields, out var r));
+        var f = new Station.Frame();
+        var (ok, nok) = Station.Receive(f, r);
+        Assert.AreEqual((3, 1), (ok, nok));
+        Assert.AreEqual((50f, 1f, 12f, 1000f), (f.step, f.power, f.volt, f.lux));
+        Assert.AreEqual((1f, 0f, 1f, 0f), (f.clampClosed, f.clampOpen, f.pinsDown, f.pinsUp));
+        Assert.AreEqual((0f, 0f, 0f, 1f), (f.startLamp, f.unlock, f.horn, f.estopOk));
+    }
+
+    [Test]
+    public void LastReadingIsHeldWithItsVerdictUntilTheNextTest()
+    {
+        var pass = Station.LoadRun(0);
+        int lastPowered = System.Array.FindLastIndex(pass, r => r.power > 0);
+        var h = Station.HeldAt(pass, pass.Length - 1);
+        Assert.IsTrue(h.has);
+        Assert.AreEqual((pass[lastPowered].volt, pass[lastPowered].amp, pass[lastPowered].lux), (h.volt, h.amp, h.lux));
+        Assert.AreEqual(100, h.verdict);
+        Assert.AreEqual(0f, pass[pass.Length - 1].lux, "the PLC value itself is 0 after the test");
+
+        var dim = Station.HeldAt(Station.LoadRun(1), 120);
+        Assert.AreEqual((480f, 110), (dim.lux, dim.verdict));
+        Assert.AreEqual(0, Station.HeldAt(Station.LoadRun(2), 120).verdict, "E-stop: no verdict");
+
+        var next = Station.Hold(h, new Station.Frame { step = 20 });
+        Assert.IsFalse(next.has, "a new test clears the last reading");
+    }
+
+    [Test]
+    public void ValueLineShowsValueLimitAndVerdict()
+    {
+        var look = JsonUtility.FromJson<Station.Look>(File.ReadAllText("Assets/Station/Lichttest.materials.json"));
+        string lux = Station.ValueLine(look.bars[2], 480, true, out bool bad);
+        Assert.IsTrue(bad);
+        StringAssert.Contains("480 lx", lux);
+        StringAssert.Contains("min 800 lx", lux);
+        Assert.IsTrue(lux.TrimEnd().EndsWith("LOW"), lux);
+        Assert.Less(lux.IndexOf("480"), lux.IndexOf("min 800"), "value first, then the limit");
+        string u = Station.ValueLine(look.bars[0], 12f, true, out bad);
+        Assert.IsFalse(bad);
+        StringAssert.Contains("11.40-12.60 V", u);
+        Assert.IsTrue(u.TrimEnd().EndsWith("OK"), u);
+        Assert.IsTrue(Station.ValueLine(look.bars[1], 0.5f, true, out _).TrimEnd().EndsWith("HIGH"));
+        string none = Station.ValueLine(look.bars[2], 0, false, out bad);
+        Assert.IsFalse(bad);
+        StringAssert.Contains("-- lx", none);
+        Assert.IsFalse(none.Contains("OK") || none.Contains("LOW"), none);
+    }
+
+    [Test]
+    public void ModuleMovesOnlyWithTheGuardOpen()
+    {
+        Assert.IsFalse(Station.CanRemove(100, true, false), "guard closed");
+        Assert.IsTrue(Station.CanRemove(100, true, true));
+        Assert.IsFalse(Station.CanRemove(50, true, true), "test running");
+        Assert.IsFalse(Station.CanLoad(10, false, false), "guard closed");
+        Assert.IsTrue(Station.CanLoad(10, false, true));
+        Assert.IsFalse(Station.CanLoad(10, true, true), "already loaded");
+        Assert.IsFalse(Station.CanReject(110, false), "guard closed");
+        Assert.IsTrue(Station.CanReject(110, true));
+        Assert.IsFalse(Station.CanReject(100, true), "OK part");
+    }
+
+    [Test]
+    public void NextActionFollowsTheOperatorPath()
+    {
+        Assert.AreEqual(Station.Next.OpenGuard, Station.Suggest(10, false, false, false));
+        Assert.AreEqual(Station.Next.Load, Station.Suggest(10, false, true, false));
+        Assert.AreEqual(Station.Next.CloseGuard, Station.Suggest(10, true, true, false));
+        Assert.AreEqual(Station.Next.Start, Station.Suggest(10, true, false, false));
+        Assert.AreEqual(Station.Next.Wait, Station.Suggest(50, true, false, false));
+        Assert.AreEqual(Station.Next.OpenGuard, Station.Suggest(100, true, false, false));
+        Assert.AreEqual(Station.Next.Remove, Station.Suggest(100, true, true, false));
+        Assert.AreEqual(Station.Next.Reject, Station.Suggest(110, true, true, false));
+        Assert.AreEqual(Station.Next.ReleaseEStop, Station.Suggest(900, true, false, true));
+        Assert.AreEqual(Station.Next.Reset, Station.Suggest(900, true, false, false));
+    }
+
+    [Test]
+    public void AbortedCountsTestsWithoutARecord()
+    {
+        var t = new Station.Tally();
+        void Run(int records, params int[] steps) { foreach (var s in steps) t.Observe(s, records); }
+        Run(0, 10, 20, 30, 40, 50, 60, 70, 80, 90);
+        Run(1, 100, 10);                      // OK record
+        Assert.AreEqual(0, t.Aborted);
+        Run(1, 20, 40, 50, 900, 900, 0, 10);  // E-stop while measuring
+        Assert.AreEqual(1, t.Aborted);
+        Run(1, 20, 30, 900, 0, 10);           // guard opened
+        Assert.AreEqual(2, t.Aborted);
+        Run(1, 20, 50, 60, 70, 900, 0, 90);   // fault after the verdict: record after Reset
+        Run(2, 110, 10);
+        Assert.AreEqual(2, t.Aborted);
+    }
+
+    [Test]
+    public void ModuleIsGoneAfterTheOperatorTookItOut()
+    {
+        var rows = Station.LoadRun(0);
+        var poses = Station.Poses(rows);
+        int last = rows.Length - 1;
+        Assert.AreEqual((0f, 1f), (rows[last].part, poses[last].toTray), "the OK module has been carried away");
+        station.Apply(rows[last], poses[last]);
+        var module = station.model.GetComponentsInChildren<Transform>(true).First(t => t.name == "Module");
+        Assert.IsFalse(module.gameObject.activeSelf, "DI_PartPresent 0 and not in the operator's hand");
+    }
+
+    [Test]
+    public void PanelScalesWithTheWindow()
+    {
+        Assert.AreEqual(1f, Station.UiScale(1280, 720));
+        Assert.AreEqual(2f, Station.UiScale(2600, 1520), 0.01f);
+        Assert.LessOrEqual(Station.UiScale(1000, 2000) * Station.PanelWidth, 1000 * 0.42f + 0.01f, "panel at most 42 % of the width");
     }
 }

@@ -100,8 +100,12 @@ Protocol, lock-step over TCP on 127.0.0.1:
 - `session.py` writes the changed inputs, waits 20 ms and answers with one
   line in the same format: `stepNo ClampClose PinsDown GuardClosed PartPresent
   TestPower uNow iNow luxNow LampGreen LampYellow LampRed RejectSlot okCount
-  nokCount warning fault PlcMs`. Booleans are 0 or 1, the three measured values
-  are decimals with a point.
+  nokCount warning fault ClampClosed ClampOpen PinsDownSensor PinsUp StartLamp
+  RejectUnlock Horn EStopOk PlcMs`, 26 values. The names are the PLC_PRG
+  variables (`DQ_PinsDown` is the valve, `DI_PinsDown` the sensor). Booleans
+  are 0 or 1, the three measured values are decimals with a point.
+- `UnityState` is a STRING(255). The longest reply of the run is written to the
+  log; the test fails if it reaches 255 characters (83 in the last run).
 - The player sends the next line only after it has the answer. The session ends
   when the player closes the connection or exits. If no line arrives for 35 s,
   the session stops with an error.

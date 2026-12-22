@@ -7,10 +7,10 @@ using UnityEngine;
 // Live link to the CODESYS integrated simulation, started by codesys/session.py
 // (Start-Live.cmd) with -livePort. Lock-step over a loopback TCP socket: the
 // twin sends one line with its inputs, session.py answers with one line, a
-// scan-consistent snapshot of 17 PLC values and the PLC time in ms.
+// scan-consistent snapshot of 25 PLC values and the PLC time in ms.
 public partial class Station
 {
-    const int SnapshotFields = 18;   // codesys/session.py "fields" for Lichttest, plus PlcMs
+    public const int SnapshotFields = 26;   // codesys/session.py "fields" for Lichttest, plus PlcMs
     TcpClient client;
     NetworkStream stream;
     readonly StringBuilder inbox = new StringBuilder();
@@ -22,6 +22,8 @@ public partial class Station
     Frame drawn;
     Pose pose = new Pose { toTray = -1, toBox = -1 };
     int okCount, nokCount;
+    Reading held;            // last test's powered values, see StationPanel.Hold
+    readonly Tally tally = new Tally();
 
     void InitLive()
     {
@@ -30,10 +32,8 @@ public partial class Station
         if (i < 0 || !int.TryParse(args[i + 1], out port)) return;
         live = true;
         verify = Array.IndexOf(args, "-testLoop") >= 0;
+        guided = !verify;   // the test drives the inputs; the panel then shows the next-step hints as by hand
         last = started = Time.realtimeSinceStartup;
-        // Signals the snapshot does not carry are shown as "not read".
-        current.clampClosed = current.clampOpen = current.pinsDown = current.pinsUp = float.NaN;
-        current.startLamp = current.unlock = current.horn = float.NaN;
     }
 
     // One snapshot line: exactly count numbers, or false.
@@ -127,14 +127,43 @@ public partial class Station
 
     void Receive(float[] r)
     {
-        var v = current;
+        var (ok, nok) = Receive(current, r);
+        okCount = ok; nokCount = nok;
+        plcStepMs = plcMs > 0 ? r[25] - plcMs : 0;
+        plcMs = r[25];
+        held = Hold(held, current);
+        tally.Observe((int)current.step, okCount + nokCount);
+    }
+
+    // Snapshot fields in the order of codesys/session.py; returns the OK and NOK counts.
+    public static (int ok, int nok) Receive(Frame v, float[] r)
+    {
         v.step = r[0]; v.clampCmd = r[1]; v.pinsCmd = r[2]; v.guardClosed = r[3]; v.part = r[4];
         v.power = r[5]; v.volt = r[6]; v.amp = r[7]; v.lux = r[8];
         v.green = r[9]; v.yellow = r[10]; v.red = r[11]; v.slot = r[12];
-        okCount = (int)r[13]; nokCount = (int)r[14]; v.warning = r[15]; v.fault = r[16];
-        plcStepMs = plcMs > 0 ? r[17] - plcMs : 0;
-        plcMs = r[17];
-        v.estopOk = stop ? 0 : 1;   // the twin's own input to the PLC
+        v.warning = r[15]; v.fault = r[16];
+        v.clampClosed = r[17]; v.clampOpen = r[18]; v.pinsDown = r[19]; v.pinsUp = r[20];
+        v.startLamp = r[21]; v.unlock = r[22]; v.horn = r[23]; v.estopOk = r[24];
+        return ((int)r[13], (int)r[14]);
+    }
+
+    // Tests that ended without a record: a fault before the verdict, Stop or
+    // the key switch. A test is open from step 20 on and closed by a new OK or
+    // NOK record; reaching step 10 while it is still open counts it as aborted.
+    // A fault after the verdict (steps 70 to 90) still gets its record after
+    // Reset, so it is not counted.
+    public class Tally
+    {
+        public int Aborted { get; private set; }
+        bool open;
+        int records = -1;
+
+        public void Observe(int step, int recordCount)
+        {
+            if (recordCount != records) { records = recordCount; open = false; }
+            if (step >= 20 && step <= 90) open = true;
+            else if (step == 10 && open) { Aborted++; open = false; }
+        }
     }
 
     void Begin() { serialNo++; startPulse = true; }
@@ -142,35 +171,57 @@ public partial class Station
 
     bool CanStart => current.step == 10 && part && !guard && !stop;
 
+    // The operator reaches into the fixture only with the guard door open.
+    public static bool CanLoad(int step, bool part, bool guardOpen) => !part && guardOpen && (step == 10 || step == 100);
+    public static bool CanRemove(int step, bool part, bool guardOpen) => part && guardOpen && (step == 10 || step == 100);
+    public static bool CanReject(int step, bool guardOpen) => step == 110 && guardOpen;
+
+    public enum Next { Wait, OpenGuard, CloseGuard, ReleaseEStop, Reset, Load, Remove, Reject, Start }
+
+    static readonly string[] NextText = { "wait, the station is working", "open the guard door", "close the guard door",
+        "release the E-stop", "press Reset", "load a module", "remove the OK module", "put the module in the reject box", "start the test" };
+
+    // What the operator should do next, from the PLC step and the twin's inputs.
+    public static Next Suggest(int step, bool part, bool guardOpen, bool estop)
+    {
+        if (estop) return Next.ReleaseEStop;
+        if (step == 900) return Next.Reset;
+        if (step == 10) return !part ? (guardOpen ? Next.Load : Next.OpenGuard) : guardOpen ? Next.CloseGuard : Next.Start;
+        if (step == 100 || step == 110) return !guardOpen ? Next.OpenGuard : step == 100 ? Next.Remove : Next.Reject;
+        return Next.Wait;
+    }
+
     void ControlsGroup()
     {
+        int step = (int)current.step;
+        var next = guided ? Next.Wait : Suggest(step, part, guard, stop);
         GUILayout.BeginVertical(sGroup);
         GUILayout.Label("OPERATOR", sHead);
-        GUILayout.Label($"Module {serialNo}    OK {okCount}    NOK {nokCount}", sText);
-        if (Pick(guided, guided ? "Auto demo running: take over" : "Run the auto demo"))
-        { guided = !guided; nextChange = Time.time + 0.75f; stage = 0; }
+        GUILayout.Label($"Started {serialNo}   OK {okCount}   NOK {nokCount}   Aborted {tally.Aborted}", sText, GUILayout.Height(S(28)));
+        GUILayout.Label(guided ? "Auto demo: the twin acts as the operator." : "Next: " + NextText[(int)next], sText, GUILayout.Height(S(28)));
+        int mode = Choice("Control", guided ? 0 : 1, -1, "Auto demo", "By hand");
+        if ((mode == 0) != guided) { guided = mode == 0; nextChange = Time.time + 0.75f; stage = 0; }
         GUI.enabled = !guided;
+        int door = Choice("Guard door", guard ? 1 : 0, next == Next.OpenGuard ? 1 : next == Next.CloseGuard ? 0 : -1, "Closed", "Open");
+        guard = door == 1;
+        GUI.enabled = !guided && step == 10;
+        dim = Choice("LED under test", dim ? 1 : 0, -1, "Good", "Dim (480 lx)") == 1;
+        GUI.enabled = !guided;
+        stop = Choice("E-stop", stop ? 1 : 0, next == Next.ReleaseEStop ? 0 : -1, "Released", "Pressed") == 1;
         GUILayout.BeginHorizontal();
-        GUI.enabled = !guided && (current.step == 10 || current.step == 100);
-        if (Pick(false, part ? "Remove module" : "Load module")) part = !part;
-        GUI.enabled = !guided;
-        if (Pick(guard, guard ? "Close guard" : "Open guard")) guard = !guard;
+        GUI.enabled = !guided && (part ? CanRemove(step, part, guard) : CanLoad(step, part, guard));
+        if (Act(part ? "Remove module" : "Load module", next == Next.Load || next == Next.Remove)) part = !part;
+        GUI.enabled = !guided && CanReject(step, guard);
+        if (Act("Put in reject box", next == Next.Reject)) Reject();
         GUILayout.EndHorizontal();
         GUILayout.BeginHorizontal();
-        GUI.enabled = !guided && current.step == 10;
-        if (Pick(dim, dim ? "Use good LED" : "Use dim LED")) dim = !dim;
         GUI.enabled = !guided && CanStart;
-        if (Pick(false, "Start test")) Begin();
-        GUILayout.EndHorizontal();
-        GUILayout.BeginHorizontal();
-        GUI.enabled = !guided && current.step == 110;
-        if (Pick(false, "Put in reject box")) Reject();
+        if (Act("Start test", next == Next.Start)) Begin();
         GUI.enabled = !guided && !stop;
-        if (Pick(false, "Reset")) resetPulse = true;
-        GUI.enabled = !guided;
-        if (Pick(stop, stop ? "Release E-stop" : "Press E-stop")) stop = !stop;
+        if (Act("Reset", next == Next.Reset)) resetPulse = true;
         GUILayout.EndHorizontal();
         GUI.enabled = true;
+        GUILayout.Label("The module can be loaded or taken out only with the guard door open.", sDimWrap, GUILayout.Height(S(40)));
         GUILayout.EndVertical();
     }
 

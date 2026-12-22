@@ -10,11 +10,15 @@ Double-click Start-Unity.cmd. The player in LocalDemo runs on its own, without P
 2. Pick a view above the 3D area: Station, Probe head or Reject box.
 3. Use the bar at the bottom to pause, restart, slow down to 0.5x or 0.25x, or drag through the run.
 
-The panel shows the step, faults, the three measured values against the LM-12 recipe and every PLC input and output of the row. Lamps, test power, the HMI screen and the reject slot LED show the row as it is. Clamp and pins travel in 0.4 s and 0.3 s, the stroke times of the model. The guard door and the operator's path with the module are drawn for the eye; the model only knows the switch and the part sensor.
+The panel shows the step, faults, the three measured values against the LM-12 recipe and every PLC input and output of the row. Each measured value reads as value, limit, verdict, for example `E 480 lx  min 800 lx  LOW`. After the test power goes off, the panel keeps the last values measured with power on and the verdict (OK, NOK or not yet) until the next test starts.
+
+The window opens centred and sized to the screen and can be resized or maximised. The panel text grows with the window height. Lamps, test power, the HMI screen and the reject slot LED show the row as it is. Clamp and pins travel in 0.4 s and 0.3 s, the stroke times of the model. The guard door and the operator's path with the module are drawn for the eye; the model only knows the switch and the part sensor.
 
 ## Live with CODESYS
 
-Start-Live.cmd runs the same player against the CODESYS integrated simulation. That is still a desktop simulation, not a Siemens PLC. In live mode the panel says LIVE and the scene follows the PLC snapshots; between two snapshots the clamp and pins move at their real stroke times.
+Start-Live.cmd runs the same player against the CODESYS integrated simulation. That is still a desktop simulation, not a Siemens PLC. In live mode the panel says "Connected to the CODESYS simulation" and the scene follows the PLC snapshots; between two snapshots the clamp and pins move at their real stroke times. Every input and output row is read from the PLC.
+
+The OPERATOR group starts in the auto demo; choose By hand to act yourself. Rows of choices (Guard door, LED under test, E-stop) show the current one dark. The suggested next step has a dark frame and a triangle, and the line "Next:" names it. The module can be loaded, removed or put in the reject box only with the guard door open. The counts are Started, OK, NOK and Aborted; Aborted is a test that ended without a record (a fault before the verdict, such as E-stop or guard opened). The alarm list has a fixed height, so the buttons stay in place. The module is drawn only while it is in the fixture or in the operator's hand.
 
 ## Rebuild
 

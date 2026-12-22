@@ -119,7 +119,1070 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &906710364
+--- !u!1 &417105144
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 417105146}
+  - component: {fileID: 417105145}
+  m_Layer: 0
+  m_Name: Reflections
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!215 &417105145
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417105144}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 1
+  m_RefreshMode: 0
+  m_TimeSlicingMode: 0
+  m_Resolution: 256
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 4, y: 3, z: 4}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.3
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IntensityMultiplier: 1
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 1
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!4 &417105146
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417105144}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &439480871
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 439480873}
+  - component: {fileID: 439480872}
+  m_Layer: 0
+  m_Name: Fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &439480872
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439480871}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
+  m_Intensity: 0.3
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 0.85
+    m_Bias: 0.01
+    m_NormalBias: 0.1
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &439480873
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439480871}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.06763471, y: 0.85101575, z: -0.11323518, w: 0.5083066}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &452546358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 452546360}
+  - component: {fileID: 452546359}
+  m_Layer: 0
+  m_Name: Rim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &452546359
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452546358}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
+  m_Intensity: 0.45
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 0.85
+    m_Bias: 0.01
+    m_NormalBias: 0.1
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &452546360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452546358}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.38971385, y: 0.14716938, z: -0.063241854, w: 0.90689844}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &481770344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 481770346}
+  - component: {fileID: 481770345}
+  m_Layer: 0
+  m_Name: Lichttest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &481770345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481770344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f73da797f5f4a40a4aa28f825863d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LichttestTwin::Station
+  look:
+    materials:
+    - name: aluminium
+      color:
+      - 0.58407843
+      - 0.60382736
+      - 0.6239604
+      unlit: []
+      emit:
+      - 0.58407843
+      - 0.60382736
+      - 0.6239604
+      metal: 1
+      rough: 0.35
+      coat: 0
+      glass: 0
+    - name: black_anodised
+      color:
+      - 0.012286488
+      - 0.0129830325
+      - 0.014443844
+      unlit: []
+      emit:
+      - 0.012286488
+      - 0.0129830325
+      - 0.014443844
+      metal: 0.6
+      rough: 0.4
+      coat: 0
+      glass: 0
+    - name: black_plastic
+      color:
+      - 0.008023193
+      - 0.008023193
+      - 0.008023193
+      unlit: []
+      emit:
+      - 0.008023193
+      - 0.008023193
+      - 0.008023193
+      metal: 0
+      rough: 0.5
+      coat: 0
+      glass: 0
+    - name: blue_button
+      color:
+      - 0.013702083
+      - 0.09084171
+      - 0.47932017
+      unlit: []
+      emit:
+      - 0.013702083
+      - 0.09084171
+      - 0.47932017
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: blue_tube
+      color:
+      - 0.02842604
+      - 0.15896083
+      - 0.63075715
+      unlit: []
+      emit:
+      - 0.02842604
+      - 0.15896083
+      - 0.63075715
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: cable
+      color:
+      - 0.04231141
+      - 0.046665087
+      - 0.051269457
+      unlit: []
+      emit:
+      - 0.04231141
+      - 0.046665087
+      - 0.051269457
+      metal: 0
+      rough: 0.6
+      coat: 0
+      glass: 0
+    - name: chrome
+      color:
+      - 0.8468732
+      - 0.8468732
+      - 0.8468732
+      unlit: []
+      emit:
+      - 0.8468732
+      - 0.8468732
+      - 0.8468732
+      metal: 1
+      rough: 0.08
+      coat: 0
+      glass: 0
+    - name: floor
+      color:
+      - 0.2704978
+      - 0.28314874
+      - 0.30054379
+      unlit: []
+      emit:
+      - 0.2704978
+      - 0.28314874
+      - 0.30054379
+      metal: 0
+      rough: 0.85
+      coat: 0
+      glass: 0
+    - name: gold
+      color:
+      - 0.7605245
+      - 0.45641103
+      - 0.08228271
+      unlit: []
+      emit:
+      - 0.7605245
+      - 0.45641103
+      - 0.08228271
+      metal: 1
+      rough: 0.25
+      coat: 0
+      glass: 0
+    - name: grey_sheet
+      color:
+      - 0.34191442
+      - 0.3662526
+      - 0.39157248
+      unlit: []
+      emit:
+      - 0.34191442
+      - 0.3662526
+      - 0.39157248
+      metal: 0
+      rough: 0.55
+      coat: 0
+      glass: 0
+    - name: hmi_housing
+      color:
+      - 0.024157632
+      - 0.026241222
+      - 0.029556835
+      unlit: []
+      emit:
+      - 0.024157632
+      - 0.026241222
+      - 0.029556835
+      metal: 0
+      rough: 0.45
+      coat: 0
+      glass: 0
+    - name: label_dark
+      color:
+      - 0.014443844
+      - 0.015996294
+      - 0.017641954
+      unlit: []
+      emit:
+      - 0.014443844
+      - 0.015996294
+      - 0.017641954
+      metal: 0
+      rough: 0.4
+      coat: 0
+      glass: 0
+    - name: lamp_green
+      color:
+      - 0.0033465358
+      - 0.023153367
+      - 0.0065120906
+      unlit: []
+      emit:
+      - 0.0033465358
+      - 0.023153367
+      - 0.0065120906
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: lamp_red
+      color:
+      - 0.039546236
+      - 0.0033465358
+      - 0.00303527
+      unlit: []
+      emit:
+      - 0.039546236
+      - 0.0033465358
+      - 0.00303527
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: lamp_yellow
+      color:
+      - 0.04231141
+      - 0.023153367
+      - 0.001821162
+      unlit: []
+      emit:
+      - 0.04231141
+      - 0.023153367
+      - 0.001821162
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: led_p1
+      color:
+      - 0.76815116
+      - 0.54572445
+      - 0.10224173
+      unlit: []
+      emit:
+      - 1
+      - 0.9046612
+      - 0.7454042
+      metal: 0
+      rough: 0.4
+      coat: 0
+      glass: 0
+    - name: led_p2
+      color:
+      - 0.76815116
+      - 0.54572445
+      - 0.10224173
+      unlit: []
+      emit:
+      - 1
+      - 0.9046612
+      - 0.7454042
+      metal: 0
+      rough: 0.4
+      coat: 0
+      glass: 0
+    - name: light_grey
+      color:
+      - 0.58407843
+      - 0.61049557
+      - 0.58407843
+      unlit: []
+      emit:
+      - 0.58407843
+      - 0.61049557
+      - 0.58407843
+      metal: 0
+      rough: 0.5
+      coat: 0
+      glass: 0
+    - name: pcb
+      color:
+      - 0.011612245
+      - 0.14412847
+      - 0.038204372
+      unlit: []
+      emit:
+      - 0.011612245
+      - 0.14412847
+      - 0.038204372
+      metal: 0
+      rough: 0.3
+      coat: 0.6
+      glass: 0
+    - name: polycarbonate
+      color:
+      - 0.8549926
+      - 0.8962694
+      - 0.92158186
+      unlit: []
+      emit:
+      - 1
+      - 1
+      - 1
+      metal: 0
+      rough: 0.02
+      coat: 0
+      glass: 1
+    - name: red_coat
+      color:
+      - 0.43415365
+      - 0.016807375
+      - 0.010960094
+      unlit: []
+      emit:
+      - 0.43415365
+      - 0.016807375
+      - 0.010960094
+      metal: 0
+      rough: 0.45
+      coat: 0
+      glass: 0
+    - name: screen_1E1E1E
+      color: []
+      unlit:
+      - 0.0129830325
+      - 0.0129830325
+      - 0.0129830325
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_505050
+      color: []
+      unlit:
+      - 0.08021982
+      - 0.08021982
+      - 0.08021982
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_8C8C8C
+      color: []
+      unlit:
+      - 0.26225066
+      - 0.26225066
+      - 0.26225066
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_B4B4B4
+      color: []
+      unlit:
+      - 0.45641103
+      - 0.45641103
+      - 0.45641103
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_C4C4C4
+      color: []
+      unlit:
+      - 0.55201143
+      - 0.55201143
+      - 0.55201143
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_DCDCDC
+      color: []
+      unlit:
+      - 0.7156935
+      - 0.7156935
+      - 0.7156935
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_E9E9E9
+      color: []
+      unlit:
+      - 0.8148466
+      - 0.8148466
+      - 0.8148466
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: screen_F2F2F2
+      color: []
+      unlit:
+      - 0.8879231
+      - 0.8879231
+      - 0.8879231
+      emit: []
+      metal: 0
+      rough: 0
+      coat: 0
+      glass: 0
+    - name: slot_led
+      color:
+      - 1
+      - 0.2541521
+      - 0
+      unlit: []
+      emit:
+      - 1
+      - 0.2541521
+      - 0
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: stainless
+      color:
+      - 0.47932017
+      - 0.49693298
+      - 0.5149177
+      unlit: []
+      emit:
+      - 0.47932017
+      - 0.49693298
+      - 0.5149177
+      metal: 1
+      rough: 0.25
+      coat: 0
+      glass: 0
+    - name: start_cap
+      color:
+      - 0.8879231
+      - 0.8879231
+      - 0.8879231
+      unlit: []
+      emit:
+      - 0.8879231
+      - 0.8879231
+      - 0.8879231
+      metal: 0
+      rough: 0.3
+      coat: 0
+      glass: 0
+    - name: tray
+      color:
+      - 0.045186203
+      - 0.051269457
+      - 0.059511237
+      unlit: []
+      emit:
+      - 0.045186203
+      - 0.051269457
+      - 0.059511237
+      metal: 0
+      rough: 0.6
+      coat: 0
+      glass: 0
+    - name: white
+      color:
+      - 0.8879231
+      - 0.8879231
+      - 0.8879231
+      unlit: []
+      emit:
+      - 0.8879231
+      - 0.8879231
+      - 0.8879231
+      metal: 0
+      rough: 0.5
+      coat: 0
+      glass: 0
+    - name: worktop
+      color:
+      - 0.20507874
+      - 0.22696587
+      - 0.2541521
+      unlit: []
+      emit:
+      - 0.20507874
+      - 0.22696587
+      - 0.2541521
+      metal: 0
+      rough: 0.6
+      coat: 0
+      glass: 0
+    - name: yellow
+      color:
+      - 0.8713671
+      - 0.5149177
+      - 0
+      unlit: []
+      emit:
+      - 0.8713671
+      - 0.5149177
+      - 0
+      metal: 0
+      rough: 0.4
+      coat: 0
+      glass: 0
+    lamps:
+    - name: lamp_green
+      on:
+      - 0.0129830325
+      - 0.3231432
+      - 0.051269457
+      off:
+      - 0.0033465358
+      - 0.023153367
+      - 0.0065120906
+      emit: 0.35
+    - name: lamp_red
+      on:
+      - 0.6866853
+      - 0.014443844
+      - 0.014443844
+      off:
+      - 0.039546236
+      - 0.0033465358
+      - 0.00303527
+      emit: 0.35
+    - name: lamp_yellow
+      on:
+      - 0.6866853
+      - 0.29613826
+      - 0
+      off:
+      - 0.04231141
+      - 0.023153367
+      - 0.001821162
+      emit: 0.25
+    - name: slot_led
+      on:
+      - 1
+      - 0.2541521
+      - 0
+      off:
+      - 0.10224173
+      - 0.04231141
+      - 0.010329823
+      emit: 8
+    rig:
+      doorOpenDeg: 105
+      flapOpenDeg: 100
+      clampTravel: 0.008
+      pinTravel: 0.02
+      barU0: 0.005
+      barU1: 0.122
+    bars:
+    - name: U
+      fmt: '{:.2f} V'
+      lo: 10.8
+      hi: 13.2
+      ok0: 11.4
+      ok1: 12.6
+    - name: I
+      fmt: '{:.3f} A'
+      lo: 0.25
+      hi: 0.45
+      ok0: 0.3
+      ok1: 0.4
+    - name: E
+      fmt: '{:.0f} lx'
+      lo: 600
+      hi: 1400
+      ok0: 800
+      ok1: 1400
+    steps:
+    - step: 0
+      name: Home
+    - step: 10
+      name: Ready
+    - step: 20
+      name: Clamp
+    - step: 30
+      name: Pins down
+    - step: 40
+      name: Power on
+    - step: 50
+      name: Measure
+    - step: 60
+      name: Power off
+    - step: 70
+      name: Pins up
+    - step: 80
+      name: Unclamp
+    - step: 90
+      name: Store
+    - step: 100
+      name: OK remove part
+    - step: 110
+      name: NOK reject part
+    - step: 200
+      name: Manual
+    - step: 900
+      name: Fault
+  model: {fileID: 1299822137}
+  glowMaterial: {fileID: 2100000, guid: 1089a7017065c2c46a17b968e326febd, type: 2}
+--- !u!4 &481770346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481770344}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1064887922
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1064887924}
+  - component: {fileID: 1064887923}
+  m_Layer: 0
+  m_Name: Key
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &1064887923
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064887922}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
+  m_Intensity: 1.15
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 0.85
+    m_Bias: 0.01
+    m_NormalBias: 0.1
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &1064887924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064887922}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.09639256, y: 0.9036041, z: -0.29642484, w: -0.29383743}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1132420641
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1132420643}
+  - component: {fileID: 1132420642}
+  m_Layer: 0
+  m_Name: Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &1132420642
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132420641}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.643, g: 0.659, b: 0.678, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.01
+  far clip plane: 30
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &1132420643
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132420641}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.044142485, y: 0.95231134, z: -0.16723102, w: 0.25137317}
+  m_LocalPosition: {x: -1.45, y: 2.2, z: 2.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1299822136
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2024,1082 +3087,19 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c4161140112990a4487d6b5c9ca69ddb, type: 3}
---- !u!4 &906710365 stripped
+--- !u!4 &1299822137 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c4161140112990a4487d6b5c9ca69ddb, type: 3}
-  m_PrefabInstance: {fileID: 906710364}
+  m_PrefabInstance: {fileID: 1299822136}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1037811665
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1037811667}
-  - component: {fileID: 1037811666}
-  m_Layer: 0
-  m_Name: Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!20 &1037811666
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037811665}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.643, g: 0.659, b: 0.678, a: 1}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.01
-  far clip plane: 30
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &1037811667
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037811665}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.044142485, y: 0.95231134, z: -0.16723102, w: 0.25137317}
-  m_LocalPosition: {x: -1.45, y: 2.2, z: 2.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1065914776
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1065914778}
-  - component: {fileID: 1065914777}
-  m_Layer: 0
-  m_Name: Fill
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!108 &1065914777
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065914776}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 1
-  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
-  m_Intensity: 0.3
-  m_Range: 10
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 0.85
-    m_Bias: 0.01
-    m_NormalBias: 0.1
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!4 &1065914778
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065914776}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.06763471, y: 0.85101575, z: -0.11323518, w: 0.5083066}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1179742450
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1179742452}
-  - component: {fileID: 1179742451}
-  m_Layer: 0
-  m_Name: Reflections
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!215 &1179742451
-ReflectionProbe:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1179742450}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Type: 0
-  m_Mode: 1
-  m_RefreshMode: 0
-  m_TimeSlicingMode: 0
-  m_Resolution: 256
-  m_UpdateFrequency: 0
-  m_BoxSize: {x: 4, y: 3, z: 4}
-  m_BoxOffset: {x: 0, y: 0, z: 0}
-  m_NearClip: 0.3
-  m_FarClip: 1000
-  m_ShadowDistance: 100
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IntensityMultiplier: 1
-  m_BlendDistance: 1
-  m_HDR: 1
-  m_BoxProjection: 1
-  m_RenderDynamicObjects: 0
-  m_UseOcclusionCulling: 1
-  m_Importance: 1
-  m_CustomBakedTexture: {fileID: 0}
---- !u!4 &1179742452
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1179742450}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.2, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1401247513
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1401247515}
-  - component: {fileID: 1401247514}
-  m_Layer: 0
-  m_Name: Rim
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!108 &1401247514
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401247513}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 1
-  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
-  m_Intensity: 0.45
-  m_Range: 10
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 0.85
-    m_Bias: 0.01
-    m_NormalBias: 0.1
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!4 &1401247515
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401247513}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.38971385, y: 0.14716938, z: -0.063241854, w: 0.90689844}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1883277259
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1883277261}
-  - component: {fileID: 1883277260}
-  m_Layer: 0
-  m_Name: Key
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!108 &1883277260
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1883277259}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 1
-  m_Color: {r: 1, g: 0.98, b: 0.95, a: 1}
-  m_Intensity: 1.15
-  m_Range: 10
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 2
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 0.85
-    m_Bias: 0.01
-    m_NormalBias: 0.1
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!4 &1883277261
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1883277259}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.09639256, y: 0.9036041, z: -0.29642484, w: -0.29383743}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2117482036
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2117482038}
-  - component: {fileID: 2117482037}
-  m_Layer: 0
-  m_Name: Lichttest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2117482037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2117482036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24f73da797f5f4a40a4aa28f825863d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LichttestTwin::Station
-  look:
-    materials:
-    - name: aluminium
-      color:
-      - 0.58407843
-      - 0.60382736
-      - 0.6239604
-      unlit: []
-      emit:
-      - 0.58407843
-      - 0.60382736
-      - 0.6239604
-      metal: 1
-      rough: 0.35
-      coat: 0
-      glass: 0
-    - name: black_anodised
-      color:
-      - 0.012286488
-      - 0.0129830325
-      - 0.014443844
-      unlit: []
-      emit:
-      - 0.012286488
-      - 0.0129830325
-      - 0.014443844
-      metal: 0.6
-      rough: 0.4
-      coat: 0
-      glass: 0
-    - name: black_plastic
-      color:
-      - 0.008023193
-      - 0.008023193
-      - 0.008023193
-      unlit: []
-      emit:
-      - 0.008023193
-      - 0.008023193
-      - 0.008023193
-      metal: 0
-      rough: 0.5
-      coat: 0
-      glass: 0
-    - name: blue_button
-      color:
-      - 0.013702083
-      - 0.09084171
-      - 0.47932017
-      unlit: []
-      emit:
-      - 0.013702083
-      - 0.09084171
-      - 0.47932017
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: blue_tube
-      color:
-      - 0.02842604
-      - 0.15896083
-      - 0.63075715
-      unlit: []
-      emit:
-      - 0.02842604
-      - 0.15896083
-      - 0.63075715
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: cable
-      color:
-      - 0.04231141
-      - 0.046665087
-      - 0.051269457
-      unlit: []
-      emit:
-      - 0.04231141
-      - 0.046665087
-      - 0.051269457
-      metal: 0
-      rough: 0.6
-      coat: 0
-      glass: 0
-    - name: chrome
-      color:
-      - 0.8468732
-      - 0.8468732
-      - 0.8468732
-      unlit: []
-      emit:
-      - 0.8468732
-      - 0.8468732
-      - 0.8468732
-      metal: 1
-      rough: 0.08
-      coat: 0
-      glass: 0
-    - name: floor
-      color:
-      - 0.2704978
-      - 0.28314874
-      - 0.30054379
-      unlit: []
-      emit:
-      - 0.2704978
-      - 0.28314874
-      - 0.30054379
-      metal: 0
-      rough: 0.85
-      coat: 0
-      glass: 0
-    - name: gold
-      color:
-      - 0.7605245
-      - 0.45641103
-      - 0.08228271
-      unlit: []
-      emit:
-      - 0.7605245
-      - 0.45641103
-      - 0.08228271
-      metal: 1
-      rough: 0.25
-      coat: 0
-      glass: 0
-    - name: grey_sheet
-      color:
-      - 0.34191442
-      - 0.3662526
-      - 0.39157248
-      unlit: []
-      emit:
-      - 0.34191442
-      - 0.3662526
-      - 0.39157248
-      metal: 0
-      rough: 0.55
-      coat: 0
-      glass: 0
-    - name: hmi_housing
-      color:
-      - 0.024157632
-      - 0.026241222
-      - 0.029556835
-      unlit: []
-      emit:
-      - 0.024157632
-      - 0.026241222
-      - 0.029556835
-      metal: 0
-      rough: 0.45
-      coat: 0
-      glass: 0
-    - name: label_dark
-      color:
-      - 0.014443844
-      - 0.015996294
-      - 0.017641954
-      unlit: []
-      emit:
-      - 0.014443844
-      - 0.015996294
-      - 0.017641954
-      metal: 0
-      rough: 0.4
-      coat: 0
-      glass: 0
-    - name: lamp_green
-      color:
-      - 0.0033465358
-      - 0.023153367
-      - 0.0065120906
-      unlit: []
-      emit:
-      - 0.0033465358
-      - 0.023153367
-      - 0.0065120906
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: lamp_red
-      color:
-      - 0.039546236
-      - 0.0033465358
-      - 0.00303527
-      unlit: []
-      emit:
-      - 0.039546236
-      - 0.0033465358
-      - 0.00303527
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: lamp_yellow
-      color:
-      - 0.04231141
-      - 0.023153367
-      - 0.001821162
-      unlit: []
-      emit:
-      - 0.04231141
-      - 0.023153367
-      - 0.001821162
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: led_p1
-      color:
-      - 0.76815116
-      - 0.54572445
-      - 0.10224173
-      unlit: []
-      emit:
-      - 1
-      - 0.9046612
-      - 0.7454042
-      metal: 0
-      rough: 0.4
-      coat: 0
-      glass: 0
-    - name: led_p2
-      color:
-      - 0.76815116
-      - 0.54572445
-      - 0.10224173
-      unlit: []
-      emit:
-      - 1
-      - 0.9046612
-      - 0.7454042
-      metal: 0
-      rough: 0.4
-      coat: 0
-      glass: 0
-    - name: light_grey
-      color:
-      - 0.58407843
-      - 0.61049557
-      - 0.58407843
-      unlit: []
-      emit:
-      - 0.58407843
-      - 0.61049557
-      - 0.58407843
-      metal: 0
-      rough: 0.5
-      coat: 0
-      glass: 0
-    - name: pcb
-      color:
-      - 0.011612245
-      - 0.14412847
-      - 0.038204372
-      unlit: []
-      emit:
-      - 0.011612245
-      - 0.14412847
-      - 0.038204372
-      metal: 0
-      rough: 0.3
-      coat: 0.6
-      glass: 0
-    - name: polycarbonate
-      color:
-      - 0.8549926
-      - 0.8962694
-      - 0.92158186
-      unlit: []
-      emit:
-      - 1
-      - 1
-      - 1
-      metal: 0
-      rough: 0.02
-      coat: 0
-      glass: 1
-    - name: red_coat
-      color:
-      - 0.43415365
-      - 0.016807375
-      - 0.010960094
-      unlit: []
-      emit:
-      - 0.43415365
-      - 0.016807375
-      - 0.010960094
-      metal: 0
-      rough: 0.45
-      coat: 0
-      glass: 0
-    - name: screen_1E1E1E
-      color: []
-      unlit:
-      - 0.0129830325
-      - 0.0129830325
-      - 0.0129830325
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_505050
-      color: []
-      unlit:
-      - 0.08021982
-      - 0.08021982
-      - 0.08021982
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_8C8C8C
-      color: []
-      unlit:
-      - 0.26225066
-      - 0.26225066
-      - 0.26225066
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_B4B4B4
-      color: []
-      unlit:
-      - 0.45641103
-      - 0.45641103
-      - 0.45641103
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_C4C4C4
-      color: []
-      unlit:
-      - 0.55201143
-      - 0.55201143
-      - 0.55201143
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_DCDCDC
-      color: []
-      unlit:
-      - 0.7156935
-      - 0.7156935
-      - 0.7156935
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_E9E9E9
-      color: []
-      unlit:
-      - 0.8148466
-      - 0.8148466
-      - 0.8148466
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: screen_F2F2F2
-      color: []
-      unlit:
-      - 0.8879231
-      - 0.8879231
-      - 0.8879231
-      emit: []
-      metal: 0
-      rough: 0
-      coat: 0
-      glass: 0
-    - name: slot_led
-      color:
-      - 1
-      - 0.2541521
-      - 0
-      unlit: []
-      emit:
-      - 1
-      - 0.2541521
-      - 0
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: stainless
-      color:
-      - 0.47932017
-      - 0.49693298
-      - 0.5149177
-      unlit: []
-      emit:
-      - 0.47932017
-      - 0.49693298
-      - 0.5149177
-      metal: 1
-      rough: 0.25
-      coat: 0
-      glass: 0
-    - name: start_cap
-      color:
-      - 0.8879231
-      - 0.8879231
-      - 0.8879231
-      unlit: []
-      emit:
-      - 0.8879231
-      - 0.8879231
-      - 0.8879231
-      metal: 0
-      rough: 0.3
-      coat: 0
-      glass: 0
-    - name: tray
-      color:
-      - 0.045186203
-      - 0.051269457
-      - 0.059511237
-      unlit: []
-      emit:
-      - 0.045186203
-      - 0.051269457
-      - 0.059511237
-      metal: 0
-      rough: 0.6
-      coat: 0
-      glass: 0
-    - name: white
-      color:
-      - 0.8879231
-      - 0.8879231
-      - 0.8879231
-      unlit: []
-      emit:
-      - 0.8879231
-      - 0.8879231
-      - 0.8879231
-      metal: 0
-      rough: 0.5
-      coat: 0
-      glass: 0
-    - name: worktop
-      color:
-      - 0.20507874
-      - 0.22696587
-      - 0.2541521
-      unlit: []
-      emit:
-      - 0.20507874
-      - 0.22696587
-      - 0.2541521
-      metal: 0
-      rough: 0.6
-      coat: 0
-      glass: 0
-    - name: yellow
-      color:
-      - 0.8713671
-      - 0.5149177
-      - 0
-      unlit: []
-      emit:
-      - 0.8713671
-      - 0.5149177
-      - 0
-      metal: 0
-      rough: 0.4
-      coat: 0
-      glass: 0
-    lamps:
-    - name: lamp_green
-      on:
-      - 0.0129830325
-      - 0.3231432
-      - 0.051269457
-      off:
-      - 0.0033465358
-      - 0.023153367
-      - 0.0065120906
-      emit: 0.35
-    - name: lamp_red
-      on:
-      - 0.6866853
-      - 0.014443844
-      - 0.014443844
-      off:
-      - 0.039546236
-      - 0.0033465358
-      - 0.00303527
-      emit: 0.35
-    - name: lamp_yellow
-      on:
-      - 0.6866853
-      - 0.29613826
-      - 0
-      off:
-      - 0.04231141
-      - 0.023153367
-      - 0.001821162
-      emit: 0.25
-    - name: slot_led
-      on:
-      - 1
-      - 0.2541521
-      - 0
-      off:
-      - 0.10224173
-      - 0.04231141
-      - 0.010329823
-      emit: 8
-    rig:
-      doorOpenDeg: 105
-      flapOpenDeg: 100
-      clampTravel: 0.008
-      pinTravel: 0.02
-      barU0: 0.005
-      barU1: 0.122
-    bars:
-    - name: U
-      fmt: '{:.2f} V'
-      lo: 10.8
-      hi: 13.2
-      ok0: 11.4
-      ok1: 12.6
-    - name: I
-      fmt: '{:.3f} A'
-      lo: 0.25
-      hi: 0.45
-      ok0: 0.3
-      ok1: 0.4
-    - name: E
-      fmt: '{:.0f} lx'
-      lo: 600
-      hi: 1400
-      ok0: 800
-      ok1: 1400
-    steps:
-    - step: 0
-      name: Home
-    - step: 10
-      name: Ready
-    - step: 20
-      name: Clamp
-    - step: 30
-      name: Pins down
-    - step: 40
-      name: Power on
-    - step: 50
-      name: Measure
-    - step: 60
-      name: Power off
-    - step: 70
-      name: Pins up
-    - step: 80
-      name: Unclamp
-    - step: 90
-      name: Store
-    - step: 100
-      name: OK remove part
-    - step: 110
-      name: NOK reject part
-    - step: 200
-      name: Manual
-    - step: 900
-      name: Fault
-  model: {fileID: 906710365}
-  glowMaterial: {fileID: 2100000, guid: 1089a7017065c2c46a17b968e326febd, type: 2}
---- !u!4 &2117482038
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2117482036}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 906710364}
-  - {fileID: 1037811667}
-  - {fileID: 1883277261}
-  - {fileID: 1065914778}
-  - {fileID: 1401247515}
-  - {fileID: 1179742452}
-  - {fileID: 2117482038}
+  - {fileID: 1299822136}
+  - {fileID: 1132420643}
+  - {fileID: 1064887924}
+  - {fileID: 439480873}
+  - {fileID: 452546360}
+  - {fileID: 417105146}
+  - {fileID: 481770346}
