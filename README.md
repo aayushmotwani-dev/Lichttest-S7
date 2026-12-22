@@ -186,3 +186,7 @@ ffmpeg -framerate 30 -i docs/render/frames/f%04d.png -c:v libx264 -crf 20 -pix_f
 
 TIA Portal V21.1 with STEP 7 Basic and S7-PLCSIM V9. Both are used as trial
 versions.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Poly Haven files in `unity/Assets/ThirdParty` are CC0 and keep their own licence.
