@@ -1,10 +1,15 @@
 # Lichttest S7
 
-End-of-line test station for LED modules on a Siemens S7-1200 G2
-(CPU 1214C G2), programmed in SCL. An operator puts a module into the
+End-of-line test station for LED modules, programmed in IEC 61131-3
+Structured Text and running in CODESYS. An operator puts a module into the
 fixture. The station clamps it, powers it, measures voltage, current and
 brightness, decides OK or NOK, and stores the result with the serial number.
 NOK parts must go into a locked reject box before the next test.
+
+The program runs in the CODESYS simulation with an operator panel, 112
+automated checks and a Unity 3D twin that follows the PLC live. The same logic
+is also written in Siemens SCL for an S7-1200 G2 (`plc/`). That version is not
+compiled in TIA Portal yet: [docs/tia-notes.md](docs/tia-notes.md).
 
 ![Unity twin driven by the CODESYS simulation: an OK test, then a NOK test](docs/twin-live.gif)
 
@@ -52,7 +57,7 @@ http://127.0.0.1:8765/.
 ## How the parts fit together
 
 ```
-plc/*.scl           Siemens S7 program (SCL), waits for TIA Portal
+plc/*.scl           the same logic in Siemens SCL for an S7-1200 G2
   |
   |-- codesys/src/*.st      port to CODESYS ST, runs in the CODESYS simulation
   |      |                  112 checks (Test-PLC.cmd), operator panel
@@ -79,9 +84,10 @@ for the answer before it sends again. Details: [codesys/README.md](codesys/READM
 | `docs/01-spec.md` | What the station does, limits, faults |
 | `docs/02-io-list.md` | Inputs, outputs, analog channels |
 | `docs/03-sequence.md` | Step sequence, checks, verdict, manual mode |
-| `docs/04-test-plan.md` | Test cases for PLCSIM |
+| `docs/04-test-plan.md` | Test cases for the Siemens version in PLCSIM |
 | `docs/05-hmi.md` | WinCC Unified screens, alarm texts, colour rules |
 | `docs/learn.md` | How it all works, explained from the start |
+| `docs/tia-notes.md` | Siemens version: what to check on the first TIA Portal import |
 | `plc/*.scl` | SCL sources: data types and DBs, sequence, simulation, OB1 |
 | `sim/` | Python model of the SCL, scan by scan, with tests |
 | `docs/render/` | Blender scripts for the station pictures and the demo video |
@@ -91,43 +97,13 @@ for the answer before it sends again. Details: [codesys/README.md](codesys/READM
 
 ## Status
 
-- Done: specification, I/O list, step sequence, SCL sources, test plan,
-  HMI screen description, a Python model of the sequence with 73 tests, the
-  CODESYS port with 112 checks and an operator panel, the Unity twin and the
-  browser replay.
-- Not done yet: compiling the SCL in TIA Portal, building the WinCC Unified
-  screens, running the test plan in PLCSIM. These wait for the TIA Portal trial.
-- The SCL has been checked by reading it against the step table, by the
-  Python model in `sim/` and by the CODESYS port. It has not been compiled by
-  TIA Portal. Tested in simulation only. Expect a few compile fixes on first
-  import.
+- Runs and is tested in simulation: the CODESYS program (112 checks), the
+  Python model (73 tests) and the Unity twin. No real hardware.
+- Siemens version in `plc/`: written and checked against the Python model and
+  the CODESYS port, not compiled yet. Notes for the first import in TIA
+  Portal: [docs/tia-notes.md](docs/tia-notes.md).
 
-Points to confirm on first compile:
-
-- Static timers and edges declared as `TON_TIME`, `TP_TIME`, `R_TRIG` without
-  the instruction attributes TIA writes on export.
-- `RD_LOC_T(OUT => ...)`, `TIME_TO_DINT`, String compare with `=`, `VAR CONSTANT`.
-- `REAL_TO_LREAL`, `LREAL_TO_REAL`, `INT_TO_LREAL` in step 50.
-- `REAL_TO_INT` in `PlantSim`: the Python model rounds to the nearest
-  integer, ties to even. No test depends on the tie case.
-- The analog module reports 32767 above 32511 (overflow) and for a broken
-  4-20 mA wire. `PlantSim` and F07 rely on this; check it in the module manual.
-- Generating OB1 "Main" from source replaces the empty OB1 of a new project.
-- `PlantSim` writes the input image. This works because the CPU reads the
-  inputs once at the start of each cycle, but watch tables can show the real
-  (empty) inputs in between.
-- Tag table and the `Clock_1Hz` system memory must exist before generating.
-
-## Using the sources in TIA Portal
-
-1. New project, add a CPU 1214C G2, an analog input module, and switch on
-   the clock memory byte (MB0).
-2. Create the PLC tags from `docs/02-io-list.md`.
-3. Import the three files in `plc/` as external sources, in number order,
-   and generate blocks from them.
-4. Compile, load into PLCSIM, and work through `docs/04-test-plan.md`.
-
-## Tests without TIA Portal
+## Tests
 
 `sim/lichttest_model.py` is a Python copy of `TestSequence`, `Scale`,
 `PlantSim` and OB1, written to behave like the S7 scan by scan (IEC timers,
@@ -184,8 +160,8 @@ ffmpeg -framerate 30 -i docs/render/frames/f%04d.png -c:v libx264 -crf 20 -pix_f
 
 ## Tools
 
-TIA Portal V21.1 with STEP 7 Basic and S7-PLCSIM V9. Both are used as trial
-versions.
+CODESYS V3.5 SP22 Patch 3 (integrated simulation), Unity 6000.3, Python 3.12
+(standard library only), Blender 5.1, ffmpeg.
 
 ## License
 
