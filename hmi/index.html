@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lichttest S7 · LED</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="34" height="32" viewBox="0 0 34 32" fill="currentColor"><path d="M0 28 11 4h6L6 28zm9 0L20 4h6L15 28z"/><path d="M18 28 29 4h5L24 28z"/></svg>Lichttest <b>S7</b></div>
+<nav id="nav"></nav>
+<div class="tools"><span class="sim">SIM</span><button id="lang">EN</button><time id="clock"></time></div>
+</div></header>
+<div id="status"><div class="wrap line">
+<span id="online"></span><span id="mode"></span><strong id="step"></strong><button id="alert"></button>
+</div></div>
+<main class="wrap">
+<div class="line heading"><div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1></div><div id="actions" class="line"></div></div>
+<div id="page"></div>
+<footer class="line"><span id="footer"></span><span id="user"></span></footer>
+</main>
+<dialog id="dialog"><form id="form"><h2 id="prompt"></h2><p id="message"></p><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN"><div class="line"><button type="button" id="cancel"></button><button type="submit" class="primary" id="yes"></button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
