@@ -147,9 +147,10 @@ public partial class Station
         return ((int)r[13], (int)r[14]);
     }
 
-    // Tests that ended without a record: a fault before the verdict, Stop or
-    // the key switch. A test is open from step 20 on and closed by a new OK or
-    // NOK record; reaching step 10 while it is still open counts it as aborted.
+    // Tests that ended without an OK or NOK record. In the twin that is a fault
+    // before the verdict, such as the E-stop or the guard door. A test is open
+    // from step 20 on and closed by a new OK or NOK record; reaching step 10
+    // while it is still open counts it as aborted.
     // A fault after the verdict (steps 70 to 90) still gets its record after
     // Reset, so it is not counted.
     public class Tally
