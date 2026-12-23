@@ -42,7 +42,7 @@ VERSION : 0.1
 
 
 BEGIN
-	// ponytail: the program writes the input image here. That is fine in PLCSIM
+	// The program writes the input image here. That is fine in PLCSIM
 	// and on a CPU with no input modules, but "SimCtrl".enabled must be FALSE on
 	// a real station, or the simulation would hide the real sensors.
 
@@ -114,7 +114,7 @@ BEGIN
 
 	    // Back to raw values: 0..27648 is 0 V..30 V, 4..20 mA is 0..2 A and 0..2000 lx.
 	    "AI_Voltage" := REAL_TO_INT(#u / 30.0 * 27648.0);
-	    // Above 32511 (about 23.5 mA) the module reports overflow, 32767.
+	    // Above 32511 (about 22.8 mA) the module reports overflow, 32767.
 	    #rawI := #i / 2.0 * 27648.0;
 	    IF #rawI > 32511.0 THEN
 	        "AI_Current" := 32767;

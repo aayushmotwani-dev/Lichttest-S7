@@ -691,6 +691,18 @@ class D_StopAndModes(unittest.TestCase):
         b.scan()
         self.assertFalse(b.io.DQ_TestPower or b.hmi.manPower)
 
+    def test_D14_short_in_manual_switches_power_off(self):
+        for bit in ('fLedShort', 'fLedHardShort'):
+            with self.subTest(bit):
+                b = self.setup_powered()
+                b.sim.partIn = True
+                b.run(100)
+                self.assertTrue(b.io.DQ_TestPower)
+                setattr(b.sim, bit, True)
+                b.scan()
+                self.assertFalse(b.io.DQ_TestPower or b.hmi.manPower)
+                self.assertEqual((b.hmi.warning, b.step), (6, 200))
+
     def test_D7_clamp_waits_for_pins_up(self):
         b = self.setup_powered()
         b.hmi.manClamp = False

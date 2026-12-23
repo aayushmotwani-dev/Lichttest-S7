@@ -345,6 +345,9 @@ class TestSequence:
                     Hmi.manPins = False
                 if not (io.DI_ClampClosed and io.DI_PinsDown and io.DI_GuardClosed):
                     Hmi.manPower = False
+                if Hmi.manPower and iShort > self.SHORT_LIMIT:
+                    Hmi.manPower = False
+                    self.warning = 6
         elif s == 900:
             self.abortRec = False
             if self.rReset.Q and tMs > 0 and io.DI_EStopOk:

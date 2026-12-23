@@ -281,7 +281,7 @@ BEGIN
 	            END_IF;
 
 	        90: // Store result (OK, NOK or ABORTED)
-	            // ponytail: linear search over the last 100 records only. A real line
+	            // Linear search over the last 100 records only. A real line
 	            // would ask the MES or a database whether the serial was tested before.
 	            // ABORTED records do not count: a serial with only those is untested.
 	            #retest := FALSE;
@@ -394,6 +394,11 @@ BEGIN
 	                END_IF;
 	                IF NOT ("DI_ClampClosed" AND "DI_PinsDown" AND "DI_GuardClosed") THEN
 	                    "Hmi".manPower := FALSE;
+	                END_IF;
+	                // A short also ends the powered time here. No verdict in manual.
+	                IF "Hmi".manPower AND #iShort > #SHORT_LIMIT THEN
+	                    "Hmi".manPower := FALSE;
+	                    #warning := 6;
 	                END_IF;
 	            END_IF;
 
