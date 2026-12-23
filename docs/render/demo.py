@@ -58,7 +58,7 @@ def overlay(ob):
 
 
 class Strip:
-    """Caption strip as on the Sortierband demo: light grey, dark text, a
+    """Caption strip: light grey, dark text, a
     status box that turns red only for an abnormal state."""
 
     def __init__(self, cam):

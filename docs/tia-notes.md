@@ -16,12 +16,15 @@ from `docs/05-hmi.md` and the PLCSIM test plan in `docs/04-test-plan.md`.
 - `REAL_TO_INT` in `PlantSim`: the Python model rounds to the nearest
   integer, ties to even. No test depends on the tie case.
 - The analog module reports 32767 above 32511 (overflow) and for a broken
-  4-20 mA wire. `PlantSim` and F07 rely on this; check it in the module manual.
+  4-20 mA wire only if the wire-break diagnostic of the channel is switched on.
+  Without it a broken wire may read -32768. That still gives F07, but a wire
+  that breaks during the measurement then gives no NOK SHORT record. Check this
+  in the module manual.
 - Generating OB1 "Main" from source replaces the empty OB1 of a new project.
 - `PlantSim` writes the input image. This works because the CPU reads the
   inputs once at the start of each cycle, but watch tables can show the real
   (empty) inputs in between.
-- Tag table and the `Clock_1Hz` system memory must exist before generating.
+- The tag table and the clock memory bit `Clock_1Hz` (M0.5) must exist before generating.
 
 ## Using the sources in TIA Portal
 

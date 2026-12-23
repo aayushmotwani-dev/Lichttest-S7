@@ -6,10 +6,10 @@ fixture. The station clamps it, powers it, measures voltage, current and
 brightness, decides OK or NOK, and stores the result with the serial number.
 NOK parts must go into a locked reject box before the next test.
 
-The program runs in the CODESYS simulation with an operator panel, 112
-automated checks and a Unity 3D twin that follows the PLC live. The same logic
-is also written in Siemens SCL for an S7-1200 G2 (`plc/`). That version is not
-compiled in TIA Portal yet: [docs/tia-notes.md](docs/tia-notes.md).
+The program runs in the CODESYS simulation with an operator panel, automated
+checks and a Unity 3D twin that follows the PLC live. The same logic is also
+written in Siemens SCL for an S7-1200 G2 (`plc/`). That version is not compiled
+in TIA Portal yet: [docs/tia-notes.md](docs/tia-notes.md).
 
 ![Unity twin driven by the CODESYS simulation: an OK test, then a NOK test](docs/twin-live.gif)
 
@@ -54,17 +54,34 @@ http://127.0.0.1:8765/.
 | ![CODESYS panel, missing serial number](docs/codesys-no-serial.png) | ![CODESYS panel, E-stop](docs/codesys-estop.png) |
 | Start without a serial number: the PLC refuses with warning F08. | E-stop: fault F01 in red, with the next step written out. |
 
+## How it decides OK or NOK
+
+- The outputs are not set inside the steps. One block at the end derives every
+  output from the current step, so no jump can leave the test power on.
+- The short check uses the raw current, before calibration. A wrong gain or
+  offset cannot hide a short.
+- A hard short and a broken current wire read the same while the power is on.
+  The station calls both a short (NOK), then looks again with the power off: if
+  the signal is still too high, it is the wire (F07).
+- An E-stop after the verdict does not free a NOK part. The station homes,
+  stores the record and still asks for the reject box.
+- Stop during a test writes an ABORTED record, so the history shows that the
+  part was in the station but not tested.
+
+Known limit: records and counters are not retentive, a power cycle clears them
+([spec, section 7](docs/01-spec.md)).
+
 ## How the parts fit together
 
 ```
 plc/*.scl           the same logic in Siemens SCL for an S7-1200 G2
   |
   |-- codesys/src/*.st      port to CODESYS ST, runs in the CODESYS simulation
-  |      |                  112 checks (Test-PLC.cmd), operator panel
+  |      |                  scenario checks (Test-PLC.cmd), operator panel
   |      '-- TCP 127.0.0.1  Start-Live.cmd: Unity sends switches and buttons,
   |                         the PLC answers with its outputs and values
   |
-  '-- sim/lichttest_model.py  Python copy of the SCL, scan by scan, 73 tests
+  '-- sim/lichttest_model.py  Python copy of the SCL, scan by scan, with tests
          |-- web/           browser replay of three recorded runs
          |-- hmi/           local operator panel (Python server)
          '-- unity/         the same 3D twin as a replay (Start-Unity.cmd)
@@ -85,23 +102,22 @@ for the answer before it sends again. Details: [codesys/README.md](codesys/READM
 | `docs/02-io-list.md` | Inputs, outputs, analog channels |
 | `docs/03-sequence.md` | Step sequence, checks, verdict, manual mode |
 | `docs/04-test-plan.md` | Test cases for the Siemens version in PLCSIM |
-| `docs/05-hmi.md` | WinCC Unified screens, alarm texts, colour rules |
+| `docs/05-hmi.md` | Planned WinCC Unified screens, alarm texts, colour rules |
 | `docs/learn.md` | How it all works, explained from the start |
 | `docs/tia-notes.md` | Siemens version: what to check on the first TIA Portal import |
 | `plc/*.scl` | SCL sources: data types and DBs, sequence, simulation, OB1 |
 | `sim/` | Python model of the SCL, scan by scan, with tests |
 | `docs/render/` | Blender scripts for the station pictures and the demo video |
-| `codesys/` | The SCL ported to CODESYS ST, run in the CODESYS simulation with 112 checks, see its README |
+| `codesys/` | The SCL ported to CODESYS ST, with operator panel and scenario checks, see its README |
 | `unity/` | 3D twin of the station that replays the model or follows the CODESYS simulation live, see `UNITY-DEMO.md` |
 | `web/`, `hmi/` | Browser replay of three runs and a local operator panel on the model, see `WEB.md` |
 
 ## Status
 
-- Runs and is tested in simulation: the CODESYS program (112 checks), the
-  Python model (73 tests) and the Unity twin. No real hardware.
-- Siemens version in `plc/`: written and checked against the Python model and
-  the CODESYS port, not compiled yet. Notes for the first import in TIA
-  Portal: [docs/tia-notes.md](docs/tia-notes.md).
+- CODESYS program, Python model and Unity twin: run and tested in simulation.
+  No real hardware.
+- Siemens version in `plc/`: written and compared with the Python model and the
+  CODESYS port, not compiled yet.
 
 ## Tests
 
@@ -115,15 +131,15 @@ invariants after every scan. Python 3, standard library only:
 python -m unittest discover sim
 ```
 
-It takes a few seconds. The model tests the logic, not the compiled blocks:
+74 tests, a few seconds. The model tests the logic, not the compiled blocks:
 see `docs/learn.md`, section 10. `.github/workflows/tests.yml` runs the same
 command on Ubuntu with Python 3.12 on every push.
 
 Other checks, run on Windows:
 
-- `codesys\Test-PLC.cmd` builds the CODESYS project and runs 112 checks in
-  the simulation: 91 for the station logic, with the same expected values as
-  the Python tests, and 21 for the panel texts.
+- `codesys\Test-PLC.cmd` builds the CODESYS project and runs 120 checks in
+  the simulation: 97 for the station logic, with the same expected values as
+  the Python tests, and 23 for the panel texts.
 - `Start-Live.cmd test` runs the twin against the CODESYS simulation and ends
   with CLOSED LOOP PASS.
 - 18 EditMode tests in the Unity project compare the twin with rows printed
@@ -147,10 +163,11 @@ The lighting uses the HDRI `empty_warehouse_01` by Poly Haven (CC0), stored in
 
 ![One OK module, then one NOK module into the reject box](docs/demo.gif)
 
-The demo video ([docs/demo.mp4](docs/demo.mp4), 25 s) follows `docs/render/cycle.json`, a trace of the Python model
-through one OK and one NOK cycle (outputs, step, U, I and lux per scan).
-`cycle.py` writes the trace, `demo.py` renders one frame per 1/30 s into
-`docs/render/frames/` (not in Git), ffmpeg joins them:
+The demo video ([docs/demo.mp4](docs/demo.mp4), 25 s) follows
+`docs/render/cycle.json`, a trace of the Python model through one OK and one
+NOK cycle (outputs, step, U, I and lux per scan). `cycle.py` writes the trace,
+`demo.py` renders one frame per 1/30 s into `docs/render/frames/` (not in
+Git), ffmpeg joins them:
 
 ```
 python docs/render/cycle.py

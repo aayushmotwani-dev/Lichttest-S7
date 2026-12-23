@@ -9,8 +9,9 @@ one module into the fixture, and the station clamps it, powers it up, measures
 voltage, current and brightness, and decides OK or NOK (not OK). Every result
 is stored with the serial number so a part can be traced later.
 
-The project runs on a simulated Siemens S7-1200 G2 (PLCSIM) with a WinCC
-Unified HMI. A simulation block inside the PLC plays the role of the machine
+The program runs in the CODESYS simulation with an operator panel. The same
+logic is written in SCL for a Siemens S7-1200 G2; it has not been compiled in
+TIA Portal yet. A simulation block inside the PLC plays the role of the machine
 and the LED module, so the whole station can be tested without hardware.
 
 ## 2. Parts under test
@@ -64,12 +65,12 @@ does not depend on the PLC program.
 6. Test power on. Short-circuit check runs for the whole powered time.
 7. After 500 ms, measure voltage, current, brightness (10 samples each).
 8. Test power off. Pins up, clamp opens.
-9. Verdict:
-   - OK: green lamp. Operator removes the part.
-   - NOK: red lamp, reject flap unlocks. The operator must drop the part
-     into the reject box. The light barrier confirms it, and it only counts
-     once the part has left the fixture. Only then can the next cycle start.
-10. The result record is stored and the counters update.
+9. The result record is stored and the counters update.
+10. Verdict:
+    - OK: green lamp. Operator removes the part.
+    - NOK: red lamp, reject flap unlocks. The operator must drop the part
+      into the reject box. The light barrier confirms it, and it only counts
+      once the part has left the fixture. Only then can the next cycle start.
 
 Target cycle time: 12 s or less from Start to verdict.
 
@@ -78,8 +79,9 @@ Target cycle time: 12 s or less from Start to verdict.
 - Auto: the cycle above.
 - Manual (key switch): the operator can move clamp and pins and switch
   test power from the HMI, one at a time, for setup and fault finding. Test
-  power in manual only with clamp closed and pins down. Guard door rules
-  still apply.
+  power in manual only with clamp closed, pins down and guard door closed.
+  A short switches the test power off here too (F06), but there is no verdict
+  and no record, because no test was started.
 
 ## 6. Faults and alarms
 
@@ -133,8 +135,7 @@ tested. The record holds the cycle time so far. Voltage, current and
 brightness are stored only if the measurement had finished; otherwise they
 are 0 and marked as not measured. An ABORTED record never counts as OK.
 
-The PLC keeps the last 100 records in a ring buffer. The HMI logs every
-record to a file. Counters per shift: total, OK, NOK, aborted, first pass
+The PLC keeps the last 100 records in a ring buffer. Counters per shift: total, OK, NOK, aborted, first pass
 yield (FPY). Total, OK, NOK and FPY count OK and NOK records only.
 A serial number that already has an OK or NOK record is flagged as a retest.
 FPY counts only first tests, so a serial with only ABORTED records counts as
@@ -142,6 +143,12 @@ a first test when it is tested. The check looks at the last 100 records only,
 and ABORTED records take buffer places too: a serial whose verdict is more
 than 100 records back counts as a first test again. A record stored after a
 fault has cycle time 0, because the cycle was interrupted.
+
+Limit of this version: the data blocks are not retentive. A power cycle clears
+the records, the counters and the calibration. It also clears a NOK verdict
+that waits for the reject box, so after a power failure the operator has to
+treat the part in the fixture as untested. A real station would keep these
+values in retentive memory and send each record to a file or a database.
 
 ## 8. Fault injection (for testing)
 
@@ -162,10 +169,11 @@ reachable with these controls or the list above. The test plan uses both.
 
 ## 9. Calibration
 
-Each analog channel has an offset and a gain, set on the HMI under a password.
+Each analog channel has an offset and a gain. The WinCC screens are meant to put
+them behind a password; the CODESYS panel does not show them.
 Defaults are offset 0 and gain 1.
 
 ## 10. Out of scope
 
-Real hardware wiring, safety PLC (F-CPU), barcode scanner driver, MES link.
-The Unity twin and OPC UA link are a later project.
+Real hardware wiring, safety PLC (F-CPU), barcode scanner driver, MES link,
+OPC UA.

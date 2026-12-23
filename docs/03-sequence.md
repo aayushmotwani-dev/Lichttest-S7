@@ -29,7 +29,7 @@ forgotten "on" when a step is left early.
 | 100 | OK, remove part | green | part removed → 10 | |
 | 110 | NOK, reject part | red, reject flap unlocked, yellow flashing | part out of the fixture, then seen in the reject slot → 10 | 30 s → warning F09, horn until Reset, then 30 s again |
 | 200 | Manual | as commanded on the HMI | key switch back to Auto → 0 (pins down: via 70 and 80) | |
-| 900 | Fault | red flashing | Reset pressed and cause gone → 0 | |
+| 900 | Fault | red flashing | Reset pressed and E-stop released → 0 | |
 
 The 200 ms wait in step 60 lets the current die down before the pins lift,
 so the pins do not spark.
@@ -37,7 +37,9 @@ so the pins do not spark.
 ## Messages that do not stop the station
 
 F05, F06, F08, F09 and F11 are warnings. They show on the HMI but do not lead
-to step 900. They are cleared when the next test starts (F09 by Reset).
+to step 900. They are cleared when the next test starts, and F09 also when the
+part is in the reject box or Reset is pressed. Reset after a fault clears them
+as well.
 
 ## Start conditions (step 10)
 
@@ -63,7 +65,7 @@ These are checked before the step logic on every PLC cycle:
 |-------|-----------------|--------|
 | E-stop pressed | all except 900 | F01 → step 900 |
 | Guard door open | 20-80 | F02 → step 900 |
-| Part missing | 20-80 | F10 → step 900 |
+| Part missing | 20-80, not after Stop or the key switch | F10 → step 900 |
 | Clamp closed signal lost | 30-60 | F03 → step 900 |
 | Pins down signal lost | 40-50 | F04 → step 900 |
 | Light signal broken, or current below 3.6 mA | 20-50 | F07 → step 900 |
@@ -80,11 +82,14 @@ and goes to step 0. The record does not count in total, OK, NOK or FPY, only
 in the aborted counter. A fault on the way out ends the cycle without a
 record. Leaving manual mode uses the same path (70, 80) but writes no record,
 because no test was started. Once a short has been found, Stop no longer
-aborts: the part must get its NOK.
+aborts: the part must get its NOK. A fault before the end of step 60, such as
+an E-stop in the 200 ms after the power went off, still ends the test without
+a record. The part is then tested again and the short shows again.
 
 From the verdict at the end of step 60 on, Stop and the key switch wait
-until the part is out. A NOK part can never leave the station without
-passing the reject box.
+until the part is out. The next test cannot start until a NOK part has gone
+through the reject slot. One exception: the program keeps no values over a
+power cycle, so a waiting NOK is forgotten then (spec, section 7).
 
 Step 900 switches every actuator off. The valves spring back, so the clamp
 opens and the pins lift without the PLC. After Reset the station goes to
@@ -121,9 +126,12 @@ The HMI has three toggle buttons. Each has an interlock:
 | Test power | clamp closed, pins down, guard closed |
 
 If an interlock drops (for example the clamp opens), the commands that
-depend on it are switched off too. The clamp also stays closed while the pins
-are commanded down or not up, so the clamp can never open on a part with the
-pins still on it.
+depend on it are switched off too. In this mode the clamp also stays closed
+while the pins are commanded down or not up, so it does not open on a part with
+the pins still on it. After a fault (step 900) both valves drop at once.
+
+A current above 1.5 A switches the test power off within the same PLC cycle and
+shows F06, as in the automatic test. There is no verdict and no record.
 Outside manual mode all three commands are cleared, so none is left set
 after a fault or a mode change.
 

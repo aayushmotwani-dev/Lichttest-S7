@@ -88,6 +88,7 @@ Each: normal start with the fault bit set, then `putInReject` 1 and back to 0.
 | D11 | Step 70 (verdict made) | `stop` = 1 | Stop ignored until the part is out, record written | |
 | D12 | During step 60 (measured) | `stop` = 1 | ABORTED record with the measured values, marked measured | |
 | D13 | D1, then `guardOpen` = 1 in step 70 | Reset | F02, no record, aborted counter 0. Then Manual, pins down, back to Auto: still no record | |
+| D14 | D6 with test power on, then `fLedShort` = 1 | - | Test power off, `manPower` = 0, warning F06, still step 200, no record | |
 
 ## E. Data
 

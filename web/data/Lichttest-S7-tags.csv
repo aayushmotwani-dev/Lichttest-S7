@@ -21,6 +21,6 @@ DQ_LampYellow;Bool;%Q0.5;Yellow lamp (running / waiting for operator)
 DQ_StartLamp;Bool;%Q0.6;Light in Start button (ready)
 DQ_RejectUnlock;Bool;%Q0.7;Unlocks the reject box flap
 DQ_Horn;Bool;%Q1.0;Horn
-AI_Voltage;Int;%IW96;0-10 V
-AI_Current;Int;%IW98;4-20 mA
-AI_Light;Int;%IW100;4-20 mA
+AI_Current;Int;%IW96;4-20 mA
+AI_Light;Int;%IW98;4-20 mA
+AI_Voltage;Int;%IW100;0-10 V

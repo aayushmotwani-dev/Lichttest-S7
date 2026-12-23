@@ -51,10 +51,13 @@ Raw value range of a Siemens analog input: 0 to 27648 for the full signal.
 
 | Address | Tag | Signal | Range | Engineering range |
 |---------|-----|--------|-------|-------------------|
-| IW96 | AI_Voltage | 0-10 V | 0-27648 | 0-30 V (voltage divider) |
-| IW98 | AI_Current | 4-20 mA | 0-27648 | 0-2 A (current transducer) |
-| IW100 | AI_Light | 4-20 mA | 0-27648 | 0-2000 lx |
+| IW96 | AI_Current | 4-20 mA | 0-27648 | 0-2 A (current transducer) |
+| IW98 | AI_Light | 4-20 mA | 0-27648 | 0-2000 lx |
+| IW100 | AI_Voltage | 0-10 V | 0-27648 | 0-30 V (voltage divider) |
 | IW102 | - | spare | | |
+
+The SM 1231 AI4 sets voltage or current for two channels at a time, so the two
+4-20 mA signals share the first pair and the voltage is in the second.
 
 Scaling: value = raw / 27648 × range × gain + offset (gain and offset from
 the calibration page, spec section 9).
@@ -65,9 +68,9 @@ module's manual during the TIA Portal step.
 
 ## Data types and system tags
 
-Digital tags are Bool, analog tags are Int. The flashing lamps use the
-system tag `Clock_1Hz`. It exists once the clock memory byte is switched on
-in the CPU properties (address MB0).
+Digital tags are Bool, analog tags are Int. The flashing lamps use the clock
+memory bit `Clock_1Hz` (M0.5). It exists once the clock memory byte is switched
+on in the CPU properties (address MB0).
 
 ## Count check
 

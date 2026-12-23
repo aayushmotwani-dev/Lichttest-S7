@@ -1,4 +1,4 @@
 ﻿Project;Order;File;SHA256 (LF);TIA import;Compiled
 Lichttest-S7;1;01-Types-and-Data.scl;2601941d347bf27b0278ee36b060a88d80e4ffc3db3d0481bd3a99537219ccd8;Pending;Pending
-Lichttest-S7;2;02-TestSequence.scl;e0214a7363dcda098b9a2daa61bc1a53f3695e7229a42abf6473b3c58c08c111;Pending;Pending
-Lichttest-S7;3;03-PlantSim-and-Main.scl;52ab696729f770dc6ebb453ddf31116c2adce2312f0825c1b5e71c49f7bbaa87;Pending;Pending
+Lichttest-S7;2;02-TestSequence.scl;1fe0314ec21af2dd6c0f66cc19ef4684a69b8d2c47a73d144cce013e1ac99786;Pending;Pending
+Lichttest-S7;3;03-PlantSim-and-Main.scl;0362ad0a70f33b34de2feeb0d8dff967d37ecdfc2af769217780038d5c42b856;Pending;Pending

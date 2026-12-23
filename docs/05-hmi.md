@@ -2,10 +2,11 @@
 
 Version 0.1, December 2026
 
-The screens to build in WinCC Unified in the TIA Portal trial. They follow
-`HMI-Style.md` (ISA-101 based) and read and write only the tags of DB `"Hmi"`,
+The planned screens for WinCC Unified. They follow ISA-101 (grey screens,
+colour only for abnormal states) and read and write only the tags of DB `"Hmi"`,
 DB `"SimCtrl"`, the PLC tags from `02-io-list.md` and a few values of
-`"TestSequence_DB"`. Not built yet.
+`"TestSequence_DB"`. Not built yet. The panel that exists
+is the CODESYS one, see `codesys/README.md`.
 
 Screen size 1280 × 800 (a 12" panel). This is a choice; the layout scales to a
 PC runtime.
@@ -144,7 +145,7 @@ Faults stop the station (red, alarm class "Alarm"). Warnings only inform
 | Code | Class | Text | Cause | Action |
 |------|-------|------|-------|--------|
 | F01 | Alarm | E-stop pressed | E-stop button pressed or safety relay off | Clear the danger, release the E-stop, press Reset |
-| F02 | Alarm | Guard door opened during test | Door opened in steps 20-80 | Close the door, press Reset. The part is tested again |
+| F02 | Alarm | Guard door opened during test | Door opened in steps 20-80 | Close the door, press Reset. Before the verdict the part is tested again, after it the result is kept |
 | F03 | Alarm | Clamp did not reach position | No "closed" within 2 s, no "open" within 2 s, or "closed" lost during the test | Check air pressure and the clamp sensor, press Reset |
 | F04 | Alarm | Contact pins did not reach position | No "down" or "up" within 2 s, or "down" lost while powered | Check the pin unit and its sensors, press Reset |
 | F05 | Warning | Test supply not ready | Supply "ready" contact off at Start | Switch on or reset the test supply, press Start again |
@@ -152,7 +153,7 @@ Faults stop the station (red, alarm class "Alarm"). Warnings only inform
 | F07 | Alarm | Current or light sensor signal broken | Light signal below 3.6 mA or above 21 mA, current below 3.6 mA, or current above 21 mA with the power off | Check the sensor wire and plug, press Reset. If F06 came first, the part is NOK SHORT and goes into the reject box; otherwise no verdict was made |
 | F08 | Warning | No serial number | Start pressed with an empty serial | Scan or type the serial, press Start again |
 | F09 | Warning | NOK part not in the reject box | 30 s in step 110 without the reject slot seeing the part | Put the part into the reject box. Reset silences the horn for another 30 s |
-| F10 | Alarm | Part removed during test | "Part present" lost in steps 20-80 | Put the part back, press Reset. The part is tested again |
+| F10 | Alarm | Part removed during test | "Part present" lost in steps 20-80 | Put the part back, press Reset. Before the verdict it is tested again, after it the result is kept |
 | F11 | Message (cyan) | Part not tested: test again | Stop or the key switch ended the test before the verdict. An ABORTED record was stored | Test the part again. Shown until the next Start |
 
 The alarm screen (navigation "Alarms") shows active alarms first, newest at

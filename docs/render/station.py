@@ -602,7 +602,7 @@ BAR_U0, BAR_U1 = 0.005, 0.122
 
 def hmi():
     """12-inch panel (1280 x 800) on a post with the overview screen of
-    docs/05-hmi.md. Colours from HMI-Style.md: grey, no green, words for states."""
+    docs/05-hmi.md. ISA-101 colours: grey, no green, words for states."""
     box((0.40, 0.31, TOP), (0.44, 0.35, 1.30), ALU, "hmi_post")
     g = group((0.42, 0.262, 1.32), (-12 * DEG, 0, 0))
     box((-0.155, -0.025, -0.105), (0.155, 0.02, 0.105), mat("hmi_housing", "2B2D30", rough=0.45),

@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-/* ISA-101 greys as in HMI-Style.md and the Sortierband twin panel. Colour only for abnormal states. */
+/* ISA-101 greys. Colour only for abnormal states. */
 :root{--ink:#1A1A1A;--sub:#4A4A4A;--edge:#A0A0A0;--bg:#DCDCDC;--soft:#F4F4F4;--card:#E8E8E8;--red:#B00020;--line:1px solid var(--edge)}
 body{background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
 .wrap{width:min(1360px,94%);margin:auto}

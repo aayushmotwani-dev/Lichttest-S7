@@ -1,8 +1,9 @@
 # Learning guide: how Lichttest S7 works
 
 This guide explains the ideas behind the project, in the order you meet them.
-It does not explain TIA Portal clicks. Those come once TIA Portal is installed,
-step by step, from what you see on your screen.
+It uses the names of the Siemens version in `plc/`. The CODESYS version in
+`codesys/src` has the same steps and variables; `codesys/README.md` lists the
+differences.
 
 ## 1. How a PLC runs a program
 
@@ -67,9 +68,9 @@ have passed in this step, raise fault F03 and go to the fault step.
 4. Outputs from the step. Each output is one line, for example
    `"DQ_TestPower" := #stepNo = 40 OR #stepNo = 50 ...`.
 
-Part 4 is the important habit. The test power is on in steps 40 and 50 and
-nowhere else. You can see that in one line, and no jump to another step can
-leave it on by mistake.
+Part 4 is the important habit. In a test the power is on in steps 40 and 50
+only; the one other case is the manual command in step 200. You can see both in
+one line, and no jump to another step can leave the power on by mistake.
 
 ## 5. Timers and edges
 
@@ -78,8 +79,8 @@ leave it on by mistake.
   `IN := #stepNo = #prevStep`, so it resets for one loop every time the step
   changes. All timeouts read its time.
 - `R_TRIG` detects a rising edge: its `Q` is true for exactly one loop when the
-  signal goes from 0 to 1. Without it, holding Start down would start a new
-  test in every loop.
+  signal goes from 0 to 1. Without it, a Start button that is held down or
+  stuck would start the next test as soon as a new part is in place.
 - `TP_TIME` (in the simulation) makes a pulse of fixed length, like a part
   flying through a light barrier.
 
@@ -112,16 +113,17 @@ On a real station `SimCtrl.enabled` is set to FALSE, and the same
 
 Each test writes one `typResult` record into a ring buffer of 100 in DB
 `Results`. *Ring buffer* means: after record 99 the next one goes to 0 again
-and overwrites the oldest. The HMI will also log each record to a file, so the
-history is not lost. Counters give the first pass yield: of all parts tested
+and overwrites the oldest. Older results are gone, and so is everything after
+a power cycle; a real station would also write each record to a file or a
+database. Counters give the first pass yield: of all parts tested
 for the first time, how many passed.
 
-## 9. Words you will hear in interviews
+## 9. German terms
 
 | German | English |
 |--------|---------|
 | Schrittkette | step sequence |
-| IO / NIO (in Ordnung / nicht in Ordnung) | OK / NOK |
+| i. O. / n. i. O. (in Ordnung / nicht in Ordnung) | OK / NOK |
 | EOL-Prüfstand | end-of-line test station |
 | Rückverfolgbarkeit | traceability |
 | Verriegelung | interlock |
@@ -130,8 +132,8 @@ for the first time, how many passed.
 
 ## 10. Testing PLC logic without a PLC
 
-TIA Portal is not installed yet, so `sim/lichttest_model.py` copies the SCL
-into Python, line by line and with the same names. One call of `scan()` is one
+`sim/lichttest_model.py` copies the SCL into Python, step by step and with the
+same names. One call of `scan()` is one
 PLC cycle: PlantSim, then TestSequence, with the timers, edges and 32-bit REAL
 values behaving as on the S7. The tests then do in seconds what would take
 hours in PLCSIM: every limit value, an E-stop in every step, 101 cycles for
@@ -143,9 +145,13 @@ This found real faults in the SCL that reading had missed, for example a
 verdict that was lost after an E-stop in step 70. Each fix went into the SCL,
 the docs and the model together.
 
+The CODESYS version closes part of the remaining gap: there the Structured Text
+is compiled and runs in a PLC runtime, and `codesys/test_simulation.py` repeats
+the main cases of the Python tests with the same expected values.
+
 The limits: the model is a second copy of the logic, not the compiled code. A
 typo in the SCL that the Python copy does not have stays hidden, and so does
-anything that only the compiler or the CPU decides: types, instruction
+anything that only the Siemens compiler or CPU decides: types, instruction
 behaviour, timing of a real scan, what the analog module really reports. The
 model also only knows the simulated plant. So the PLCSIM test plan still has
 to be run, and the model is checked against PLCSIM once it can be.
