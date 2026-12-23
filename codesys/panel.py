@@ -3,7 +3,7 @@
 # through the CODESYS visualization scripting API. Edit LAYOUT, then run
 # Build.cmd. Runs in the CODESYS script runtime (IronPython 2.7).
 #
-# Look: ISA-101 style as in Codex/HMI-Style.md. Grey background, colour only
+# Look: ISA-101 style. Grey background, colour only
 # for a fault (red, with a white square) and a warning (yellow, with a black
 # circle).
 # Every state is also a word. The display texts come from src/PanelText.st.

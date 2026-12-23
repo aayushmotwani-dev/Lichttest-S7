@@ -29,9 +29,10 @@ POUs and types from `src`. Edit `src`, close the projects in the IDE, then run
    and `Hmi.serial` starts at DEMO-001.
 3. Write `SimCtrl.start` TRUE, then FALSE. The station clamps, lowers the pins,
    powers and measures the LED and ends in step 100 (OK). See `Hmi.last`.
-4. Set `SimCtrl.partIn` FALSE until step 10. A new serial and
-   `SimCtrl.fLedDim` TRUE give step 110 (NOK, reason 6). Pulse
-   `SimCtrl.putInReject`.
+4. Set `SimCtrl.partIn` FALSE: the station goes back to step 10 and clears the
+   serial. Set `partIn` TRUE again, write a new `Hmi.serial`, set
+   `SimCtrl.fLedDim` TRUE and pulse `start`. The cycle ends in step 110 (NOK,
+   reason 6). Pulse `SimCtrl.putInReject` to finish it.
 5. `SimCtrl.estop` TRUE gives step 900 with the test power off. Clear it, then
    pulse `SimCtrl.reset`.
 
@@ -40,7 +41,7 @@ The other fault switches are in `SimCtrl`, see `src/ST_SimCtrl.st`.
 ## Tests
 
 `Test-PLC.cmd` copies the project to a temporary folder, builds it, logs in to
-the simulation and runs 112 checks: 91 for the station logic and 21 for the
+the simulation and runs 120 checks: 97 for the station logic and 23 for the
 panel texts. The logic checks follow the tests in
 `sim/test_lichttest.py`, named in the log, with the same expected values:
 
@@ -54,19 +55,19 @@ panel texts. The logic checks follow the tests in
 - clamp and pins end positions lost while powered (F03, F04), guard open (F02),
   part removed (F10), E-stop (F01)
 - ABORTED record on Stop and on the key switch, retest search that skips
-  ABORTED, clamp interlock and power interlock in Manual
+  ABORTED, clamp interlock, power interlock and short check in Manual
 
 The result is in `last-test.log`.
 
 ## Verification
 
-Last run on 22 December 2026, integrated simulation only:
+Last run on 23 December 2026, integrated simulation only:
 
 - `Build.cmd`: both projects 0 errors, 0 warnings.
-- `Test-PLC.cmd`: 112 of 112 checks passed.
-- Break check: with `AND NOT Results.buf[k].aborted` removed from the retest
-  search, the run failed at `Hmi.last.retest`. The line was restored and the
-  run passed again.
+- `Test-PLC.cmd`: 120 of 120 checks passed.
+- Break check (22 December): with `AND NOT Results.buf[k].aborted` removed
+  from the retest search, the run failed at `Hmi.last.retest`. The line was
+  restored and the run passed again.
 
 Siemens compilation, PLCSIM and real hardware are not covered by this.
 
@@ -113,10 +114,10 @@ Protocol, lock-step over TCP on 127.0.0.1:
 
 Timing: the PLC runs free in real time with the times of the Siemens version:
 clamp travel 400 ms, pins 300 ms, settle 500 ms, 10 samples 50 ms apart,
-discharge 200 ms. One exchange takes about 200 ms on this PC, so one test cycle
-spans about 16 exchanges. `PlcMs` is the PLC uptime in ms at the moment of the
-answer. The difference between two answers is the PLC time between them, so the
-player can pace its motion to it.
+discharge 200 ms. One exchange takes about 200 ms on the development PC, so
+one test cycle spans about 16 exchanges. `PlcMs` is the PLC uptime in ms at
+the moment of the answer. The difference between two answers is the PLC time
+between them, so the player can pace its motion to it.
 
 If `LIVE_PLAYER` is set, that program is started instead of the Unity player,
 to test the link without Unity. The log is `live.log`, or

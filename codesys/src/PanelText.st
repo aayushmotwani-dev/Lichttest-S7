@@ -82,17 +82,21 @@ IF fault <> 0 THEN
                nextText := 'E-stop released. Press Reset.';
            END_IF;
         2: IF PLC_PRG.SimCtrl.guardOpen THEN
-               nextText := 'Close the guard, then press Reset. The module is tested again.';
+               nextText := 'Close the guard, then press Reset.';
            ELSE
-               nextText := 'Guard closed. Press Reset. The module is tested again.';
+               nextText := 'Guard closed. Press Reset.';
            END_IF;
         3: nextText := 'Check the clamp and its sensor (Clamp stuck off), then press Reset.';
         4: nextText := 'Check the contact pins and their sensors, then press Reset.';
         7: nextText := 'Check the sensor wire and plug, then press Reset.';
-        10: nextText := 'Put the module back, then press Reset. It is tested again.';
+        10: nextText := 'Put the module back, then press Reset.';
     ELSE
         nextText := 'Remove the cause, then press Reset.';
     END_CASE;
+    // After the verdict (afterHome 90, 100 or 110) the result stands.
+    IF PLC_PRG.afterHome <> 10 THEN
+        nextText := CONCAT(nextText, ' The result is kept.');
+    END_IF;
 ELSE
     CASE PLC_PRG.Hmi.stepNo OF
         0:
@@ -133,7 +137,7 @@ ELSE
 END_IF;
 
 // Last result: kept until the next record, unlike the live values.
-IF PLC_PRG.Hmi.total = 0 AND PLC_PRG.Hmi.abortedCount = 0 THEN
+IF PLC_PRG.Results.stored = 0 THEN
     verdictText := 'No test yet';
 ELSIF PLC_PRG.Hmi.last.aborted THEN
     verdictText := 'ABORTED, not tested: test again';

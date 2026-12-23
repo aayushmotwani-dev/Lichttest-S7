@@ -145,6 +145,7 @@ def test(plc):
     check('Hmi.fault','7')
     check('Hmi.warning','6')
     check('Hmi.total','0')
+    shown('nextText','Check the sensor wire and plug, then press Reset. The result is kept.')
     pulse('SimCtrl.reset')
     check('Hmi.stepNo','110')
     check('Hmi.last.reason','1')
@@ -250,9 +251,24 @@ def test(plc):
     check('Hmi.manPower','FALSE')
     check('DQ_TestPower','FALSE')
     write('SimCtrl.guardOpen','FALSE')
+
+    note('-- D14: a short in Manual switches the test power off')
+    write('Hmi.manPower','TRUE')
+    check('DQ_TestPower','TRUE')
+    write('SimCtrl.fLedShort','TRUE')
+    check('Hmi.manPower','FALSE')
+    check('DQ_TestPower','FALSE')
+    check('Hmi.warning','6')
+    check('Hmi.stepNo','200')
+    write('SimCtrl.fLedShort','FALSE')
     write('SimCtrl.manual','FALSE')
     check('Hmi.stepNo','10')
     check('Hmi.abortedCount','2')
+
+    note('-- New shift: counters 0, the last result stays on the panel')
+    write('Hmi.newShift','TRUE')
+    check('Hmi.abortedCount','0')
+    shown('verdictText','ABORTED, not tested: test again')
     note('Lichttest SIMULATION PASS, %d checks'%checks[0])
 
 n='Lichttest'
