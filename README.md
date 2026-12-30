@@ -1,4 +1,8 @@
-# Lichttest S7
+# Lichttest S7 — LED end-of-line testing with CODESYS and Unity
+
+[Watch the browser replay](https://aayushmotwani-dev.github.io/Lichttest-S7/web/) · [Windows release](https://github.com/aayushmotwani-dev/Lichttest-S7/releases/latest)
+
+**SPS-Programmierung und Prüftechnik** · Die simulierte Prüfstation misst Spannung, Strom und Helligkeit. Nach einem fehlerhaften Modul bleibt der nächste Prüfzyklus gesperrt, bis das Teil in der Ausschussbox liegt.
 
 End-of-line test station for LED modules, programmed in IEC 61131-3
 Structured Text and running in CODESYS. An operator puts a module into the
@@ -183,3 +187,7 @@ CODESYS V3.5 SP22 Patch 3 (integrated simulation), Unity 6000.3, Python 3.12
 ## License
 
 MIT, see [LICENSE](LICENSE). The Poly Haven files in `unity/Assets/ThirdParty` are CC0 and keep their own license.
+
+---
+
+[Aayush Motwani](https://github.com/aayushmotwani-dev) · [Engineering portfolio](https://aayushmotwani.vercel.app/)
